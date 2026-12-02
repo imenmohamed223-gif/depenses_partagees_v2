@@ -1,0 +1,28 @@
+sequenceDiagram
+    autonumber
+    actor U as Utilisateur
+    participant N as NouvelleDepenseScreen
+    participant I as image_ticket.dart
+    participant L as LectureTicketService
+    participant AI as Firebase AI Logic
+    participant G as Gemini 2.5 Flash
+    participant V as VerificationTicketScreen
+
+    U->>N: « Scanner un ticket »
+    N->>U: choix photo ou galerie
+    U-->>N: XFile
+    N->>I: preparerImageTicket(fichier)
+    I->>I: compression JPEG 1280 px, qualité 80
+    I-->>N: octets + mimeType
+    N->>L: lireTicket(octets, mimeType)
+    L->>AI: generativeModel(schema, temperature 0.1)
+    L->>G: generateContent(texte + image)
+    G-->>L: JSON
+    L->>L: extraireJson + jsonDecode
+    L->>L: TicketLu.depuisJson (validation)
+    L-->>N: TicketLu
+    N->>V: push(photo, ticket)
+    U->>V: vérifie, corrige ou confirme l'écart
+    V-->>N: ResultatTicket
+    N->>N: _appliquerTicket()
+    U->>N: enregistre la dépense

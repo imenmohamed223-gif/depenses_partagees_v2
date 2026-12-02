@@ -1,0 +1,46 @@
+flowchart LR
+    V["Visiteur"]
+    U["Utilisateur authentifié"]
+    M["Membre du groupe"]
+    CR["Créateur du groupe"]
+    IA["Service Gemini"]
+    FS[("Cloud Firestore")]
+
+    subgraph APP["Dépenses partagées"]
+        UC1["S'inscrire / se connecter"]
+        UC2["Réinitialiser le mot de passe"]
+        UC3["Modifier son profil"]
+        UC4["Créer un groupe"]
+        UC5["Rejoindre par code"]
+        UC6["Scanner un QR code"]
+        UC7["Consulter ses groupes"]
+        UC8["Ajouter une dépense"]
+        UC9["Modifier / supprimer sa dépense"]
+        UC10["Calculer les soldes"]
+        UC11["Enregistrer un remboursement"]
+        UC12["Consulter les statistiques"]
+        UC13["Lire un ticket par IA"]
+        UC14["Gérer le groupe"]
+        UC15["Quitter le groupe"]
+    end
+
+    V --> UC1
+    V --> UC2
+    U --> UC3
+    U --> UC4
+    U --> UC5
+    U --> UC6
+    U --> UC7
+    M --> UC8
+    M --> UC9
+    M --> UC10
+    M --> UC11
+    M --> UC12
+    M --> UC13
+    M --> UC15
+    CR --> UC14
+    UC13 --> IA
+    UC1 --> FS
+    UC4 --> FS
+    UC8 --> FS
+    UC10 --> FS

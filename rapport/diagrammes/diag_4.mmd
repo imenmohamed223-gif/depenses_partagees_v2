@@ -1,0 +1,22 @@
+sequenceDiagram
+    autonumber
+    actor U as Utilisateur
+    participant A as AuthScreen
+    participant SP as SessionProvider
+    participant S as AuthService
+    participant FA as Firebase Auth
+    participant FS as Firestore
+
+    U->>A: saisit nom, e-mail, mot de passe
+    A->>A: validation du formulaire
+    A->>S: inscrire(nom, email, motDePasse)
+    S->>FA: createUserWithEmailAndPassword
+    FA-->>S: UserCredential
+    S->>FA: updateDisplayName(nom)
+    S->>FS: set users/{uid} {nom, email, creeLe}
+    FS-->>S: accusé d'écriture
+    S-->>A: retour
+    FA-->>SP: authStateChanges(user)
+    SP->>SP: _utilisateur = user, _initialise = true
+    SP-->>A: notifyListeners()
+    A-->>U: MonApp affiche AccueilScreen

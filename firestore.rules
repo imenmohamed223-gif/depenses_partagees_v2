@@ -1,0 +1,154 @@
+rules_version = '2';
+
+// Règles de sécurité Cloud Firestore – Dépenses partagées.
+//
+// Principe : seuls les membres d'un groupe lisent et écrivent ses dépenses.
+// Un non-membre peut seulement lire la fiche d'un groupe pour le rejoindre
+// avec son code, et s'ajouter lui-même à la liste des membres.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ---------------------------------------------------------------
+    // Fonctions utilitaires
+    // ---------------------------------------------------------------
+    function estConnecte() {
+      return request.auth != null;
+    }
+
+    function membresDuGroupe(groupeId) {
+      return get(/databases/$(database)/documents/groupes/$(groupeId)).data.membres;
+    }
+
+    function estMembre(groupeId) {
+      return estConnecte() && request.auth.uid in membresDuGroupe(groupeId);
+    }
+
+    function estCreateurDuGroupe(groupeId) {
+      return estConnecte()
+          && get(/databases/$(database)/documents/groupes/$(groupeId)).data.createur
+              == request.auth.uid;
+    }
+
+    // Un groupe sans champ `archive` (documents créés avant cette version)
+    // est considéré comme actif.
+    function groupeActif(groupeId) {
+      return get(/databases/$(database)/documents/groupes/$(groupeId))
+          .data.get('archive', false) == false;
+    }
+
+    // Champs d'un groupe qui ne changent jamais après la création.
+    function enteteGroupeInchangee() {
+      return request.resource.data.id == resource.data.id
+          && request.resource.data.createur == resource.data.createur
+          && request.resource.data.creeLe == resource.data.creeLe;
+    }
+
+    // Un non-membre peut seulement s'ajouter lui-même à `membres`.
+    function adhesionSeule(groupeId) {
+      return !(request.auth.uid in resource.data.membres)
+          && request.auth.uid in request.resource.data.membres
+          && request.resource.data.membres.hasAll(resource.data.membres)
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['membres'])
+          && groupeActif(groupeId);
+    }
+
+    // Un membre peut seulement retirer son propre uid de `membres`.
+    function departSeul() {
+      return request.auth.uid in resource.data.membres
+          && !(request.auth.uid in request.resource.data.membres)
+          && resource.data.membres.hasAll(request.resource.data.membres)
+          && request.resource.data.membres.size() == resource.data.membres.size() - 1
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['membres']);
+    }
+
+    // ---------------------------------------------------------------
+    // Profils : chacun modifie le sien, tout le monde peut lire les noms.
+    // ---------------------------------------------------------------
+    match /users/{uid} {
+      allow read: if estConnecte();
+      allow create, update: if estConnecte() && request.auth.uid == uid;
+      allow delete: if false;
+    }
+
+    // ---------------------------------------------------------------
+    // Groupes : l'identifiant du document EST le code d'invitation.
+    // ---------------------------------------------------------------
+    match /groupes/{groupeId} {
+      // `get` : nécessaire pour rejoindre un groupe avec son code.
+      // `list` : uniquement les groupes dont on est déjà membre.
+      allow get: if estConnecte();
+      allow list: if estConnecte() && request.auth.uid in resource.data.membres;
+
+      allow create: if estConnecte()
+          && request.resource.data.id == groupeId
+          && request.resource.data.createur == request.auth.uid
+          && request.resource.data.membres.size() == 1
+          && request.auth.uid in request.resource.data.membres
+          && request.resource.data.get('archive', false) == false;
+
+      allow update: if estConnecte()
+          && enteteGroupeInchangee()
+          && (
+            adhesionSeule(groupeId)
+            || departSeul()
+            || (
+              estMembre(groupeId)
+              && estCreateurDuGroupe(groupeId)
+              && request.resource.data.diff(resource.data).affectedKeys()
+                  .hasOnly(['nom', 'devise', 'archive'])
+            )
+          );
+
+      allow delete: if estCreateurDuGroupe(groupeId);
+
+      // -------------------------------------------------------------
+      // Dépenses : lecture et écriture réservées aux membres.
+      //
+      // Limite connue : les règles Firestore ne savent pas additionner les
+      // valeurs d'une map, donc « somme des parts == montant » est vérifié
+      // dans le modèle (assert) et dans le dépôt (contrôle en release).
+      // -------------------------------------------------------------
+      match /depenses/{depenseId} {
+        allow read: if estMembre(groupeId);
+
+        allow create: if estMembre(groupeId)
+            && groupeActif(groupeId)
+            && request.resource.data.auteur == request.auth.uid
+            && request.resource.data.groupeId == groupeId
+            && request.resource.data.montant is int
+            && request.resource.data.montant > 0
+            && request.resource.data.parts is map;
+
+        allow update: if estMembre(groupeId)
+            && groupeActif(groupeId)
+            && resource.data.auteur == request.auth.uid
+            && request.resource.data.auteur == request.auth.uid
+            && request.resource.data.groupeId == groupeId
+            && request.resource.data.montant is int
+            && request.resource.data.montant > 0;
+
+        allow delete: if estMembre(groupeId)
+            && (resource.data.auteur == request.auth.uid || estCreateurDuGroupe(groupeId));
+      }
+
+      // -------------------------------------------------------------
+      // Remboursements : un fait enregistré, jamais réécrit.
+      // -------------------------------------------------------------
+      match /remboursements/{remboursementId} {
+        allow read: if estMembre(groupeId);
+
+        allow create: if estMembre(groupeId)
+            && request.resource.data.auteur == request.auth.uid
+            && request.resource.data.groupeId == groupeId
+            && request.resource.data.montant is int
+            && request.resource.data.montant > 0
+            && request.resource.data.de != request.resource.data.a;
+
+        allow update: if false;
+
+        allow delete: if estMembre(groupeId)
+            && (resource.data.auteur == request.auth.uid || estCreateurDuGroupe(groupeId));
+      }
+    }
+  }
+}

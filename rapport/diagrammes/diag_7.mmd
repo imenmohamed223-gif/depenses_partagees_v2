@@ -1,0 +1,9 @@
+flowchart LR
+    FS[("Firestore")] -->|snapshots| R["GroupeRepository.observerGroupe"]
+    R -->|Stream~Groupe?~| S["GroupeDetailScreen"]
+    FS -->|snapshots| D["DepenseRepository.observerDepenses"]
+    FS -->|snapshots| B["RemboursementRepository.observerRemboursements"]
+    D -->|List~Depense~| S
+    B -->|List~Remboursement~| S
+    S -->|calcul| C["calculerSoldes / calculerVirements"]
+    S --> W["OngletSoldes, OngletRemboursements, OngletStatistiques"]

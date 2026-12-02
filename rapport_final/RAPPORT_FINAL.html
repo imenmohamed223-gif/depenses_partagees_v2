@@ -1,0 +1,586 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"/><title>Dépenses partagées — Rapport final</title><style>
+@page { size: A4; margin: 2.5cm; }
+* { box-sizing: border-box; }
+body { font-family: "Calibri", "Segoe UI", sans-serif; font-size: 11pt;
+       line-height: 1.15; color: #2B2A3A; margin: 0; }
+h1, h2, h3, h4 { color: #6B5BE0; font-family: "Calibri", "Segoe UI", sans-serif; }
+h1 { font-size: 20pt; }
+h1.couverture { font-size: 30pt; text-align: center; margin-top: 0; }
+h2 { font-size: 15pt; margin-top: 10pt; }
+h3 { font-size: 12.5pt; }
+h4 { font-size: 11.5pt; }
+p { margin: 3pt 0; text-align: justify; }
+code { font-family: Consolas, monospace; font-size: 9pt; color: #4B4570; }
+pre { background: #F3F1FB; padding: 5pt 7pt; border-radius: 4px;
+      font-family: Consolas, monospace; font-size: 8.5pt; color: #332E4D;
+      white-space: pre-wrap; page-break-inside: avoid; margin: 5pt 0; }
+table { border-collapse: collapse; width: 100%; margin: 5pt 0; font-size: 9.5pt;
+        page-break-inside: avoid; }
+th { background: #E9E5FF; border: 1px solid #CFC9E6; padding: 3pt 5pt; text-align: left; }
+td { border: 1px solid #CFC9E6; padding: 3pt 5pt; vertical-align: top; }
+blockquote { background: #FFF7E6; border-left: 3px solid #E8A33D;
+             margin: 5pt 0; padding: 5pt 9pt; font-style: italic; }
+hr { border: none; border-top: 1px solid #CFC9E6; margin: 8pt 0; }
+figure { text-align: center; margin: 6pt 0; page-break-inside: avoid; }
+img.capture { width: 5.0cm; border: 1px solid #ECE9FB; border-radius: 6px; }
+img.diag { width: 14cm; }
+p.legende { text-align: center; font-style: italic; font-size: 9pt; color: #6E6B85; }
+p.a-inserer { text-align: center; font-style: italic; color: #7A5417;
+              background: #FFF1D6; border: 1px dashed #E8A33D; padding: 8pt; }
+p.manquant { color: #D9576B; font-style: italic; }
+.chapitre { margin-top: 16pt; }
+h2.chapitre { page-break-after: avoid; }
+ul, ol { margin: 4pt 0 4pt 18pt; }
+li { margin: 2pt 0; }
+</style></head><body><h1 class="couverture">Dépenses partagées</h1>
+<h2 class="">Application mobile de gestion de dépenses entre colocataires, amis et voyageurs</h2>
+<p><strong>Rapport final de projet — Mini-projet 7</strong></p>
+<table><thead><tr><th></th><th></th></tr></thead><tbody><tr><td><strong>Établissement</strong></td><td>ISAE Gafsa — Université de Gafsa</td></tr><tr><td><strong>Département</strong></td><td>Informatique de Gestion</td></tr><tr><td><strong>Module</strong></td><td>Mini-projet 7</td></tr><tr><td><strong>Année universitaire</strong></td><td>2026 / 2027</td></tr><tr><td><strong>Réalisé par</strong></td><td>Imen Mohamed</td></tr><tr><td><strong>Nature du travail</strong></td><td>Travail individuel</td></tr><tr><td><strong>Encadré par</strong></td><td>[À COMPLÉTER : nom de l&#x27;encadrant]</td></tr><tr><td><strong>Technologies</strong></td><td>Flutter, Dart, Firebase (Auth, Firestore, AI Logic, App Check)</td></tr><tr><td><strong>Version analysée</strong></td><td><code>depenses_partagees</code> 1.0.0+1</td></tr><tr><td><strong>Environnement vérifié</strong></td><td>Flutter 3.50.0 stable — Dart 3.14.0</td></tr><tr><td><strong>Date du rapport</strong></td><td>19 novembre 2026</td></tr></tbody></table>
+<hr/>
+<h2 class="">Remerciements</h2>
+<p>Je remercie mon encadrant pour ses conseils et sa disponibilité tout au long de ce mini-projet. Je remercie également l&#x27;ensemble du corps enseignant du département d&#x27;Informatique de Gestion de l&#x27;ISAE Gafsa pour la qualité de la formation reçue. Ce travail a été réalisé de façon <strong>individuelle</strong>.</p>
+<hr/>
+<h2 class="">Sommaire</h2>
+<ol><li>Introduction</li></ol>
+<ol><li>Analyse des besoins et fonctionnalités</li></ol>
+<ol><li>Technologies utilisées</li></ol>
+<ol><li>Architecture de l&#x27;application</li></ol>
+<ol><li>Base de données Firestore</li></ol>
+<ol><li>Fonctionnement écran par écran</li></ol>
+<ol><li>Les calculs, pas à pas</li></ol>
+<ol><li>Lecture d&#x27;un ticket par l&#x27;IA</li></ol>
+<ol><li>Sécurité</li></ol>
+<ol><li>Interface et design</li></ol>
+<ol><li>Tests effectués et difficultés rencontrées</li></ol>
+<ol><li>Limites et perspectives</li></ol>
+<ol><li>Conclusion</li></ol>
+<ol><li>Annexes : glossaire et commandes</li></ol>
+<hr/>
+<h2 class="chapitre">1. Introduction</h2>
+<h3 class="">1.1 Le problème</h3>
+<p>Quand plusieurs personnes vivent ensemble (colocataires, amis en voyage, famille), elles partagent sans arrêt des dépenses : les courses, l&#x27;électricité, le loyer, un restaurant. Très vite, personne ne sait plus « qui doit combien à qui ». Sur un cahier ou dans une conversation de groupe, les comptes deviennent faux et les petits arrangements s&#x27;oublient.</p>
+<h3 class="">1.2 La solution proposée</h3>
+<p><strong>Dépenses partagées</strong> est une application mobile qui règle ce problème. Chaque personne note ce qu&#x27;elle a payé ; l&#x27;application calcule automatiquement le solde de chacun, puis propose <strong>le plus petit nombre de virements</strong> pour remettre les comptes à zéro.</p>
+<h3 class="">1.3 Objectifs</h3>
+<ul><li>Créer un compte personnel.</li></ul>
+<ul><li>Créer un <strong>groupe</strong> (par exemple « Coloc Gafsa ») et y inviter des amis.</li></ul>
+<ul><li>Ajouter des dépenses, en les partageant à parts égales ou librement.</li></ul>
+<ul><li>Voir en temps réel <strong>qui doit quoi</strong>.</li></ul>
+<ul><li>Enregistrer les remboursements réellement effectués.</li></ul>
+<ul><li>(Bonus) Lire automatiquement un ticket de caisse à partir d&#x27;une photo, grâce à</li></ul>
+<p>  l&#x27;intelligence artificielle.</p>
+<h3 class="">1.4 Comment lire ce rapport</h3>
+<p>Ce rapport s&#x27;adresse à un lecteur qui ne connaît ni le projet, ni Flutter, ni Firebase. Chaque terme technique est donc expliqué à sa première apparition avec une comparaison simple. Le rapport décrit <strong>uniquement ce que fait réellement le code</strong>. Partout où une information manque (par exemple le nom de l&#x27;encadrant), la mention <code>[À COMPLÉTER : …]</code> est utilisée : rien n&#x27;est inventé.</p>
+<hr/>
+<h2 class="chapitre">2. Analyse des besoins et fonctionnalités</h2>
+<h3 class="">2.1 Les acteurs</h3>
+<table><thead><tr><th>Acteur</th><th>Qui est-ce ?</th><th>Ce qu&#x27;il peut faire</th></tr></thead><tbody><tr><td><strong>Visiteur</strong></td><td>Personne non connectée</td><td>Créer un compte, se connecter, réinitialiser son mot de passe</td></tr><tr><td><strong>Utilisateur (membre)</strong></td><td>Personne connectée et membre d&#x27;un groupe</td><td>Créer un groupe, ajouter des dépenses, voir les soldes, enregistrer un remboursement</td></tr><tr><td><strong>Créateur du groupe</strong></td><td>Le membre qui a créé le groupe</td><td>Les droits du membre, plus : renommer le groupe, l&#x27;archiver, le supprimer</td></tr></tbody></table>
+<p><em>Règle importante :</em> on ne peut <strong>quitter un groupe que si son solde est nul</strong> (sinon on partirait en laissant une dette). Cette règle est vérifiée par l&#x27;interface avant d&#x27;autoriser le départ.</p>
+<h3 class="">2.2 Les besoins fonctionnels (F1 à F9)</h3>
+<table><thead><tr><th>Réf.</th><th>Fonctionnalité</th><th>Priorité</th><th>Implémentation constatée</th></tr></thead><tbody><tr><td><strong>F1</strong></td><td>Compte</td><td>Obligatoire</td><td>Inscription, connexion, profil, déconnexion, réinitialisation du mot de passe par e-mail. <strong>Réalisé.</strong></td></tr><tr><td><strong>F2</strong></td><td>Groupes</td><td>Obligatoire</td><td>Création avec nom et devise TND, code à 6 caractères, QR code, adhésion, départ si solde nul. <strong>Réalisé.</strong></td></tr><tr><td><strong>F3</strong></td><td>Ajouter une dépense</td><td>Obligatoire</td><td>Montant, date, catégorie, payeur, partage égal ou libre. <strong>Réalisé.</strong></td></tr><tr><td><strong>F4</strong></td><td>Liste des dépenses</td><td>Obligatoire</td><td>Liste en temps réel, filtre par catégorie, modification/suppression par l&#x27;auteur. <strong>Réalisé.</strong></td></tr><tr><td><strong>F5</strong></td><td>Soldes</td><td>Obligatoire</td><td>Total payé, part de chacun, solde coloré (positif / négatif / nul). <strong>Réalisé.</strong></td></tr><tr><td><strong>F6</strong></td><td>Remboursements</td><td>Obligatoire</td><td>Virements suggérés + historique des remboursements enregistrés. <strong>Réalisé.</strong></td></tr><tr><td><strong>F7</strong></td><td>Lecture d&#x27;un ticket par l&#x27;IA</td><td>Obligatoire</td><td>Code complet (photo → JSON → vérification). <strong>Non éprouvé sur un vrai ticket</strong> (voir §8).</td></tr><tr><td><strong>F8</strong></td><td>Statistiques</td><td>Bonus</td><td>Totaux par catégorie et par mois, moyenne. <strong>Réalisé.</strong></td></tr><tr><td><strong>F9</strong></td><td>Répartition par ligne de ticket</td><td>Bonus</td><td><strong>Non réalisé</strong> (l&#x27;IA lit les lignes mais on ne les répartit pas individuellement).</td></tr></tbody></table>
+<h3 class="">2.3 Tableau de synthèse « réalisée oui / non »</h3>
+<table><thead><tr><th>Fonctionnalité</th><th>Priorité</th><th>Réalisée ?</th></tr></thead><tbody><tr><td>F1 — Compte</td><td>Obligatoire</td><td><strong>Oui</strong></td></tr><tr><td>F2 — Groupes</td><td>Obligatoire</td><td><strong>Oui</strong></td></tr><tr><td>F3 — Ajouter une dépense</td><td>Obligatoire</td><td><strong>Oui</strong></td></tr><tr><td>F4 — Liste des dépenses</td><td>Obligatoire</td><td><strong>Oui</strong></td></tr><tr><td>F5 — Soldes</td><td>Obligatoire</td><td><strong>Oui</strong></td></tr><tr><td>F6 — Remboursements</td><td>Obligatoire</td><td><strong>Oui</strong></td></tr><tr><td>F7 — Lecture de ticket par IA</td><td>Obligatoire</td><td><strong>Oui (code), non validé sur ticket réel</strong></td></tr><tr><td>F8 — Statistiques</td><td>Bonus</td><td><strong>Oui</strong></td></tr><tr><td>F9 — Répartition par ligne</td><td>Bonus</td><td><strong>Non</strong></td></tr></tbody></table>
+<h3 class="">2.4 Besoins non fonctionnels</h3>
+<ul><li><strong>Temps réel :</strong> un changement (dépense ajoutée, membre rejoint) apparaît sans</li></ul>
+<p>  recharger l&#x27;écran.</p>
+<ul><li><strong>Sécurité :</strong> un membre ne voit que les groupes auxquels il appartient.</li></ul>
+<ul><li><strong>Robustesse :</strong> les erreurs techniques sont traduites en phrases claires.</li></ul>
+<ul><li><strong>Lisibilité :</strong> interface en français, couleurs sobres, gros chiffres.</li></ul>
+<hr/>
+<h2 class="chapitre">3. Technologies utilisées</h2>
+<p>Le projet repose sur trois briques : Flutter (l&#x27;affichage), Dart (le langage) et Firebase (tout ce qui est en ligne).</p>
+<table><thead><tr><th>Technologie</th><th>Rôle</th><th>Analogie simple</th></tr></thead><tbody><tr><td><strong>Flutter</strong></td><td>Construit l&#x27;interface sur Android, iOS et Web à partir d&#x27;un seul code</td><td>Une « imprimerie » qui dessine l&#x27;écran</td></tr><tr><td><strong>Dart</strong></td><td>Le langage dans lequel on écrit le code Flutter</td><td>La langue dans laquelle on donne les ordres</td></tr><tr><td><strong>Firebase Authentication</strong></td><td>Gère les comptes (e-mail + mot de passe)</td><td>Un « videur » qui vérifie les cartes d&#x27;identité</td></tr><tr><td><strong>Cloud Firestore</strong></td><td>Base de données en ligne, synchronisée en temps réel</td><td>Un <strong>classeur géant en ligne</strong> partagé</td></tr><tr><td><strong>Firebase AI Logic</strong></td><td>Envoie la photo d&#x27;un ticket à un modèle d&#x27;IA</td><td>Un « lecteur automatique » de tickets</td></tr><tr><td><strong>Firebase App Check</strong></td><td>Vérifie que les appels viennent bien de l&#x27;application</td><td>Un <strong>tampon de sécurité</strong> sur les requêtes</td></tr></tbody></table>
+<h3 class="">3.1 Les paquets (bibliothèques) utilisés</h3>
+<table><thead><tr><th>Paquet</th><th>Version</th><th>À quoi il sert</th></tr></thead><tbody><tr><td><code>firebase_core</code></td><td>^5.1.0</td><td>Démarrage de Firebase</td></tr><tr><td><code>firebase_auth</code></td><td>^7.0.1</td><td>Comptes et connexion</td></tr><tr><td><code>cloud_firestore</code></td><td>^7.1.0</td><td>Base de données</td></tr><tr><td><code>firebase_ai</code></td><td>^5.1.0</td><td>Lecture de ticket par IA</td></tr><tr><td><code>firebase_app_check</code></td><td>^0.5.1</td><td>Protection anti-abus</td></tr><tr><td><code>provider</code></td><td>^6.1.5+1</td><td>Partage de l&#x27;état (utilisateur connecté) entre écrans</td></tr><tr><td><code>image_picker</code></td><td>^1.2.4</td><td>Choisir / photographier une image</td></tr><tr><td><code>flutter_image_compress</code></td><td>^2.5.1</td><td>Compresser la photo avant l&#x27;envoi</td></tr><tr><td><code>qr_flutter</code></td><td>^4.1.0</td><td>Afficher un QR code</td></tr><tr><td><code>mobile_scanner</code></td><td>^7.5.0</td><td>Scanner un QR code avec la caméra</td></tr><tr><td><code>fl_chart</code></td><td>^1.3.0</td><td>Graphiques (camembert, barres)</td></tr><tr><td><code>intl</code></td><td>^0.20.3</td><td>Déclaré mais <strong>non utilisé</strong> dans le code actuel</td></tr><tr><td><code>cupertino_icons</code></td><td>^1.0.8</td><td>Déclaré mais <strong>non utilisé</strong></td></tr></tbody></table>
+<h3 class="">3.2 Le langage et la version</h3>
+<ul><li><strong>Dart</strong> est un langage <strong>typé</strong> : chaque variable a un type (un entier, un</li></ul>
+<p>  texte, une liste…). Le compilateur détecte donc beaucoup d&#x27;erreurs avant même d&#x27;exécuter l&#x27;application.</p>
+<ul><li>Environnement vérifié : <strong>Flutter 3.50.0 / Dart 3.14.0</strong>.</li></ul>
+<hr/>
+<h2 class="chapitre">4. Architecture de l&#x27;application</h2>
+<h3 class="">4.1 Principe : des couches séparées</h3>
+<p>L&#x27;application est découpée en <strong>couches</strong>. Chaque couche a un seul rôle et ne parle qu&#x27;à la couche juste en dessous.</p>
+<figure><img class="diag" src="file:///C:/Users/USER/Downloads/depenses_partagees/depenses_partagees/rapport_final/images/architecture.png"/></figure>
+<table><thead><tr><th>Couche</th><th>Dossier</th><th>Rôle</th></tr></thead><tbody><tr><td>Interface</td><td><code>lib/screens/</code>, <code>lib/widgets/</code></td><td>Affiche et réagit aux clics</td></tr><tr><td>État</td><td><code>lib/providers/</code></td><td>Retient « qui est connecté »</td></tr><tr><td>Dépôts</td><td><code>lib/repositories/</code></td><td>Seuls à parler à Firestore</td></tr><tr><td>Services</td><td><code>lib/services/</code></td><td>Calculs, sécurité, IA, règles métier</td></tr><tr><td>Modèles</td><td><code>lib/models/</code></td><td>Structures de données en Dart pur</td></tr><tr><td>Utilitaires</td><td><code>lib/utils/</code></td><td>Formatage des montants et des dates</td></tr></tbody></table>
+<h3 class="">4.2 La règle d&#x27;or : « un widget ne parle jamais directement à Firebase »</h3>
+<p>C&#x27;est la règle la plus importante du projet. Un <strong>widget</strong> (un morceau d&#x27;écran) n&#x27;écrit jamais <code>FirebaseFirestore.instance...</code>. Il passe toujours par un <strong>dépôt</strong> (une classe dédiée). Pourquoi ?</p>
+<ul><li><strong>Testabilité :</strong> on peut tester les calculs sans connexion Internet.</li></ul>
+<ul><li><strong>Clarté :</strong> si la base change, on ne modifie qu&#x27;un seul fichier.</li></ul>
+<ul><li><strong>Sécurité :</strong> les règles métier restent au même endroit.</li></ul>
+<p>Exemple concret : l&#x27;écran « Mes groupes » demande la liste à <code>GroupeRepository</code>, jamais à Firestore directement.</p>
+<pre>// lib/screens/accueil_screen.dart
+final _groupes = GroupeRepository();               // on passe par le dépôt
+
+StreamBuilder&lt;List&lt;Groupe&gt;&gt;(
+  stream: _groupes.mesGroupes(uid),                // le dépôt interroge Firestore
+  builder: (context, snapshot) {
+    final groupes = snapshot.data ?? const [];
+    // ... l&#x27;écran ne fait qu&#x27;afficher
+  },
+);</pre>
+<h3 class="">4.3 Le flux de données</h3>
+<p>Quand une dépense est ajoutée, voici le chemin parcouru :</p>
+<figure><img class="diag" src="file:///C:/Users/USER/Downloads/depenses_partagees/depenses_partagees/rapport_final/images/flux.png"/></figure>
+<p>Point technique important : les flux (<code>Stream</code>) sont créés <strong>une seule fois</strong> par écran, dans des champs <code>late final</code>, et non à chaque reconstruction.</p>
+<pre>// lib/screens/groupe_detail_screen.dart
+late final Stream&lt;Groupe?&gt; _groupeStream = _groupes.observerGroupe(widget.groupeId);
+late final Stream&lt;List&lt;Depense&gt;&gt; _depensesStream = _depenses.observerDepenses(widget.groupeId);
+late final Stream&lt;List&lt;Remboursement&gt;&gt; _remboursementsStream =
+    _remboursements.observerRemboursements(widget.groupeId);</pre>
+<hr/>
+<h2 class="chapitre">5. Base de données Firestore</h2>
+<h3 class="">5.1 Firestore en une phrase</h3>
+<p>Firestore range les données dans des <strong>collections</strong> (des tiroirs) qui contiennent des <strong>documents</strong> (des fiches). Une fiche peut elle-même contenir d&#x27;autres tiroirs : on parle de <strong>sous-collections</strong>. Le tout se met à jour en direct chez tous les utilisateurs connectés.</p>
+<h3 class="">5.2 Les collections du projet</h3>
+<table><thead><tr><th>Collection</th><th>Chemin</th><th>Contenu</th></tr></thead><tbody><tr><td><code>users</code></td><td><code>users/{uid}</code></td><td>Le profil public : nom, e-mail, date de création</td></tr><tr><td><code>groupes</code></td><td><code>groupes/{code}</code></td><td>Un groupe ; <strong>l&#x27;identifiant du document est le code d&#x27;invitation</strong></td></tr><tr><td><code>depenses</code></td><td><code>groupes/{groupeId}/depenses/{depenseId}</code></td><td>Les dépenses du groupe</td></tr><tr><td><code>remboursements</code></td><td><code>groupes/{groupeId}/remboursements/{id}</code></td><td>Les remboursements enregistrés</td></tr><tr><td><code>codes</code></td><td>—</td><td><strong>Non utilisée</strong> (voir justification ci-dessous)</td></tr></tbody></table>
+<figure><img class="diag" src="file:///C:/Users/USER/Downloads/depenses_partagees/depenses_partagees/rapport_final/images/firestore.png"/></figure>
+<h3 class="">5.3 Exemple de document (JSON)</h3>
+<p>Voici à quoi ressemble réellement un groupe et une dépense stockés dans Firestore :</p>
+<pre>// groupes/K7M2QP
+{
+  &quot;nom&quot;: &quot;Coloc Gafsa&quot;,
+  &quot;devise&quot;: &quot;TND&quot;,
+  &quot;createur&quot;: &quot;uid_d_ali&quot;,
+  &quot;membres&quot;: [&quot;uid_d_ali&quot;, &quot;uid_de_bilel&quot;, &quot;uid_de_chaima&quot;],
+  &quot;creeLe&quot;: &quot;2026-11-10T08:30:00.000Z&quot;,
+  &quot;archive&quot;: false
+}</pre>
+<pre>// groupes/K7M2QP/depenses/d1
+{
+  &quot;montant&quot;: 60000,
+  &quot;categorie&quot;: &quot;courses&quot;,
+  &quot;payeur&quot;: &quot;uid_d_ali&quot;,
+  &quot;parts&quot;: { &quot;uid_d_ali&quot;: 20000, &quot;uid_de_bilel&quot;: 20000, &quot;uid_de_chaima&quot;: 20000 },
+  &quot;date&quot;: &quot;2026-11-12T19:05:00.000Z&quot;,
+  &quot;auteur&quot;: &quot;uid_d_ali&quot;,
+  &quot;groupeId&quot;: &quot;K7M2QP&quot;
+}</pre>
+<p>Deux conventions à retenir :</p>
+<ul><li><strong>Les montants sont des entiers en millimes.</strong> <code>60000</code> signifie 60,000 DT.</li></ul>
+<p>  Le <strong>millime</strong> est la plus petite pièce du dinar : 1 dinar = 1 000 millimes. On évite ainsi les erreurs d&#x27;arrondi des nombres à virgule.</p>
+<ul><li><strong>Les dates sont en ISO 8601 UTC</strong>, puis relues en heure locale.</li></ul>
+<h3 class="">5.4 Pourquoi avoir supprimé la collection <code>codes</code> ?</h3>
+<p>Le cahier des charges proposait une collection <code>codes/{code}</code> qui aurait fait le lien entre un code et un groupe. Le code réel a fait un <strong>autre choix</strong> :</p>
+<ul><li>L&#x27;identifiant du document <code>groupes/{code}</code> <strong>est</strong> le code d&#x27;invitation.</li></ul>
+<ul><li>Avantage : un code ne peut jamais pointer vers un groupe supprimé.</li></ul>
+<ul><li>Avantage : les règles de sécurité vérifient directement l&#x27;existence du groupe.</li></ul>
+<pre>// lib/repositories/groupe_repository.dart
+// Choix assumé : l&#x27;identifiant du document `groupes/{id}` est le code
+// d&#x27;invitation. Le cahier des charges propose une collection `codes/{code}` ;
+// avec un seul document, un code ne peut pas pointer vers un groupe supprimé.</pre>
+<h3 class="">5.5 <code>firestore.indexes.json</code></h3>
+<p>Ce fichier est <strong>vide</strong> : le projet n&#x27;utilise aucun index composite. Le tri des groupes se fait côté application.</p>
+<pre>// lib/repositories/groupe_repository.dart
+// Tri côté client : évite de déployer un index composite.
+groupes.sort((a, b) =&gt; b.creeLe.compareTo(a.creeLe));</pre>
+<hr/>
+<h2 class="chapitre">6. Fonctionnement écran par écran</h2>
+<p>Cette section décrit les écrans principaux. Pour chacun : à quoi il sert, comment on l&#x27;utilise, puis un court extrait de code.</p>
+<h3 class="">6.1 Connexion / inscription (<code>auth_screen.dart</code>)</h3>
+<p><strong>À quoi ça sert :</strong> entrer dans l&#x27;application. Un seul écran gère les deux modes « Se connecter » et « Créer un compte ».</p>
+<p><strong>Usage :</strong> on saisit e-mail et mot de passe. Un lien permet de réinitialiser le mot de passe par e-mail.</p>
+<figure><img class="capture" src="file:///C:/Users/USER/Downloads/depenses_partagees/depenses_partagees/docs/captures/09-01-auth-connexion.png"/></figure>
+<p class="legende">Figure 1 — Écran de connexion.</p>
+<pre>// lib/screens/auth_screen.dart
+Future&lt;void&gt; _valider() async {
+  if (!_formKey.currentState!.validate()) return;   // vérifie les champs
+  setState(() =&gt; _chargement = true);
+  try {
+    if (_modeInscription) {
+      await _auth.inscrire(nom: _nomCtrl.text, email: _emailCtrl.text,
+          motDePasse: _mdpCtrl.text);
+    } else {
+      await _auth.connecter(email: _emailCtrl.text, motDePasse: _mdpCtrl.text);
+    }
+  } catch (e) {
+    setState(() =&gt; _erreur = AuthService.messageErreur(e)); // message clair
+  } finally {
+    if (mounted) setState(() =&gt; _chargement = false);
+  }
+}</pre>
+<figure><img class="capture" src="file:///C:/Users/USER/Downloads/depenses_partagees/depenses_partagees/docs/captures/09-02-auth-inscription.png"/></figure>
+<p class="legende">Figure 2 — Écran d&#x27;inscription.</p>
+<h3 class="">6.2 Mes groupes (<code>accueil_screen.dart</code>)</h3>
+<p><strong>À quoi ça sert :</strong> voir tous les groupes dont on est membre, avec son <strong>solde personnel</strong> dans chacun.</p>
+<p><strong>Usage :</strong> on crée un groupe (nom + devise), on en rejoint un avec un code ou un QR code, on ouvre un groupe d&#x27;un simple clic.</p>
+<figure><img class="capture" src="file:///C:/Users/USER/Downloads/depenses_partagees/depenses_partagees/docs/captures/09-03-accueil.png"/></figure>
+<p class="legende">Figure 3 — Liste des groupes avec le solde personnel.</p>
+<pre>// lib/repositories/groupe_repository.dart
+/// Groupes dont [uid] est membre, du plus récent au plus ancien.
+Stream&lt;List&lt;Groupe&gt;&gt; mesGroupes(String uid) {
+  return _groupes
+      .where(&#x27;membres&#x27;, arrayContains: uid)   // seulement mes groupes
+      .snapshots()                            // mise à jour en temps réel
+      .map(_depuisSnapshot);
+}</pre>
+<h3 class="">6.3 Création d&#x27;un groupe</h3>
+<p><strong>À quoi ça sert :</strong> créer un espace de dépenses partagées.</p>
+<p><strong>Usage :</strong> on donne un nom, l&#x27;application génère un <strong>code à 6 caractères</strong> que les amis saisissent pour rejoindre le groupe.</p>
+<pre>// lib/services/code_invitation.dart
+// On retire les caractères ambigus à l&#x27;oral ou à la saisie : O/0, I/1 et L.
+const String alphabetInvitation = &#x27;ABCDEFGHJKLMNPQRSTUVWXYZ23456789&#x27;;
+
+String genererCodeInvitation({Random? aleatoire}) {
+  final hasard = aleatoire ?? Random.secure();
+  return List.generate(6, (_) =&gt; alphabetInvitation[hasard.nextInt(alphabetInvitation.length)]).join();
+}</pre>
+<blockquote><strong>Remarque honnête.</strong> Le commentaire annonce le retrait de <code>L</code>, mais <code>L</code> figure toujours dans l&#x27;alphabet : seuls <code>O</code>, <code>I</code>, <code>0</code> et <code>1</code> sont réellement retirés.</blockquote>
+<h3 class="">6.4 Inviter / scanner un code (<code>dialogue_invitation.dart</code>, <code>scanner_invitation_screen.dart</code>)</h3>
+<p><strong>À quoi ça sert :</strong> partager le code d&#x27;invitation, avec un QR code à scanner.</p>
+<p><strong>Usage :</strong> on affiche le code (copiable) et le QR ; l&#x27;ami le scanne avec la caméra, ou saisit le code à la main.</p>
+<p class="a-inserer">[CAPTURE À INSÉRER : dialogue « Inviter des amis »]</p>
+<figure><img class="capture" src="file:///C:/Users/USER/Downloads/depenses_partagees/depenses_partagees/docs/captures/09-16-scanner-qr.png"/></figure>
+<p class="legende">Figure 4 — Écran de scan du QR code.</p>
+<pre>// lib/screens/scanner_invitation_screen.dart
+// L&#x27;écran ne connaît pas Firestore : il rend un code valide à l&#x27;écran
+// « Mes groupes », qui effectue ensuite l&#x27;adhésion.
+Future&lt;void&gt; _detecter(BarcodeCapture capture) async {
+  if (_traite) return;
+  for (final barcode in capture.barcodes) {
+    final valeur = barcode.rawValue;
+    if (valeur == null) continue;
+    final code = normaliserCode(valeur);
+    if (!codeInvitationValide(code)) return;      // code invalide : on s&#x27;arrête
+    _traite = true;
+    await _controleur.stop();
+    if (mounted) Navigator.of(context).pop(code);  // rend le code à l&#x27;accueil
+    return;
+  }
+}</pre>
+<blockquote><strong>Bug réel connu.</strong> Le dialogue d&#x27;invitation ne s&#x27;affiche pas dans la version web (erreur <code>RenderBox was not laid out</code>, due au <code>QrImageView</code> dans un <code>AlertDialog</code>). C&#x27;est pourquoi aucune capture de ce dialogue n&#x27;est fournie.</blockquote>
+<h3 class="">6.5 Détail d&#x27;un groupe (<code>groupe_detail_screen.dart</code>)</h3>
+<p><strong>À quoi ça sert :</strong> le cœur de l&#x27;application. Quatre onglets : <strong>Dépenses</strong>, <strong>Soldes</strong>, <strong>Remboursements</strong>, <strong>Statistiques</strong>.</p>
+<p><strong>Usage :</strong> on choisit un onglet ; le menu permet de renommer, archiver, supprimer le groupe ou le quitter.</p>
+<figure><img class="capture" src="file:///C:/Users/USER/Downloads/depenses_partagees/depenses_partagees/docs/captures/09-05-groupe-depenses.png"/></figure>
+<p class="legende">Figure 5 — Détail d&#x27;un groupe, onglet « Dépenses ».</p>
+<pre>// lib/screens/groupe_detail_screen.dart
+late final Stream&lt;Groupe?&gt; _groupeStream = _groupes.observerGroupe(widget.groupeId);
+late final Stream&lt;List&lt;Depense&gt;&gt; _depensesStream = _depenses.observerDepenses(widget.groupeId);
+late final Stream&lt;List&lt;Remboursement&gt;&gt; _remboursementsStream =
+    _remboursements.observerRemboursements(widget.groupeId);</pre>
+<figure><img class="capture" src="file:///C:/Users/USER/Downloads/depenses_partagees/depenses_partagees/docs/captures/09-04-actions-groupe.png"/></figure>
+<p class="legende">Figure 6 — Menu d&#x27;actions sur un groupe.</p>
+<h3 class="">6.6 Ajouter une dépense (<code>nouvelle_depense_screen.dart</code>)</h3>
+<p><strong>À quoi ça sert :</strong> enregistrer une dépense et la répartir entre les membres.</p>
+<p><strong>Usage :</strong> on saisit le montant, la date, la catégorie, qui a payé, puis on choisit <strong>partage égal</strong> ou <strong>répartition libre</strong>.</p>
+<figure><img class="capture" src="file:///C:/Users/USER/Downloads/depenses_partagees/depenses_partagees/docs/captures/09-11-nouvelle-depense.png"/></figure>
+<p class="legende">Figure 7 — Formulaire d&#x27;ajout d&#x27;une dépense.</p>
+<pre>// lib/repositories/depense_repository.dart
+Future&lt;Depense&gt; ajouter(Depense depense) async {
+  // Filet de sécurité : les `assert` du modèle disparaissent en release.
+  if (!depense.partsEquilibrees) {
+    throw ArgumentError(&#x27;La somme des parts doit être égale au montant.&#x27;);
+  }
+  final reference = _depenses(depense.groupeId).doc();
+  final complete = depense.copyWith(id: reference.id);
+  await reference.set(complete.toMap());
+  return complete;
+}</pre>
+<figure><img class="capture" src="file:///C:/Users/USER/Downloads/depenses_partagees/depenses_partagees/docs/captures/09-12-repartition-libre.png"/></figure>
+<p class="legende">Figure 8 — Répartition libre de la dépense.</p>
+<h3 class="">6.7 Liste des dépenses (<code>onglet_depenses.dart</code>)</h3>
+<p><strong>À quoi ça sert :</strong> voir toutes les dépenses, filtrées par catégorie.</p>
+<p><strong>Usage :</strong> on filtre avec des puces ; seul <strong>l&#x27;auteur</strong> d&#x27;une dépense peut la modifier ou la supprimer.</p>
+<figure><img class="capture" src="file:///C:/Users/USER/Downloads/depenses_partagees/depenses_partagees/docs/captures/09-07-liste-depenses.png"/></figure>
+<p class="legende">Figure 9 — Liste des dépenses avec filtre par catégorie.</p>
+<h3 class="">6.8 Soldes (<code>onglet_soldes.dart</code>)</h3>
+<p><strong>À quoi ça sert :</strong> montrer, pour chaque membre, <strong>ce qu&#x27;il a payé</strong>, <strong>sa part</strong> et son <strong>solde</strong>. Vert = on lui doit de l&#x27;argent, rouge = il doit de l&#x27;argent.</p>
+<figure><img class="capture" src="file:///C:/Users/USER/Downloads/depenses_partagees/depenses_partagees/docs/captures/09-08-soldes.png"/></figure>
+<p class="legende">Figure 10 — Onglet « Soldes ».</p>
+<pre>// lib/widgets/onglet_soldes.dart
+final soldes = calculerSoldes(groupe.membres, depenses, remboursements);
+final totalPaye = {for (final m in groupe.membres) m: 0};
+final partDue = {for (final m in groupe.membres) m: 0};
+for (final depense in depenses) {
+  totalPaye[depense.payeur] = (totalPaye[depense.payeur] ?? 0) + depense.montant;
+  depense.parts.forEach((m, part) =&gt; partDue[m] = (partDue[m] ?? 0) + part);
+}
+// ... puis chaque membre voit son total payé, sa part et son solde coloré</pre>
+<h3 class="">6.9 Remboursements (<code>onglet_remboursements.dart</code>)</h3>
+<p><strong>À quoi ça sert :</strong> proposer les <strong>virements</strong> qui remettent les comptes à zéro, et garder l&#x27;historique des remboursements effectués.</p>
+<p><strong>Usage :</strong> on appuie sur « Enregistrer » à côté d&#x27;un virement suggéré pour le noter comme réellement effectué.</p>
+<figure><img class="capture" src="file:///C:/Users/USER/Downloads/depenses_partagees/depenses_partagees/docs/captures/09-09-remboursements.png"/></figure>
+<p class="legende">Figure 11 — Virements suggérés et historique.</p>
+<h3 class="">6.10 Statistiques (<code>onglet_statistiques.dart</code>, F8)</h3>
+<p><strong>À quoi ça sert :</strong> visualiser les dépenses par <strong>catégorie</strong> (camembert) et par <strong>mois</strong> (barres), avec le total et la moyenne.</p>
+<figure><img class="capture" src="file:///C:/Users/USER/Downloads/depenses_partagees/depenses_partagees/docs/captures/09-10-statistiques.png"/></figure>
+<p class="legende">Figure 12 — Statistiques par catégorie et par mois.</p>
+<h3 class="">6.11 Profil (<code>profil_screen.dart</code>, F1)</h3>
+<p><strong>À quoi ça sert :</strong> voir et modifier son nom, se déconnecter.</p>
+<figure><img class="capture" src="file:///C:/Users/USER/Downloads/depenses_partagees/depenses_partagees/docs/captures/09-18-profil.png"/></figure>
+<p class="legende">Figure 13 — Écran de profil.</p>
+<h3 class="">6.12 Groupe archivé</h3>
+<p><strong>À quoi ça sert :</strong> un groupe archivé reste consultable mais n&#x27;accepte plus de nouvelles dépenses ni de nouveaux membres.</p>
+<figure><img class="capture" src="file:///C:/Users/USER/Downloads/depenses_partagees/depenses_partagees/docs/captures/09-06-groupe-archive.png"/></figure>
+<p class="legende">Figure 14 — Un groupe archivé.</p>
+<hr/>
+<h2 class="chapitre">7. Les calculs, pas à pas</h2>
+<h3 class="">7.1 Les trois règles de calcul</h3>
+<ol><li><strong>Qui paie est crédité</strong> du montant total qu&#x27;il a avancé.</li></ol>
+<ol><li><strong>Chaque participant est débité</strong> de sa part.</li></ol>
+<ol><li><strong>Un remboursement</strong> augmente le solde de celui qui rembourse et diminue celui</li></ol>
+<p>   qui reçoit (puisqu&#x27;il a été payé).</p>
+<p>Un solde <strong>positif</strong> signifie « on lui doit de l&#x27;argent ». Un solde <strong>négatif</strong> signifie « il doit de l&#x27;argent ».</p>
+<pre>// lib/services/calcul.dart
+Map&lt;String, int&gt; calculerSoldes(List&lt;String&gt; membres, List&lt;Depense&gt; depenses,
+    List&lt;Remboursement&gt; remboursements) {
+  final soldes = {for (final m in membres) m: 0};
+  for (final d in depenses) {
+    soldes[d.payeur] = (soldes[d.payeur] ?? 0) + d.montant; // crédité
+    d.parts.forEach((uid, part) =&gt; soldes[uid] = (soldes[uid] ?? 0) - part); // débité
+  }
+  for (final r in remboursements) {
+    soldes[r.de] = (soldes[r.de] ?? 0) + r.montant;
+    soldes[r.a]  = (soldes[r.a]  ?? 0) - r.montant;
+  }
+  return soldes;
+}</pre>
+<h3 class="">7.2 Le partage égal sans perte de millime</h3>
+<p>Quand on partage 10,000 DT (10 000 millimes) entre 3 personnes, la division tombe mal. L&#x27;application distribue le <strong>reste</strong> aux premiers participants pour que la somme soit <strong>exactement</strong> égale au montant.</p>
+<pre>// lib/utils/money.dart
+/// 10000 entre 3 -&gt; [3334, 3333, 3333] ; la somme est toujours exacte
+List&lt;int&gt; partageEgal(int montant, int nbParticipants) {
+  final base = montant ~/ nbParticipants;
+  final reste = montant % nbParticipants;
+  return List.generate(nbParticipants, (i) =&gt; i &lt; reste ? base + 1 : base);
+}</pre>
+<h3 class="">7.3 Exemple chiffré complet : Ali, Bilel et Chaima</h3>
+<p>Groupe « Coloc Gafsa », 3 membres, toutes les dépenses <strong>partagées à parts égales</strong> :</p>
+<table><thead><tr><th>Dépense</th><th>Catégorie</th><th>Montant</th><th>Payé par</th><th>Part de chacun</th></tr></thead><tbody><tr><td>D1</td><td>Courses</td><td>60,000 DT</td><td>Ali</td><td>20,000 DT</td></tr><tr><td>D2</td><td>Restauration</td><td>30,000 DT</td><td>Bilel</td><td>10,000 DT</td></tr><tr><td>D3</td><td>Factures</td><td>45,000 DT</td><td>Chaima</td><td>15,000 DT</td></tr><tr><td><strong>Total</strong></td><td></td><td><strong>135,000 DT</strong></td><td></td><td></td></tr></tbody></table>
+<p><strong>Étape 1 — Créditer les payeurs et débiter les parts.</strong></p>
+<table><thead><tr><th>Membre</th><th>A payé (+)</th><th>Sa part totale (−)</th><th><strong>Solde</strong></th></tr></thead><tbody><tr><td>Ali</td><td>+60,000</td><td>−20,000 −10,000 −15,000 = −45,000</td><td><strong>+15,000 DT</strong></td></tr><tr><td>Bilel</td><td>+30,000</td><td>−45,000</td><td><strong>−15,000 DT</strong></td></tr><tr><td>Chaima</td><td>+45,000</td><td>−45,000</td><td><strong>0 DT</strong></td></tr><tr><td><strong>Vérification</strong></td><td></td><td></td><td><strong>15 000 − 15 000 + 0 = 0</strong> ✔</td></tr></tbody></table>
+<p>La somme des soldes vaut toujours <strong>zéro</strong> : c&#x27;est la preuve que le calcul est juste.</p>
+<p><strong>Étape 2 — Proposer les virements.</strong> L&#x27;algorithme prend le plus gros débiteur (Bilel, −15 000) et le plus gros créancier (Ali, +15 000), puis les solde.</p>
+<p><strong>Résultat : Bilel rembourse 15,000 DT à Ali.</strong> Après ce virement, tout le monde est à zéro.</p>
+<h3 class="">7.4 L&#x27;algorithme des virements</h3>
+<p>Le principe est simple : tant qu&#x27;il reste un débiteur et un créancier, on transfère le plus petit des deux montants.</p>
+<pre>// lib/services/calcul.dart
+final dette = -restes[debiteur]!;   // ce que le débiteur doit
+final credit = restes[creancier]!;  // ce que le créancier attend
+final montant = dette &lt; credit ? dette : credit;
+virements.add(Virement(de: debiteur!, a: creancier!, montant: montant));
+restes[debiteur!]  = restes[debiteur]!  + montant;
+restes[creancier!] = restes[creancier]! - montant;</pre>
+<blockquote><strong>Remarque honnête.</strong> L&#x27;interface promet « le plus petit nombre de virements ». L&#x27;algorithme employé est un algorithme <strong>glouton</strong> : il produit <strong>au plus n−1 virements</strong> pour n membres, mais il n&#x27;est pas toujours <strong>optimal</strong>. C&#x27;est une simplification assumée.</blockquote>
+<hr/>
+<h2 class="chapitre">8. Lecture d&#x27;un ticket par l&#x27;IA</h2>
+<h3 class="">8.1 À quoi ça sert</h3>
+<p>Au lieu de recopier une facture à la main, on <strong>photographie le ticket</strong>. L&#x27;IA lit les informations (commerce, date, total, catégorie, articles) et pré-remplit le formulaire. L&#x27;utilisateur <strong>vérifie</strong> ensuite avant d&#x27;enregistrer.</p>
+<h3 class="">8.2 Comment ça marche, étape par étape</h3>
+<ol><li>L&#x27;utilisateur prend une photo (<code>image_picker</code>).</li></ol>
+<ol><li>La photo est <strong>compressée</strong> (≈ 1280 px, qualité 80) pour aller plus vite.</li></ol>
+<ol><li>Le service envoie la photo au modèle <strong>Gemini</strong> via Firebase AI Logic.</li></ol>
+<ol><li>On impose une <strong>consigne</strong> et un <strong>schéma JSON</strong> : la réponse doit être un</li></ol>
+<p>   objet JSON au format exact.</p>
+<ol><li>Le JSON est converti en objet <code>TicketLu</code> (montants en millimes).</li></ol>
+<ol><li>L&#x27;écran de <strong>vérification</strong> montre la photo, les champs lus et l&#x27;<strong>écart</strong></li></ol>
+<p>   éventuel entre la somme des lignes et le total.</p>
+<ol><li>L&#x27;utilisateur <strong>confirme</strong> ou corrige, puis la dépense est créée.</li></ol>
+<h3 class="">8.3 La consigne donnée à l&#x27;IA</h3>
+<pre>// lib/services/lecture_ticket.dart
+Tu lis la photo d&#x27;un ticket de caisse tunisien.
+Réponds uniquement avec un objet JSON valide, sans texte autour, au format :
+{&quot;commerce&quot;: &quot;...&quot;, &quot;date&quot;: &quot;AAAA-MM-JJ&quot;, &quot;total&quot;: 47.350, &quot;devise&quot;: &quot;TND&quot;,
+ &quot;categorie&quot;: &quot;courses&quot;, &quot;lignes&quot;: [{&quot;libelle&quot;: &quot;article&quot;, &quot;montant&quot;: 8.400}]}
+Règles :
+- tous les montants sont en dinars, avec exactement 3 décimales ;
+- la date est au format AAAA-MM-JJ et ne peut pas être dans le futur ;
+- n&#x27;invente aucun montant : si une valeur est illisible, laisse-la absente.</pre>
+<h3 class="">8.4 Le schéma JSON imposé</h3>
+<p>Pour éviter les réponses fantaisistes, on décrit à l&#x27;avance la <strong>forme</strong> attendue :</p>
+<pre>// lib/services/lecture_ticket.dart
+static final Schema _schemaTicket = Schema.object(properties: {
+  &#x27;commerce&#x27;: Schema.string(),
+  &#x27;date&#x27;: Schema.string(),
+  &#x27;total&#x27;: Schema.number(),
+  &#x27;devise&#x27;: Schema.string(),
+  &#x27;categorie&#x27;: Schema.enumString(enumValues: libellesCategories.keys.toList()),
+  &#x27;lignes&#x27;: Schema.array(items: Schema.object(properties: {
+    &#x27;libelle&#x27;: Schema.string(),
+    &#x27;montant&#x27;: Schema.number(),
+  })),
+});</pre>
+<h3 class="">8.5 Le modèle et ses paramètres</h3>
+<ul><li>Modèle utilisé : <strong><code>gemini-2.5-flash</code></strong>.</li></ul>
+<ul><li><code>temperature: 0.1</code> : la réponse est <strong>très peu créative</strong>, donc plus fiable.</li></ul>
+<ul><li>Un <strong>délai</strong> limite le temps d&#x27;attente.</li></ul>
+<h3 class="">8.6 Les garde-fous (ce qui protège l&#x27;utilisateur)</h3>
+<table><thead><tr><th>Garde-fou</th><th>Rôle</th></tr></thead><tbody><tr><td>Schéma JSON imposé</td><td>Force une structure de réponse</td></tr><tr><td>Température basse</td><td>Réduit l&#x27;invention de valeurs</td></tr><tr><td>Consigne « n&#x27;invente aucun montant »</td><td>Limite les hallucinations</td></tr><tr><td>Conversion en millimes</td><td>Évite les erreurs de virgule flottante</td></tr><tr><td>Champs « douteux » signalés</td><td>L&#x27;IA indique ce qu&#x27;elle n&#x27;a pas lu avec certitude</td></tr><tr><td>Écran de vérification</td><td>L&#x27;utilisateur <strong>valide</strong> avant enregistrement</td></tr><tr><td>Contrôle de l&#x27;écart lignes/total</td><td>Détecte une incohérence</td></tr></tbody></table>
+<h3 class="">8.7 Les limites de l&#x27;IA (à dire honnêtement)</h3>
+<ul><li><strong>Code non éprouvé sur un vrai ticket.</strong> La chaîne complète existe, mais la</li></ul>
+<p>  fonctionnalité F7 n&#x27;a <strong>pas été testée sur une photo réelle</strong> dans le cadre de ce projet.</p>
+<ul><li><strong>L&#x27;IA peut se tromper</strong> : chiffres mal lus, date fausse, catégorie mal</li></ul>
+<p>  choisie.</p>
+<ul><li><strong>Dépendance à Internet</strong> et au <strong>quota gratuit</strong> du service.</li></ul>
+<ul><li><strong>Pas de disponibilité partout</strong> : certaines régions ne sont pas desservies.</li></ul>
+<ul><li><strong>La répartition par ligne (F9) n&#x27;est pas faite</strong> : l&#x27;IA lit les articles, mais</li></ul>
+<p>  on ne les attribue pas individuellement à des personnes.</p>
+<ul><li><strong>Aucune image n&#x27;est stockée</strong> : la photo reste en mémoire et n&#x27;est jamais</li></ul>
+<p>  écrite dans Firestore.</p>
+<h3 class="">8.8 Écran de vérification</h3>
+<p class="a-inserer">[CAPTURE À INSÉRER : écran « Vérification du ticket » (photo + champs lus)]</p>
+<p class="a-inserer">[CAPTURE À INSÉRER : écran « Écart détecté » entre la somme des lignes et le total]</p>
+<hr/>
+<h2 class="chapitre">9. Sécurité</h2>
+<h3 class="">9.1 Deux niveaux de protection</h3>
+<ol><li><strong>Les règles Firestore</strong> (<code>firestore.rules</code>) : c&#x27;est le <strong>serveur</strong> qui décide</li></ol>
+<p>   qui a le droit de lire ou d&#x27;écrire. Impossible à contourner depuis l&#x27;application.</p>
+<ol><li><strong>App Check</strong> : vérifie que les requêtes viennent bien de l&#x27;application</li></ol>
+<p>   officielle et non d&#x27;un script malveillant.</p>
+<h3 class="">9.2 Les grands principes des règles</h3>
+<table><thead><tr><th>Ressource</th><th>Lecture</th><th>Écriture</th></tr></thead><tbody><tr><td><code>users/{uid}</code></td><td>Tout utilisateur connecté</td><td><strong>Seulement son propre</strong> profil</td></tr><tr><td><code>groupes/{id}</code></td><td>Connecté (pour rejoindre) ; liste = ses groupes</td><td>Créateur pour renommer/archiver ; adhésion/départ contrôlés</td></tr><tr><td><code>depenses</code></td><td><strong>Membres du groupe</strong></td><td>Membres ; modifier/supprimer = <strong>auteur</strong> (ou créateur)</td></tr><tr><td><code>remboursements</code></td><td><strong>Membres du groupe</strong></td><td>Membres ; <strong>jamais modifiables</strong> (on supprime et recrée)</td></tr></tbody></table>
+<pre>// firestore.rules
+match /groupes/{groupeId} {
+  allow get: if estConnecte();
+  allow list: if estConnecte() &amp;&amp; request.auth.uid in resource.data.membres;
+  allow delete: if estCreateurDuGroupe(groupeId);
+}</pre>
+<h3 class="">9.3 Les règles « fines »</h3>
+<ul><li>Un <strong>non-membre</strong> peut seulement <strong>s&#x27;ajouter lui-même</strong> à la liste des membres</li></ul>
+<p>  (<code>adhesionSeule</code>) — et uniquement si le groupe est <strong>actif</strong>.</p>
+<ul><li>Un membre peut seulement <strong>retirer son propre uid</strong> (<code>departSeul</code>).</li></ul>
+<ul><li>Un <strong>groupe archivé</strong> refuse toute nouvelle dépense (<code>groupeActif</code>).</li></ul>
+<pre>// firestore.rules
+// Un membre peut seulement retirer son propre uid de `membres`.
+function departSeul() {
+  return request.auth.uid in resource.data.membres
+      &amp;&amp; !(request.auth.uid in request.resource.data.membres)
+      &amp;&amp; resource.data.membres.hasAll(request.resource.data.membres)
+      &amp;&amp; request.resource.data.membres.size() == resource.data.membres.size() - 1;
+}</pre>
+<h3 class="">9.4 Limites connues des règles (honnêteté)</h3>
+<p>Firestore ne sait <strong>pas additionner</strong> les valeurs d&#x27;une map dans une règle. Donc :</p>
+<ul><li><strong>« somme des parts = montant »</strong> n&#x27;est <strong>pas vérifiée côté serveur</strong> ; elle</li></ul>
+<p>  l&#x27;est dans le modèle (<code>assert</code>) et dans le dépôt (contrôle en release).</p>
+<ul><li>Les champs <strong><code>payeur</code></strong> et les <strong>clés de </strong><strong><code>parts</code></strong> ne sont <strong>pas</strong> contrôlés</li></ul>
+<p>  par les règles.</p>
+<ul><li>Le <strong>départ à solde nul</strong> n&#x27;est imposé que par <strong>l&#x27;interface</strong>, pas par le</li></ul>
+<p>  serveur.</p>
+<ul><li>La <strong>suppression d&#x27;un groupe</strong> n&#x27;est pas atomique (les sous-collections sont</li></ul>
+<p>  vidées d&#x27;abord).</p>
+<hr/>
+<h2 class="chapitre">10. Interface et design</h2>
+<h3 class="">10.1 Principes</h3>
+<ul><li><strong>Material 3</strong> : la charte graphique récente de Google.</li></ul>
+<ul><li><strong>Palette pastel</strong> : lavande, menthe et pêche, douces et lisibles.</li></ul>
+<ul><li><strong>Tout est centralisé</strong> dans <code>lib/theme/app_theme.dart</code> : aucune couleur codée</li></ul>
+<p>  « en dur » dans les écrans.</p>
+<ul><li><strong>Thèmes clair et sombre</strong> fournis.</li></ul>
+<pre>// lib/theme/app_theme.dart
+abstract final class Palette {
+  static const Color primaire    = Color(0xFF8B7CF6); // lavande
+  static const Color secondaire  = Color(0xFF6FCFAE); // menthe
+  static const Color tertiaire   = Color(0xFFFFB59E); // pêche
+  static const Color fond        = Color(0xFFF8F7FF); // fond très clair
+}</pre>
+<h3 class="">10.2 Tableau de la palette</h3>
+<table><thead><tr><th>Rôle</th><th>Nom</th><th>Code</th><th>Aperçu</th></tr></thead><tbody><tr><td>Couleur principale</td><td>Lavande</td><td><code>#8B7CF6</code></td><td>pastille violette</td></tr><tr><td>Lavande claire</td><td>Primaire clair</td><td><code>#E9E5FF</code></td><td>fond de pastille</td></tr><tr><td>Couleur secondaire</td><td>Menthe</td><td><code>#6FCFAE</code></td><td>pastille verte</td></tr><tr><td>Menthe foncée</td><td>Secondaire foncé</td><td><code>#1F7A5C</code></td><td>texte sur menthe</td></tr><tr><td>Couleur tertiaire</td><td>Pêche</td><td><code>#FFB59E</code></td><td>pastille orangée</td></tr><tr><td>Fond général</td><td>Fond</td><td><code>#F8F7FF</code></td><td>très clair</td></tr><tr><td>Surface (cartes)</td><td>Surface</td><td><code>#FFFFFF</code></td><td>blanc</td></tr><tr><td>Bordure douce</td><td>Bordure</td><td><code>#ECE9FB</code></td><td>—</td></tr><tr><td>Texte principal</td><td>Texte</td><td><code>#2B2A3A</code></td><td>gris très foncé</td></tr><tr><td>Texte secondaire</td><td>Texte secondaire</td><td><code>#6E6B85</code></td><td>gris</td></tr><tr><td>Solde positif</td><td>Solde positif</td><td><code>#2E9E7A</code></td><td>vert</td></tr><tr><td>Solde négatif</td><td>Solde négatif</td><td><code>#D9576B</code></td><td>rouge</td></tr><tr><td>Erreur</td><td>Erreur</td><td><code>#D9576B</code></td><td>rouge</td></tr><tr><td>Avertissement</td><td>Avertissement</td><td><code>#E8A33D</code></td><td>orange</td></tr></tbody></table>
+<h3 class="">10.3 Éléments récurrents</h3>
+<ul><li><strong>Avatars à initiales</strong> : chaque personne ou groupe reçoit une pastille de</li></ul>
+<p>  couleur <strong>stable</strong> (calculée à partir du nom), donc toujours la même.</p>
+<ul><li><strong>Couleurs de catégories</strong> : chaque catégorie garde la même couleur d&#x27;un</li></ul>
+<p>  graphique à l&#x27;autre (courses, restauration, transport…).</p>
+<ul><li><strong>États vides</strong> (<code>etat_vide.dart</code>) : quand une liste est vide, un message</li></ul>
+<p>  explique quoi faire au lieu d&#x27;afficher un écran blanc.</p>
+<pre>// lib/theme/app_theme.dart
+Color couleurAvatar(String cle) {
+  if (cle.isEmpty) return _pastelsAvatars.first;
+  final somme = cle.codeUnits.fold&lt;int&gt;(0, (total, code) =&gt; total + code);
+  return _pastelsAvatars[somme % _pastelsAvatars.length];
+}</pre>
+<hr/>
+<h2 class="chapitre">11. Tests effectués et difficultés rencontrées</h2>
+<h3 class="">11.1 Tests</h3>
+<ul><li><strong>73 tests unitaires</strong>, tous réussis (<code>flutter test</code>).</li></ul>
+<ul><li>10 fichiers de test, environ 710 lignes, dans le dossier <code>test/</code>.</li></ul>
+<ul><li>Les tests portent surtout sur la <strong>logique pure</strong> : calculs de soldes,</li></ul>
+<p>  virements, partage égal, conversion des montants, lecture d&#x27;un ticket (sans réseau), génération et validation des codes.</p>
+<pre>// test/ (extrait représentatif)
+test(&#x27;partageEgal ne perd aucun millime&#x27;, () {
+  final parts = partageEgal(10000, 3);   // 10,000 DT entre 3
+  expect(parts, [3334, 3333, 3333]);
+  expect(parts.reduce((a, b) =&gt; a + b), 10000); // somme exacte
+});</pre>
+<ul><li><strong><code>flutter analyze</code></strong> : 18 <code>info</code> seulement, toutes du même type</li></ul>
+<p>  (<code>deprecated_member_use</code> sur l&#x27;import <code>package:flutter/material.dart</code>, renommé <code>material_ui</code> par Flutter 3.50). <strong>Aucune erreur, aucun avertissement.</strong></p>
+<h3 class="">11.2 Difficultés rencontrées</h3>
+<table><thead><tr><th>Difficulté</th><th>Comment elle a été traitée</th></tr></thead><tbody><tr><td><strong>Erreurs d&#x27;arrondi des montants</strong></td><td>Tout stocker en <strong>entiers de millimes</strong></td></tr><tr><td><strong>Synchronisation temps réel</strong></td><td>Utiliser les <code>Stream</code> Firestore (<code>snapshots</code>)</td></tr><tr><td><strong>Le QR code dans une boîte de dialogue (web)</strong></td><td>Bug connu, non résolu : <code>RenderBox was not laid out</code></td></tr><tr><td><strong>Sécurité Firestore complexe</strong></td><td>Écrire des <strong>fonctions de règles</strong> réutilisables</td></tr><tr><td><strong>Coût d&#x27;un index composite</strong></td><td>Trier <strong>côté client</strong> (petit volume)</td></tr><tr><td><strong>Messages d&#x27;erreur techniques</strong></td><td>Un traducteur <code>messageErreurFirestore</code></td></tr><tr><td><strong>L&#x27;IA peut inventer des valeurs</strong></td><td>Consigne stricte + schéma + vérification humaine</td></tr></tbody></table>
+<hr/>
+<h2 class="chapitre">12. Limites et perspectives</h2>
+<h3 class="">12.1 Limites actuelles</h3>
+<ul><li><strong>F7 non validé</strong> sur un vrai ticket.</li></ul>
+<ul><li><strong>F9 (répartition par ligne) non réalisé.</strong></li></ul>
+<ul><li><strong>Virements non optimaux</strong> (algorithme glouton).</li></ul>
+<ul><li><strong>Départ à solde nul</strong> imposé seulement par l&#x27;interface.</li></ul>
+<ul><li><strong>Pas de vérification serveur</strong> de la somme des parts.</li></ul>
+<ul><li><strong>Cache des noms jamais invalidé</strong> : si un nom change, l&#x27;ancien peut rester.</li></ul>
+<ul><li><strong>Suppression de groupe non atomique.</strong></li></ul>
+<ul><li>Un <strong>message d&#x27;erreur brut</strong> subsiste dans l&#x27;écran profil.</li></ul>
+<ul><li><code>intl</code> et <code>cupertino_icons</code> <strong>déclarés mais inutilisés</strong>.</li></ul>
+<ul><li><strong>Bug du dialogue d&#x27;invitation en web.</strong></li></ul>
+<h3 class="">12.2 Perspectives</h3>
+<ul><li><strong>Répartir les lignes d&#x27;un ticket</strong> entre les personnes (F9).</li></ul>
+<ul><li><strong>Algorithme de virements optimal</strong> (moins de transferts).</li></ul>
+<ul><li><strong>Valider F7</strong> sur de vrais tickets et améliorer les consignes.</li></ul>
+<ul><li><strong>Historique des dépenses supprimées</strong> (corbeille).</li></ul>
+<ul><li><strong>Notifications</strong> quand une dépense est ajoutée.</li></ul>
+<ul><li><strong>Export PDF / CSV</strong> des comptes d&#x27;un groupe.</li></ul>
+<ul><li><strong>Validation renforcée côté serveur</strong> (Cloud Functions).</li></ul>
+<ul><li><strong>Plusieurs devises</strong> par groupe (aujourd&#x27;hui TND par défaut).</li></ul>
+<hr/>
+<h2 class="chapitre">13. Conclusion</h2>
+<p>Ce projet a permis de construire, de bout en bout, une application mobile <strong>fonctionnelle</strong> de gestion de dépenses partagées. Les fonctions <strong>obligatoires F1 à F6</strong> sont réalisées et testées ; la fonction <strong>bonus F8</strong> (statistiques) l&#x27;est aussi. La lecture de ticket par IA (<strong>F7</strong>) est <strong>codée</strong> mais n&#x27;a pas encore été éprouvée sur une photo réelle, et la répartition par ligne (<strong>F9</strong>) reste à faire.</p>
+<p>Au-delà du résultat, le projet a surtout permis de mettre en pratique :</p>
+<ul><li>une <strong>architecture en couches</strong> claire, où aucun widget ne parle directement à</li></ul>
+<p>  Firebase ;</p>
+<ul><li>une <strong>modélisation Firestore</strong> réfléchie (code = identifiant de groupe,</li></ul>
+<p>  montants en millimes) ;</p>
+<ul><li>des <strong>règles de sécurité</strong> solides côté serveur ;</li></ul>
+<ul><li>une <strong>gestion honnête de l&#x27;incertitude</strong> : tests, traduction des erreurs, et</li></ul>
+<p>  documentation explicite des limites.</p>
+<p>Le travail a été mené <strong>individuellement</strong>, de la conception à la rédaction des tests et de ce rapport.</p>
+<hr/>
+<h2 class="chapitre">14. Annexes</h2>
+<h3 class="">14.1 Glossaire</h3>
+<table><thead><tr><th>Terme</th><th>Explication simple</th></tr></thead><tbody><tr><td><strong>Flutter</strong></td><td>Outil de Google pour créer des applications mobiles avec un seul code</td></tr><tr><td><strong>Dart</strong></td><td>Le langage de programmation utilisé avec Flutter</td></tr><tr><td><strong>Firebase</strong></td><td>Les services en ligne de Google (comptes, base de données, IA)</td></tr><tr><td><strong>Firestore</strong></td><td>La base de données en ligne, en temps réel (le « classeur géant »)</td></tr><tr><td><strong>Widget</strong></td><td>Un morceau d&#x27;interface (bouton, carte, écran)</td></tr><tr><td><strong>Stream</strong></td><td>Un flux de données qui se met à jour tout seul</td></tr><tr><td><strong>Repository (dépôt)</strong></td><td>Classe qui centralise l&#x27;accès aux données</td></tr><tr><td><strong>Millime</strong></td><td>La plus petite pièce du dinar : 1 DT = 1 000 millimes</td></tr><tr><td><strong>TND</strong></td><td>Le dinar tunisien, devise par défaut du projet</td></tr><tr><td><strong>JSON</strong></td><td>Un format texte pour structurer des données</td></tr><tr><td><strong>IA / Gemini</strong></td><td>Le modèle d&#x27;intelligence artificielle qui lit les tickets</td></tr><tr><td><strong>App Check</strong></td><td>Le « tampon de sécurité » qui vérifie l&#x27;origine des requêtes</td></tr><tr><td><strong>QR code</strong></td><td>Un carré noir et blanc qui contient un code d&#x27;invitation</td></tr><tr><td><strong>Règle Firestore</strong></td><td>Une condition écrite côté serveur qui autorise ou refuse un accès</td></tr><tr><td><strong>Clé API / quota</strong></td><td>Le droit d&#x27;utiliser un service, avec une limite d&#x27;usage</td></tr></tbody></table>
+<h3 class="">14.2 Commandes utiles</h3>
+<pre># Installer les dépendances
+flutter pub get
+
+# Lancer l&#x27;application (web)
+flutter run -d chrome
+
+# Lancer les tests
+flutter test
+
+# Vérifier le code
+flutter analyze
+
+# Construire la version web
+flutter build web</pre>
+<h3 class="">14.3 Arborescence simplifiée du projet</h3>
+<pre>depenses_partagees/
+├─ lib/
+│  ├─ main.dart                 # point de départ de l&#x27;application
+│  ├─ theme/app_theme.dart      # palette et thèmes (clair / sombre)
+│  ├─ models/                   # Groupe, Depense, Remboursement, TicketLu
+│  ├─ repositories/             # accès Firestore (groupes, dépenses…)
+│  ├─ services/                 # calculs, sécurité, IA, codes, erreurs
+│  ├─ screens/                  # écrans (auth, accueil, groupe, profil…)
+│  ├─ widgets/                  # morceaux d&#x27;interface réutilisables
+│  ├─ providers/                # état partagé (session)
+│  └─ utils/                    # montants et dates
+├─ test/                        # 73 tests unitaires
+├─ firestore.rules              # règles de sécurité
+├─ firestore.indexes.json       # index (vide)
+└─ pubspec.yaml                 # dépendances du projet</pre>
+<hr/>
+<h3 class="">Éléments restant à compléter</h3>
+<p>Cette section liste <strong>toutes</strong> les mentions <code>[À COMPLÉTER]</code> du rapport. Elles correspondent à des informations qui ne figurent <strong>pas</strong> dans le code source et qui ne doivent donc pas être inventées.</p>
+<ul><li><code>[À COMPLÉTER : nom de l&#x27;encadrant]</code> (page de garde).</li></ul>
+<ul><li><code>[CAPTURE À INSÉRER : dialogue « Inviter des amis »]</code> — <strong>aucune capture</strong> :</li></ul>
+<p>  bug d&#x27;affichage en web.</p>
+<ul><li><code>[CAPTURE À INSÉRER : écran « Vérification du ticket »]</code> — <strong>aucune capture</strong> :</li></ul>
+<p>  F7 non éprouvé sur un vrai ticket.</p>
+<ul><li><code>[CAPTURE À INSÉRER : écran « Écart détecté »]</code> — <strong>aucune capture</strong>.</li></ul>
+<p>Les 14 autres écrans sont illustrés par de <strong>vraies captures</strong> (figures 1 à 14).</p></body></html>

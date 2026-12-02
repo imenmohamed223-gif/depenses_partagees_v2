@@ -1,0 +1,10 @@
+flowchart TD
+    A["AuthScreen<br/>connexion / inscription"] -->|session établie| B["AccueilScreen<br/>Mes groupes"]
+    B -->|icône profil| P["ProfilScreen"]
+    B -->|code ou QR| C["GroupeDetailScreen"]
+    B -->|FAB| D["Créer / rejoindre / scanner"]
+    D --> C
+    C -->|FAB Dépense| E["NouvelleDepenseScreen"]
+    E -->|Scanner un ticket| V["VerificationTicketScreen"]
+    V -->|Valider / Corriger| E
+    D -->|Scanner| S["ScannerInvitationScreen"]

@@ -1,0 +1,3080 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>تقرير مشروع Dépenses partagées — Mini-projet 7</title>
+<link rel="stylesheet" href="fonts_cairo.css">
+<style>
+  @page { size: A4; margin: 13mm 14mm 13mm 14mm; }
+
+  * { box-sizing: border-box; }
+
+  html, body { margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Cairo', 'Segoe UI', Tahoma, sans-serif;
+    direction: rtl;
+    text-align: right;
+    color: #1f2937;
+    font-size: 10.2pt;
+    line-height: 1.78;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  h1, h2, h3, h4 { color: #0f766e; line-height: 1.4; margin: 0 0 8px 0; break-after: avoid; }
+
+  h2 {
+    font-size: 17pt;
+    border-bottom: 2.5px solid #99f6e4;
+    padding-bottom: 6px;
+    margin: 0 0 14px 0;
+  }
+
+  h3 { font-size: 12.4pt; margin-top: 13px; color: #115e59; }
+  h4 { font-size: 11pt; margin-top: 11px; color: #134e4a; }
+
+  p { margin: 0 0 7px 0; text-align: justify; }
+
+  ul, ol { margin: 4px 0 10px 0; padding-right: 22px; padding-left: 0; }
+  li { margin-bottom: 2px; }
+
+  strong { color: #0f172a; }
+
+  .page-break { break-before: page; }
+
+  /* ---------- couverture ---------- */
+  .cover {
+    min-height: 252mm;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    text-align: center;
+    break-after: page;
+    border-top: 7px solid #0f766e;
+    border-bottom: 7px solid #0f766e;
+    padding: 8mm 6mm;
+  }
+  .cover-top { width: 100%; }
+  .cover .republic { font-size: 12.5pt; font-weight: 700; color: #134e4a; margin-bottom: 2px; }
+  .cover .ministere { font-size: 9.6pt; color: #475569; margin-bottom: 7px; }
+  .cover .institut { font-size: 17pt; font-weight: 800; color: #0f766e; margin-bottom: 2px; }
+  .cover .departement { font-size: 10.4pt; color: #475569; margin-bottom: 16px; }
+  .cover .mini {
+    display: inline-block; background: #ccfbf1; color: #115e59; font-weight: 700;
+    border: 1px solid #5eead4; border-radius: 999px; padding: 3px 18px;
+    font-size: 10pt; margin-bottom: 12px;
+  }
+  .cover h1 { font-size: 26pt; color: #0f172a; margin: 4px 0 2px 0; }
+  .cover .subtitle { font-size: 12.5pt; color: #0f766e; font-weight: 700; margin: 0 0 8px 0; }
+  .cover .arabic-title { font-size: 19pt; font-weight: 800; color: #134e4a; margin: 2px 0 10px 0; }
+  .cover .description { max-width: 132mm; margin: 0 auto; color: #475569; font-size: 10pt; text-align: center; }
+  .cover-bottom { width: 100%; display: flex; justify-content: center; }
+  .cover-meta { width: 130mm; border-collapse: collapse; font-size: 10.2pt; text-align: right; }
+  .cover-meta td { padding: 5px 8px; border-bottom: 1px dashed #94a3b8; }
+  .cover-meta td:first-child { color: #0f766e; font-weight: 700; width: 50mm; }
+  .cover-meta .ligne-vide { color: #64748b; letter-spacing: 1px; }
+  .cover .year { margin-top: 10px; font-weight: 700; color: #134e4a; font-size: 10.8pt; }
+
+  /* ---------- sommaire ---------- */
+  .toc { break-after: page; }
+  .toc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5px 16px; margin-top: 10px; }
+  .toc-item {
+    border-bottom: 1px dotted #cbd5e1; padding: 4px 0;
+    font-size: 9.8pt; color: #334155;
+  }
+  .toc-item span {
+    display: inline-block; width: 19px; height: 19px; line-height: 19px;
+    text-align: center; border-radius: 50%; background: #ccfbf1; color: #115e59;
+    font-weight: 700; font-size: 8.6pt; margin-left: 6px;
+  }
+
+  /* ---------- blocs ---------- */
+  .lead {
+    font-size: 10.6pt; color: #334155; background: #f0fdfa;
+    border-right: 5px solid #14b8a6; padding: 10px 13px;
+    border-radius: 6px; margin-bottom: 12px; break-inside: avoid;
+  }
+  .note, .warning, .info, .danger {
+    padding: 9px 12px; border-radius: 5px; margin: 9px 0; break-inside: avoid;
+  }
+  .note { background: #f0fdfa; border-right: 5px solid #0f766e; }
+  .warning { background: #fff7ed; border-right: 5px solid #ea580c; }
+  .info { background: #eff6ff; border-right: 5px solid #2563eb; }
+  .danger { background: #fef2f2; border-right: 5px solid #dc2626; }
+
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin: 9px 0; }
+  .card {
+    border: 1px solid #d1d5db; border-radius: 8px; padding: 10px 12px;
+    background: #ffffff; break-inside: avoid;
+  }
+  .card h4 { margin-top: 0; }
+  .card p:last-child { margin-bottom: 0; }
+
+  table {
+    width: 100%; border-collapse: collapse; margin: 9px 0 13px 0;
+    font-size: 9.6pt; break-inside: auto;
+  }
+  tr { break-inside: avoid; }
+  th {
+    background: #0f766e; color: #ffffff; font-weight: 700;
+    padding: 6px 8px; border: 1px solid #115e59; text-align: right;
+  }
+  td { padding: 5px 8px; border: 1px solid #d1d5db; vertical-align: top; }
+  tr:nth-child(even) td { background: #f8fafc; }
+  td.ltr, th.ltr { direction: ltr; text-align: left; }
+
+  .badge {
+    display: inline-block; padding: 1px 8px; border-radius: 999px;
+    font-size: 8.6pt; font-weight: 700; white-space: nowrap;
+  }
+  .badge.ok { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+  .badge.todo { background: #ffedd5; color: #9a3412; border: 1px solid #fdba74; }
+  .badge.part { background: #fef9c3; color: #854d0e; border: 1px solid #fde047; }
+
+  pre, .code {
+    direction: ltr; text-align: left; unicode-bidi: isolate;
+    font-family: Consolas, 'Courier New', monospace;
+    font-size: 8.8pt; line-height: 1.6;
+    background: #0f172a; color: #e2e8f0;
+    border-radius: 6px; padding: 9px 11px;
+    overflow-wrap: anywhere; white-space: pre-wrap;
+    margin: 8px 0 11px 0; break-inside: avoid;
+  }
+  code {
+    direction: ltr; unicode-bidi: isolate;
+    font-family: Consolas, 'Courier New', monospace;
+    font-size: 9pt; background: #f1f5f9; color: #0f172a;
+    padding: 0 4px; border-radius: 3px; white-space: nowrap;
+  }
+  pre code { background: none; color: inherit; padding: 0; white-space: inherit; }
+
+  .file { font-size: 8.8pt; color: #64748b; font-weight: 400; }
+
+  .arch { display: flex; flex-direction: column; align-items: center; gap: 4px; margin: 12px 0; break-inside: avoid; }
+  .arch-box { width: 90%; border: 1px solid #99f6e4; background: #f0fdfa; border-radius: 7px; padding: 7px 12px; text-align: center; }
+  .arch-box strong { color: #115e59; }
+  .arch-arrow { color: #0f766e; font-size: 14pt; line-height: 1; }
+
+  .flow { display: flex; align-items: stretch; gap: 5px; margin: 10px 0; break-inside: avoid; }
+  .flow-step {
+    flex: 1; border: 1px solid #bae6fd; background: #f0f9ff;
+    border-radius: 6px; padding: 6px 5px; text-align: center;
+    font-size: 8.4pt; line-height: 1.5;
+  }
+  .flow-step b { display: block; color: #0369a1; margin-bottom: 2px; font-size: 8.8pt; }
+
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin: 9px 0; }
+  .model-card { border: 1px solid #cbd5e1; border-radius: 7px; overflow: hidden; break-inside: avoid; }
+  .model-card .head {
+    background: #134e4a; color: #ffffff; padding: 5px 8px;
+    font-weight: 700; font-size: 9.2pt; direction: ltr; text-align: left;
+  }
+  .model-card .body { padding: 6px 8px; font-size: 8.8pt; line-height: 1.65; }
+  .model-card .body b { color: #0f766e; }
+
+  .formula {
+    direction: ltr; text-align: center; background: #ecfdf5;
+    border: 1px solid #6ee7b7; border-radius: 7px; padding: 9px;
+    margin: 8px 0; font-weight: 700; color: #065f46; font-size: 9.4pt;
+    break-inside: avoid;
+  }
+
+  .small { font-size: 9pt; color: #475569; }
+  .muted { color: #64748b; }
+  .center { text-align: center; }
+  .checklist { list-style: none; padding-right: 0; }
+  .checklist li { padding-right: 2px; }
+  .footer-note {
+    margin-top: 16px; padding-top: 7px; border-top: 1px solid #cbd5e1;
+    font-size: 8.8pt; color: #64748b; text-align: center;
+  }
+  .kv td:first-child { width: 34%; font-weight: 700; color: #115e59; }
+  .no-break { break-inside: avoid; }
+</style>
+</head>
+<body>
+
+<!-- ==================== COUVERTURE ==================== -->
+<div class="cover">
+  <div class="cover-top">
+    <div class="republic">الجمهورية التونسية</div>
+    <div class="ministere">وزارة التعليم العالي والبحث العلمي</div>
+    <div class="institut">ISAE Gafsa</div>
+    <div class="departement">قسم الإعلامية التصرفية — Informatique de Gestion</div>
+
+    <div class="mini">Mini-projet 7</div>
+
+    <h1>Dépenses partagées</h1>
+    <div class="subtitle">تطبيق جوّال لتقسيم المصاريف بين الأصدقاء</div>
+    <div class="arabic-title">تقرير تقني مفصّل عن طريقة عمل التطبيق</div>
+
+    <p class="description">
+      وثيقة تقنية تعتمد حصراً على الكود المصدري للمشروع:
+      واجهات Flutter، خدمات Firebase، نموذج بيانات Firestore،
+      قواعد الأمان، الحسابات بالمليم، قراءة تذاكر الشراء بالذكاء
+      الاصطناعي، الإحصائيات، والاختبارات الآلية.
+    </p>
+  </div>
+
+  <div class="cover-bottom">
+    <div>
+      <table class="cover-meta">
+        <tr>
+          <td>أُنجز بواسطة</td>
+          <td class="ligne-vide">........................................................</td>
+        </tr>
+        <tr>
+          <td>الإطار المشرف</td>
+          <td class="ligne-vide">........................................................</td>
+        </tr>
+        <tr>
+          <td>المادة</td>
+          <td>تطوير تطبيقات جوّالة — Flutter / Firebase</td>
+        </tr>
+        <tr>
+          <td>نسخة الوثيقة</td>
+          <td>1.0 — 17 نوفمبر 2026</td>
+        </tr>
+      </table>
+      <div class="year">السنة الجامعية : 2026 / 2027</div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== SOMMAIRE ==================== -->
+<section class="toc">
+  <h2>فهرس المحتويات</h2>
+
+  <div class="lead">
+    يشرح هذا التقرير، بنداً بنداً، ما يفعله التطبيق فعلياً: كل معلومة
+    فيه مستخرجة من ملفات المشروع المذكورة بجانبها (المسار ورقم السطر
+    عند الحاجة). لم تُضف أي وظيفة غير موجودة في الكود، ولم يُعدَّل
+    أي سطر من التطبيق.
+  </div>
+
+  <div class="toc-grid">
+    <div class="toc-item"><span>1</span> المقدمة، الإشكالية وأهداف المشروع</div>
+    <div class="toc-item"><span>2</span> التقنيات والمكتبات ولماذا اختيرت</div>
+    <div class="toc-item"><span>3</span> البنية المعمارية وطبقاتها</div>
+    <div class="toc-item"><span>4</span> سيناريو استعمال كامل خطوة بخطوة</div>
+    <div class="toc-item"><span>5</span> الوظائف بالتفصيل (F1 → F9)</div>
+    <div class="toc-item"><span>6</span> شاشات التطبيق ومسؤولياتها</div>
+    <div class="toc-item"><span>7</span> نموذج بيانات Firestore</div>
+    <div class="toc-item"><span>8</span> قواعد الأمان في firestore.rules</div>
+    <div class="toc-item"><span>9</span> الحسابات: المليم، الأرصدة، التسديدات</div>
+    <div class="toc-item"><span>10</span> قراءة التذكرة بالذكاء الاصطناعي</div>
+    <div class="toc-item"><span>11</span> الإحصائيات ورسوم fl_chart</div>
+    <div class="toc-item"><span>12</span> الصلاحيات وإعدادات المنصّات</div>
+    <div class="toc-item"><span>13</span> الاختبارات والتحقق الآلي</div>
+    <div class="toc-item"><span>14</span> الحدود والمشاكل المعروفة</div>
+    <div class="toc-item"><span>15</span> العمل المتبقي والتحسينات المقترحة</div>
+    <div class="toc-item"><span>16</span> الخلاصة وأسئلة المناقشة المتوقعة</div>
+  </div>
+
+  <h3 style="margin-top:16px;">بطاقة تعريف المشروع</h3>
+  <table class="kv">
+    <tr><td>اسم المشروع</td><td><code>depenses_partagees</code> — « Dépenses partagées »</td></tr>
+    <tr><td>الإصدار</td><td><code>1.0.0+1</code> (من <code>pubspec.yaml</code>)</td></tr>
+    <tr><td>المنصّات المهيّأة</td><td>Android، iOS، Web (مع مجلدات macOS/Windows/Linux من قالب Flutter)</td></tr>
+    <tr><td>مشروع Firebase</td><td><code>depenses-partagees-6cff5</code></td></tr>
+    <tr><td>بيئة التطوير المتحقَّق منها</td><td>Flutter 3.50.0 — Dart 3.14.0 (stable)</td></tr>
+    <tr><td>عدد ملفات Dart في <code>lib/</code></td><td>36 ملفاً (5336 سطراً)</td></tr>
+    <tr><td>الاختبارات</td><td>73 اختباراً في 10 ملفات — <strong>كلها ناجحة</strong></td></tr>
+    <tr><td>التحليل الساكن</td><td><code>flutter analyze</code> : 0 أخطاء، 0 تحذيرات، 17 ملاحظة <code>info</code></td></tr>
+  </table>
+
+  <div class="note">
+    <strong>منهجية:</strong> تمت قراءة كل ملفات <code>lib/</code> و<code>test/</code>
+    و<code>firestore.rules</code> و<code>pubspec.yaml</code> و<code>firebase.json</code>
+    وبيانات Android وiOS، ثم شُغِّل <code>flutter test</code> و<code>flutter analyze</code>
+    في نسخة المشروع نفسها لتأكيد الأرقام الواردة في الفصل 13.
+  </div>
+</section>
+
+<!-- ==================== 1. INTRODUCTION ==================== -->
+<section class="page-break">
+  <h2>1. المقدمة، الإشكالية وأهداف المشروع</h2>
+
+  <h3>1.1 الإشكالية</h3>
+  <p>
+    في مجموعة من الأصدقاء أو زملاء السكن أو رفاق سفر، يدفع شخص واحد
+    غالباً ثمن الوجبة أو التاكسي أو مشتريات مشتركة، ثم يتراكم عدد
+    المصاريف ويصبح من الصعب معرفة <strong>من دفع ماذا</strong> و
+    <strong>من عليه أن يدفع لمن</strong>. الحساب اليدوي والرسائل
+    المتفرقة يؤدّيان إلى أخطاء ونسيان، خاصة عندما يشارك أكثر من
+    شخصين.
+  </p>
+
+  <h3>1.2 فكرة التطبيق</h3>
+  <p>
+    التطبيق ينظّم هذه العملية في <strong>مجموعة مشتركة</strong>
+    (groupe). كل مجموعة تحتوي قائمة أعضاء، ولكل عضو معرّف فريد
+    (<code>uid</code> من Firebase Authentication). داخل المجموعة
+    تُسجَّل:
+  </p>
+  <ul>
+    <li><strong>المصاريف (dépenses)</strong>: المبلغ، من دفع، من يشارك، وطريقة التقسيم.</li>
+    <li><strong>التسديدات (remboursements)</strong>: عمليات دفع فعلية بين عضوين لتسوية الحساب.</li>
+  </ul>
+  <p>
+    من هاتين القائمتين يحسب التطبيق في كل لحظة رصيد كل عضو، ثم يقترح
+    أقل عدد ممكن من التحويلات التي تجعل جميع الأرصدة صفراً.
+  </p>
+
+  <div class="lead">
+    <strong>الوعد الأساسي للتطبيق:</strong> « لا أحد يحسب يدوياً.
+    تكفي إضافة المصروف مرة واحدة، ويُحدَّث رصيد الجميع تلقائياً
+    وعلى كل الأجهزة. »
+  </div>
+
+  <h3>1.3 الأهداف الوظيفية</h3>
+  <ol>
+    <li>إنشاء حساب وتسجيل الدخول، مع استرجاع كلمة المرور بالبريد.</li>
+    <li>تعديل الاسم المعروض في الملف الشخصي.</li>
+    <li>إنشاء مجموعة، ودعوة الأصدقاء برمز من 6 أحرف أو برمز QR.</li>
+    <li>الانضمام إلى مجموعة برمز مكتوب أو بمسح QR بالكاميرا.</li>
+    <li>إضافة وتعديل وحذف المصاريف، بتقسيم متساوٍ أو مخصّص.</li>
+    <li>عرض المصاريف في الوقت الحقيقي مع تصفية حسب الفئة.</li>
+    <li>حساب أرصدة الأعضاء واقتراح التسديدات.</li>
+    <li>تسجيل التسديدات المنفّذة فعلاً والرجوع إليها.</li>
+    <li>قراءة تذكرة شراء من صورة بالذكاء الاصطناعي وتعبئة النموذج.</li>
+    <li>إحصائيات حسب الفئة وحسب الشهر.</li>
+    <li>أرشفة المجموعة القديمة (قراءة فقط) ثم حذفها عند الحاجة.</li>
+  </ol>
+
+  <h3>1.4 الأهداف التقنية</h3>
+  <ul>
+    <li>تطبيق Flutter واحد يعمل على Android والويب.</li>
+    <li>Firebase Authentication للحسابات، وCloud Firestore للبيانات الحية.</li>
+    <li>فصل صارم بين الواجهة والمنطق والوصول إلى البيانات.</li>
+    <li>تمثيل المال بأعداد صحيحة (<code>int</code>) بالمليم، لا <code>double</code>.</li>
+    <li>قواعد أمان Firestore تمنع أي وصول غير مصرّح به.</li>
+    <li>عدم تخزين أي مفتاح API داخل التطبيق.</li>
+    <li>اختبارات وحدة لكل منطق أعمال قابل للاختبار دون Firebase.</li>
+  </ul>
+
+  <h3>1.5 نطاق المشروع</h3>
+  <p>
+    المشروع أكاديمي (Mini-projet 7، السنة الجامعية 2026/2027). لذلك
+    رُكِّز على وضوح البنية، صحة الحسابات، أمان البيانات، وقابلية
+    الشرح في المناقشة، وليس على بناء منتج تجاري كامل. الميزات
+    الإضافية (مثل تقسيم التذكرة سطراً بسطر، الفصل 14) تُعتبر بونوس.
+  </p>
+
+  <div class="info">
+    <strong>ملاحظة حول اللغة:</strong> واجهة التطبيق مكتوبة بالفرنسية
+    بطلب من دفتر الشروط، والكود وتعليقاته بالفرنسية أيضاً. هذا
+    التقرير مكتوب بالعربية لتسهيل العرض، مع الإبقاء على أسماء
+    الملفات والفئات والدوال كما هي في الكود.
+  </div>
+</section>
+
+<!-- ==================== 2. TECHNOLOGIES ==================== -->
+<section class="page-break">
+  <h2>2. التقنيات والمكتبات ولماذا اختيرت</h2>
+
+  <p>
+    كل ما يلي مأخوذ حرفياً من قسم <code>dependencies</code> في
+    <code>pubspec.yaml</code>، مع دور كل مكتبة كما يظهر فعلاً في الكود.
+  </p>
+
+  <h3>2.1 بيئة التشغيل</h3>
+  <table>
+    <tr><th style="width:32%">العنصر</th><th>القيمة</th></tr>
+    <tr><td>إصدار Dart المطلوب</td><td><code>sdk: ^3.13.7</code></td></tr>
+    <tr><td>Flutter المستعمل</td><td>3.50.0 (stable) — Dart 3.14.0</td></tr>
+    <tr><td>الواجهة</td><td>Material 3 : <code>ThemeData(colorSchemeSeed: Colors.teal, useMaterial3: true)</code></td></tr>
+    <tr><td>اسم الحزمة</td><td><code>depenses_partagees</code> (استيراد الاختبارات: <code>package:depenses_partagees/...</code>)</td></tr>
+  </table>
+
+  <h3>2.2 المكتبات ودورها</h3>
+  <table>
+    <tr>
+      <th style="width:27%">المكتبة والإصدار</th>
+      <th style="width:33%">الدور الفعلي في الكود</th>
+      <th>لماذا هي</th>
+    </tr>
+    <tr>
+      <td class="ltr"><code>firebase_core ^5.1.0</code></td>
+      <td>تهيئة Firebase في <code>main.dart:14</code> عبر <code>Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform)</code>.</td>
+      <td>شرط تشغيل أي خدمة Firebase أخرى.</td>
+    </tr>
+    <tr>
+      <td class="ltr"><code>firebase_auth ^7.0.1</code></td>
+      <td>إنشاء الحساب، الدخول، الخروج، تغيير الاسم، إرسال رابط إعادة تعيين كلمة المرور، والاستماع إلى <code>authStateChanges()</code>.</td>
+      <td>إدارة هوية المستخدم دون تخزين كلمات المرور في التطبيق.</td>
+    </tr>
+    <tr>
+      <td class="ltr"><code>cloud_firestore ^7.1.0</code></td>
+      <td>تخزين المجموعات والمصاريف والتسديدات وملفات المستخدمين، مع <code>snapshots()</code> للتحديث الفوري.</td>
+      <td>قاعدة بيانات وثائقية مناسبة لهيكل «مجموعة ← مصاريف»، وتحديث حي بين الأجهزة.</td>
+    </tr>
+    <tr>
+      <td class="ltr"><code>firebase_ai ^5.1.0</code></td>
+      <td>استدعاء <code>FirebaseAI.googleAI()</code> والنموذج <code>gemini-2.5-flash</code> لقراءة صورة التذكرة.</td>
+      <td>الوصول إلى Gemini عبر مشروع Firebase، أي <strong>دون مفتاح API داخل التطبيق</strong>.</td>
+    </tr>
+    <tr>
+      <td class="ltr"><code>firebase_app_check ^0.5.1</code></td>
+      <td>تفعيل App Check في <code>main.dart:15</code> عبر <code>initialiserAppCheck()</code>.</td>
+      <td>يحمي خدمات Firebase (خاصة AI Logic) من الطلبات غير الموثوقة.</td>
+    </tr>
+    <tr>
+      <td class="ltr"><code>provider ^6.1.5+1</code></td>
+      <td><code>AuthService</code> و<code>SessionProvider</code> في <code>main.dart:17-23</code>، والوصول إليهما بـ <code>context.read</code> / <code>context.watch</code>.</td>
+      <td>حالة جلسة مشتركة بين الشاشات دون تمرير معاملات يدوياً.</td>
+    </tr>
+    <tr>
+      <td class="ltr"><code>image_picker ^1.2.4</code></td>
+      <td>التقاط صورة التذكرة أو اختيارها من المعرض في <code>nouvelle_depense_screen.dart:230</code>.</td>
+      <td>واجهة نظام جاهزة للكاميرا/المعرض على Android وiOS والويب.</td>
+    </tr>
+    <tr>
+      <td class="ltr"><code>flutter_image_compress ^2.5.1</code></td>
+      <td>ضغط الصورة إلى JPEG بعرض/ارتفاع 1280 بكسل وجودة 80 قبل الإرسال.</td>
+      <td>تقليل حجم البيانات ووقت الرد، مع الحفاظ على قراءة مقبولة.</td>
+    </tr>
+    <tr>
+      <td class="ltr"><code>qr_flutter ^4.1.0</code></td>
+      <td><code>QrImageView</code> في نافذة الدعوة لعرض رمز الدعوة.</td>
+      <td>توليد QR محلياً دون خدمة خارجية.</td>
+    </tr>
+    <tr>
+      <td class="ltr"><code>mobile_scanner ^7.5.0</code></td>
+      <td>كاميرا حية لقراءة QR في <code>ScannerInvitationScreen</code>.</td>
+      <td>قراءة QR على المنصّتين مع دعم الفلاش ومنع التكرار.</td>
+    </tr>
+    <tr>
+      <td class="ltr"><code>fl_chart ^1.3.0</code></td>
+      <td><code>PieChart</code> للفئات و<code>BarChart</code> للأشهر في <code>onglet_statistiques.dart</code>.</td>
+      <td>رسوم بيانية تفاعلية جاهزة ومتوافقة مع Flutter.</td>
+    </tr>
+    <tr>
+      <td class="ltr"><code>intl ^0.20.3</code></td>
+      <td><strong>غير مستعملة</strong>: لا يوجد أي <code>import 'package:intl/...'</code> في <code>lib/</code>.</td>
+      <td>أُضيفت في البداية لتنسيق التواريخ، ثم نُفِّذ التنسيق يدوياً في <code>utils/dates.dart</code>.</td>
+    </tr>
+    <tr>
+      <td class="ltr"><code>cupertino_icons ^1.0.8</code></td>
+      <td><strong>غير مستعملة</strong> صراحةً: لا يوجد استيراد لها ولا استخدام <code>CupertinoIcons</code>.</td>
+      <td>تأتي عادةً مع قالب Flutter الافتراضي؛ يمكن إزالتها بأمان.</td>
+    </tr>
+  </table>
+
+  <h3>2.3 مكتبات التطوير</h3>
+  <table>
+    <tr><th style="width:30%">المكتبة</th><th>الدور</th></tr>
+    <tr><td class="ltr"><code>flutter_test</code></td><td>إطار الاختبارات الرسمي (<code>test()</code>, <code>expect()</code>, <code>group()</code>).</td></tr>
+    <tr><td class="ltr"><code>flutter_lints ^6.0.0</code></td><td>تفعيل قواعد التحليل الجيدة عبر <code>include: package:flutter_lints/flutter.yaml</code>.</td></tr>
+  </table>
+
+  <h3>2.4 بخصوص «عدم وجود مفتاح API»</h3>
+  <p>
+    الملف <code>lib/firebase_options.dart</code> يحتوي على
+    <code>apiKey</code> و<code>appId</code> و<code>projectId</code>
+    لكل منصّة. هذه <strong>ليست أسراراً</strong> بل معرّفات عامة
+    يولّدها FlutterFire لتحديد مشروع Firebase من داخل التطبيق؛
+    الحماية الحقيقية تأتي من قواعد Firestore وApp Check. المهم أن
+    <strong>مفتاح Gemini</strong> غير موجود في المشروع: الاستدعاء
+    يمرّ عبر Firebase AI Logic المرتبط بالمشروع
+    (<code>lecture_ticket.dart:32</code>).
+  </p>
+
+  <div class="warning">
+    <strong>ملاحظة دقيقة:</strong> في إعداد App Check على الويب
+    (<code>app_check_service.dart:16-26</code>) لا يُفعَّل أي مزوّد
+    إلا في وضع <code>kDebugMode</code>. أي إصدار ويب للإنتاج سيحتاج
+    إضافة مفتاح reCAPTCHA، وإلا فإن AI Logic قد يرفض الطلبات.
+  </div>
+</section>
+
+<!-- ==================== 3. ARCHITECTURE ==================== -->
+<section class="page-break">
+  <h2>3. البنية المعمارية وطبقاتها</h2>
+
+  <p>
+    يعتمد المشروع بنية طبقية واضحة: كل مجلد في <code>lib/</code> له
+    مسؤولية واحدة. المبدأ المعلن في التعليقات هو أن
+    <strong>الشاشات لا تتحدث مباشرة مع Firebase ولا مع خدمة الذكاء
+    الاصطناعي</strong>.
+  </p>
+
+  <h3>3.1 الشجرة الحقيقية للمشروع</h3>
+  <pre>lib/
+├── main.dart                      // تهيئة Firebase + App Check + Provider
+├── firebase_options.dart          // توليد FlutterFire (معرّفات المنصّات)
+├── models/
+│   ├── modeles.dart               // Groupe, Depense, Remboursement, Virement
+│   └── ticket.dart                // TicketLu, LigneTicket, conversion millimes
+├── services/
+│   ├── auth_service.dart          // compte, profil, mot de passe oublié
+│   ├── calcul.dart                // calculerSoldes, calculerVirements
+│   ├── statistiques.dart          // agrégations pures (F8)
+│   ├── lecture_ticket.dart        // appel Gemini + validation + erreurs
+│   ├── image_ticket.dart          // compression de la photo
+│   ├── code_invitation.dart       // alphabet, génération, validation
+│   ├── regles_groupe.dart         // nom, départ avec solde nul
+│   ├── erreurs.dart               // exceptions métier + messages français
+│   └── app_check_service.dart     // App Check par plateforme
+├── repositories/
+│   ├── groupe_repository.dart     // groupes/{code}
+│   ├── depense_repository.dart    // groupes/{code}/depenses
+│   ├── remboursement_repository.dart
+│   └── utilisateur_repository.dart
+├── providers/
+│   └── session_provider.dart      // état de session partagé
+├── screens/
+│   ├── auth_screen.dart
+│   ├── accueil_screen.dart
+│   ├── groupe_detail_screen.dart
+│   ├── nouvelle_depense_screen.dart
+│   ├── verification_ticket_screen.dart
+│   ├── scanner_invitation_screen.dart
+│   └── profil_screen.dart
+├── widgets/
+│   ├── onglet_depenses.dart
+│   ├── onglet_soldes.dart
+│   ├── onglet_remboursements.dart
+│   ├── onglet_statistiques.dart
+│   ├── dialogue_invitation.dart
+│   ├── dialogue_texte.dart
+│   ├── noms_membres.dart
+│   ├── solde_groupe.dart
+│   └── etat_vide.dart
+└── utils/
+    ├── money.dart                 // format, parse, partageEgal
+    └── dates.dart                 // ISO UTC ↔ heure locale</pre>
+
+  <h3>3.2 دور كل طبقة</h3>
+  <table>
+    <tr><th style="width:22%">الطبقة</th><th style="width:40%">المسؤولية</th><th>أمثلة من الكود</th></tr>
+    <tr>
+      <td><strong>models</strong></td>
+      <td>تمثيل البيانات وقواعدها الداخلية (<code>assert</code>)، والتحويل من/إلى Firestore. Dart خالص بلا Firebase.</td>
+      <td class="ltr">Groupe.toMap(), Depense.fromMap(), TicketLu.depuisJson()</td>
+    </tr>
+    <tr>
+      <td><strong>services</strong></td>
+      <td>منطق الأعمال: حسابات، قواعد تسمية، رسائل أخطاء، استدعاء الذكاء الاصطناعي، تهيئة App Check.</td>
+      <td class="ltr">calculerSoldes(), calculerVirements(), LectureTicketService</td>
+    </tr>
+    <tr>
+      <td><strong>repositories</strong></td>
+      <td>المكان الوحيد الذي يعرف مسارات Firestore والاستعلامات والكتابة.</td>
+      <td class="ltr">GroupeRepository.mesGroupes(), DepenseRepository.ajouter()</td>
+    </tr>
+    <tr>
+      <td><strong>screens</strong></td>
+      <td>العرض والتفاعل: نماذج، تنقل، حوارات تأكيد، رسائل للمستخدم.</td>
+      <td class="ltr">AccueilScreen, GroupeDetailScreen, AuthScreen</td>
+    </tr>
+    <tr>
+      <td><strong>widgets</strong></td>
+      <td>مكوّنات واجهة قابلة لإعادة الاستخدام، تستقبل بيانات جاهزة عبر المعاملات.</td>
+      <td class="ltr">OngletSoldes, OngletStatistiques, NomsMembres</td>
+    </tr>
+    <tr>
+      <td><strong>providers</strong></td>
+      <td>حالة مشتركة واحدة فقط: هل هناك مستخدم مسجّل ومن هو.</td>
+      <td class="ltr">SessionProvider(ChangeNotifier)</td>
+    </tr>
+    <tr>
+      <td><strong>utils</strong></td>
+      <td>دوال مساعدة نقية للمال والتواريخ.</td>
+      <td class="ltr">parseMillimes(), partageEgal(), dateVersIso()</td>
+    </tr>
+  </table>
+
+  <h3>3.3 تدفق البيانات</h3>
+  <div class="arch">
+    <div class="arch-box"><strong>Widget / Screen</strong><br><span class="small">نموذج، زر، حوار تأكيد — لا يعرف Firestore</span></div>
+    <div class="arch-arrow">↓</div>
+    <div class="arch-box"><strong>Provider (الجلسة فقط)</strong><br><span class="small">SessionProvider → AuthService.utilisateurActuel</span></div>
+    <div class="arch-arrow">↓</div>
+    <div class="arch-box"><strong>Service</strong><br><span class="small">calcul · statistiques · lecture_ticket · règles</span></div>
+    <div class="arch-arrow">↓</div>
+    <div class="arch-box"><strong>Repository</strong><br><span class="small">groupes · depenses · remboursements · users</span></div>
+    <div class="arch-arrow">↓</div>
+    <div class="arch-box"><strong>Cloud Firestore / Firebase AI</strong><br><span class="small">Streams، قراءة/كتابة، Gemini 2.5 Flash</span></div>
+  </div>
+
+  <h3>3.4 دليل على أن الشاشات لا تتصل بـ Firebase مباشرة</h3>
+  <p>
+    بالبحث في مجلد <code>lib/screens/</code> عن
+    <code>cloud_firestore</code> أو <code>firebase_auth</code> أو
+    <code>firebase_ai</code> أو <code>FirebaseFirestore.instance</code>:
+    <strong>لا توجد أي نتيجة</strong>. كل استعمالات المفاتيح
+    البرمجية لـ Firebase محصورة في:
+  </p>
+  <table>
+    <tr><th style="width:45%">الملف</th><th>السطر</th></tr>
+    <tr><td class="ltr">repositories/groupe_repository.dart</td><td class="ltr">16 : FirebaseFirestore.instance</td></tr>
+    <tr><td class="ltr">repositories/depense_repository.dart</td><td class="ltr">10 : FirebaseFirestore.instance</td></tr>
+    <tr><td class="ltr">repositories/remboursement_repository.dart</td><td class="ltr">11 : FirebaseFirestore.instance</td></tr>
+    <tr><td class="ltr">repositories/utilisateur_repository.dart</td><td class="ltr">9 : FirebaseFirestore.instance</td></tr>
+    <tr><td class="ltr">services/auth_service.dart</td><td class="ltr">7-8 : FirebaseAuth.instance, FirebaseFirestore.instance</td></tr>
+    <tr><td class="ltr">services/lecture_ticket.dart</td><td class="ltr">32 : FirebaseAI.googleAI()</td></tr>
+  </table>
+
+  <h3>3.5 كيف تُستعمل الطبقات في الشاشة؟</h3>
+  <p>
+    مثال من <code>groupe_detail_screen.dart:34-47</code>: الشاشة تنشئ
+    ثلاث نسخ من المستودعات، ثم تبني ثلاثة <code>Stream</code>:
+  </p>
+  <pre>final _groupes = GroupeRepository();
+final _depenses = DepenseRepository();
+final _remboursements = RemboursementRepository();
+
+late final Stream&lt;Groupe?&gt; _groupeStream =
+    _groupes.observerGroupe(widget.groupeId);
+late final Stream&lt;List&lt;Depense&gt;&gt; _depensesStream =
+    _depenses.observerDepenses(widget.groupeId);
+late final Stream&lt;List&lt;Remboursement&gt;&gt; _remboursementsStream =
+    _remboursements.observerRemboursements(widget.groupeId);</pre>
+  <p>
+    ثم تُمرَّر النتائج إلى <code>OngletDepenses</code>،
+    <code>OngletSoldes</code>، <code>OngletRemboursements</code> و
+    <code>OngletStatistiques</code>. أي أن الودجات تستقبل
+    <strong>بيانات جاهزة</strong> (<code>List&lt;Depense&gt;</code> …)
+    ولا تعرف من أين جاءت، وهذا ما يجعلها قابلة للاختبار وإعادة
+    الاستعمال.
+  </p>
+
+  <h3>3.6 إدارة الحالة</h3>
+  <p>
+    <code>SessionProvider</code> (<code>session_provider.dart:13-40</code>)
+    يشترك في <code>AuthService.changementsUtilisateur</code>، ويحتفظ
+    بـ <code>_utilisateur</code> و<code>_initialise</code>. في
+    <code>main.dart:40-44</code> يُختار المسار:
+  </p>
+  <ul>
+    <li>قبل أول حدث من Firebase: مؤشّر تحميل.</li>
+    <li>مستخدم مسجّل: <code>AccueilScreen</code>.</li>
+    <li>غير مسجّل: <code>AuthScreen</code>.</li>
+  </ul>
+  <p>
+    هذا يفسّر عدم وجود شاشة تسجيل دخول منفصلة للخروج: عند
+    <code>signOut()</code> يتغيّر <code>SessionProvider</code>
+    تلقائياً فتُستبدل الشجرة بالكامل.
+  </p>
+
+  <div class="note">
+    <strong>ملاحظة معمارية:</strong> المستودعات تُنشأ داخل الشاشات
+    (<code>GroupeRepository()</code> …) بدل حقنها من الأعلى. هذا
+    مقبول في مشروع أكاديمي، لكنه يجعل استبدالها في اختبار واجهة أصعب.
+    لحسن الحظ، كل مستودع يقبل <code>FirebaseFirestore? db</code>
+    اختيارياً في مُنشئه، مما يسمح بحقن نسخة اختبار عند الحاجة.
+  </div>
+</section>
+
+<!-- ==================== 4. SCENARIO ==================== -->
+<section class="page-break">
+  <h2>4. سيناريو استعمال كامل خطوة بخطوة</h2>
+
+  <p>
+    هذا المثال يوضح كل ما يحدث فعلياً، من أول تشغيل إلى تصفية
+    الحسابات، مع أسماء الأزرار كما تظهر في الواجهة الفرنسية.
+  </p>
+
+  <h3>الخطوة 1 — إنشاء الحساب</h3>
+  <p>
+    يفتح المستخدم التطبيق فيجد <strong>AuthScreen</strong>. يضغط
+    « Pas de compte ? S'inscrire » فيظهر حقل « Nom ». بعد التحقق
+    (اسم غير فارغ، بريد يحتوي <code>@</code>، كلمة مرور 6 أحرف على
+    الأقل) يُنشئ <code>AuthService.inscrire()</code> حساب Firebase
+    ثم يكتب الوثيقة <code>users/{uid}</code> بالحقول
+    <code>nom</code> و<code>email</code> و<code>creeLe</code>
+    (serverTimestamp).
+  </p>
+  <div class="note">
+    عند نجاح العملية يتغيّر <code>SessionProvider</code> تلقائياً،
+    فتُستبدل شاشة الدخول بـ <strong>AccueilScreen</strong> دون أي
+    تنقل يدوي.
+  </div>
+
+  <h3>الخطوة 2 — إنشاء مجموعة</h3>
+  <p>
+    يضغط الزر العائم « Groupe » ثم « Créer un groupe ». بعد إدخال
+    الاسم (مثال: « Voyage à Djerba ») يُنفِّذ
+    <code>GroupeRepository.creerGroupe()</code> ما يلي:
+  </p>
+  <ol>
+    <li>التحقق من الاسم (<code>validerNomGroupe</code>: غير فارغ و ≤ 60 حرفاً).</li>
+    <li>توليد رمز من 6 أحرف بأبجدية من 32 حرفاً، عبر <code>Random.secure()</code>.</li>
+    <li>التأكد أن الوثيقة <code>groupes/{code}</code> غير موجودة (حتى 5 محاولات).</li>
+    <li>كتابة الوثيقة: <code>id</code> = الرمز، <code>createur</code> = uid، <code>membres</code> = [uid]، <code>archive</code> = false.</li>
+  </ol>
+
+  <h3>الخطوة 3 — دعوة الأصدقاء</h3>
+  <p>
+    تظهر مباشرة نافذة <strong>« Inviter des amis »</strong>
+    (<code>dialogue_invitation.dart</code>) بالرمز بخط كبير، ورمز
+    QR داخل <code>QrImageView</code> يحتوي <strong>الرمز نفسه</strong>
+    (لا رابط URL)، وزر « Copier le code » الذي ينسخه إلى الحافظة.
+  </p>
+
+  <h3>الخطوة 4 — الانضمام</h3>
+  <p>
+    الصديق يختار « Rejoindre avec un code » أو « Scanner un QR code ».
+    في الحالة الثانية تفتح <strong>ScannerInvitationScreen</strong>:
+    الكاميرا تعمل، وإطار توجيه في الوسط، وزر فلاش. عند قراءة QR:
+  </p>
+  <ol>
+    <li>يُنظَّف النص (<code>normaliserCode</code>: إزالة الفراغات وتحويل إلى أحرف كبيرة).</li>
+    <li>يُتحقق من الشكل بمطابقة <code>^[A-Z2-9]{6}$</code> فعلياً عبر الأبجدية المخصّصة.</li>
+    <li>إذا كان صالحاً يُعاد الرمز إلى الشاشة السابقة عبر <code>Navigator.pop(code)</code>، وتتوقف الكاميرا.</li>
+    <li><code>rejoindreGroupe()</code> يقرأ الوثيقة؛ إن لم توجد → <code>GroupeIntrouvableException</code>، وإن كانت مؤرشفة → <code>GroupeArchiveException</code>، وإن كان عضواً → يعيد المجموعة دون تعديل، وإلا يضيف uid بـ <code>FieldValue.arrayUnion</code>.</li>
+  </ol>
+
+  <h3>الخطوة 5 — إضافة مصروف</h3>
+  <p>
+    زر « Dépense » يفتح <strong>NouvelleDepenseScreen</strong>. يُملأ:
+    « Libellé » = Dîner، « Montant » = 30,000، « Payé par » = Ali،
+    « Catégorie » = Restauration، « Date » = اليوم، والمشاركون =
+    الجميع. خيار « Répartition égale » مفعّل افتراضياً، فيوزّع
+    <code>partageEgal(30000, 3)</code> المبلغ إلى
+    <code>[10000, 10000, 10000]</code>.
+  </p>
+  <p>
+    قبل الحفظ يتحقق التطبيق من أن مجموع الأنصبة يساوي المبلغ، ثم
+    ينشئ <code>Depense</code> (وفيه <code>assert</code> للتحقق نفسه)
+    ويستدعي <code>DepenseRepository.ajouter()</code> الذي يعيد التحقق
+    في وضع release.
+  </p>
+
+  <h3>الخطوة 6 — العرض الفوري والحساب</h3>
+  <p>
+    يعود المستخدم إلى <strong>GroupeDetailScreen</strong>. بما أن
+    الشاشة تسمع <code>snapshots()</code>، تظهر الدفعة الجديدة فوراً
+    عند الجميع دون تحديث يدوي. يحسب <code>calculerSoldes()</code>:
+  </p>
+  <div class="formula">
+    Ali : +30,000 (دفع) − 10,000 (حصته) = +20,000 DT<br>
+    Sana : 0 − 10,000 = −10,000 DT<br>
+    Mohamed : 0 − 10,000 = −10,000 DT
+  </div>
+
+  <h3>الخطوة 7 — تصفية الحساب</h3>
+  <p>
+    في تبويب « Remboursements » يقترح <code>calculerVirements()</code>:
+    « Sana doit 10,000 DT à Ali » و« Mohamed doit 10,000 DT à Ali ».
+    بعد الدفع الفعلي يضغط المستخدم « Payé »، فيظهر حوار تأكيد، ثم
+    تُكتب وثيقة في <code>remboursements</code>. ينخفض رصيد Ali
+    تدريجياً حتى يصبح الجميع عند الصفر، ويظهر « Tout le monde est à
+    jour ».
+  </p>
+
+  <h3>الخطوة 8 — الإحصائيات</h3>
+  <p>
+    تبويب « Statistiques » يعرض المجموع وعدد المصاريف والمتوسط،
+    ثم رسم دائري حسب الفئة ورسم أعمدة لآخر 6 أشهر فيها مصاريف.
+  </p>
+
+  <h3>الخطوة 9 — الأرشفة والحذف</h3>
+  <p>
+    بعد نهاية الرحلة، منشئ المجموعة فقط يجد قائمة « Gérer le groupe »
+    فيها « Renommer »، « Archiver » و« Supprimer ». الأرشفة تُخفي
+    زر إضافة المصروف وتُظهر شريط « Groupe archivé : consultation
+    seule »، وتمنع الانضمام والدوال الجديدة على مستوى القواعد أيضاً.
+    الحذف يمسح المصاريف ثم التسديدات (دفعات من 400 وثيقة) ثم وثيقة
+    المجموعة.
+  </p>
+
+  <h3>ملخّص ما يُكتب في Firestore خلال السيناريو</h3>
+  <table>
+    <tr><th>الخطوة</th><th>العملية</th><th>المسار</th></tr>
+    <tr><td>1</td><td>إنشاء ملف</td><td class="ltr">users/{uid}</td></tr>
+    <tr><td>2</td><td>إنشاء مجموعة</td><td class="ltr">groupes/{code}</td></tr>
+    <tr><td>4</td><td>تحديث membres</td><td class="ltr">groupes/{code}</td></tr>
+    <tr><td>5</td><td>إنشاء مصروف</td><td class="ltr">groupes/{code}/depenses/{autoId}</td></tr>
+    <tr><td>7</td><td>إنشاء تسديد</td><td class="ltr">groupes/{code}/remboursements/{autoId}</td></tr>
+    <tr><td>9</td><td>تحديث archive / حذف</td><td class="ltr">groupes/{code} + sous-collections</td></tr>
+  </table>
+</section>
+
+<!-- ==================== 5. FONCTIONNALITES ==================== -->
+<section class="page-break">
+  <h2>5. الوظائف بالتفصيل (F1 → F9)</h2>
+
+  <p>
+    ترقيم <code>F1…F9</code> مأخوذ من دفتر الشروط. الكود نفسه لا يذكر
+    إلا <code>F1</code> (الحساب والملف) و<code>F2</code> (مسح QR)
+    و<code>F8</code> (الإحصائيات) في تعليقاته؛ بقية الترقيم
+    اصطلاحي لتسهيل المتابعة.
+  </p>
+
+  <table>
+    <tr><th style="width:9%">الرمز</th><th style="width:37%">الوظيفة</th><th style="width:32%">الملفات الأساسية</th><th>الحالة</th></tr>
+    <tr><td>F1</td><td>الحساب، الدخول، كلمة المرور المنسية، الملف الشخصي</td><td class="ltr">auth_screen, profil_screen, auth_service, session_provider</td><td><span class="badge ok">منجز</span></td></tr>
+    <tr><td>F2</td><td>المجموعات: إنشاء، رمز، QR، انضمام، مغادرة، تسمية، أرشفة، حذف</td><td class="ltr">accueil_screen, groupe_detail_screen, groupe_repository</td><td><span class="badge ok">منجز</span></td></tr>
+    <tr><td>F3</td><td>إضافة/تعديل مصروف بتقسيم متساوٍ أو مخصّص</td><td class="ltr">nouvelle_depense_screen, depense_repository</td><td><span class="badge ok">منجز</span></td></tr>
+    <tr><td>F4</td><td>قائمة المصاريف الحية مع تصفية حسب الفئة</td><td class="ltr">onglet_depenses</td><td><span class="badge ok">منجز</span></td></tr>
+    <tr><td>F5</td><td>الأرصدة لكل عضو</td><td class="ltr">onglet_soldes, calcul.dart</td><td><span class="badge ok">منجز</span></td></tr>
+    <tr><td>F6</td><td>التسديدات المقترحة وسجلّها</td><td class="ltr">onglet_remboursements, remboursement_repository</td><td><span class="badge ok">منجز</span></td></tr>
+    <tr><td>F7</td><td>قراءة تذكرة شراء بالذكاء الاصطناعي</td><td class="ltr">lecture_ticket, ticket.dart, verification_ticket_screen</td><td><span class="badge part">الكود مكتمل — التجربة الحقيقية غير موثّقة</span></td></tr>
+    <tr><td>F8</td><td>إحصائيات حسب الفئة والشهر</td><td class="ltr">statistiques.dart, onglet_statistiques</td><td><span class="badge ok">منجز</span></td></tr>
+    <tr><td>F9</td><td>تخصيص كل سطر من التذكرة لأشخاص (بونوس)</td><td>—</td><td><span class="badge todo">غير منجز</span></td></tr>
+  </table>
+
+  <h3>5.1 المصادقة (F1) — <span class="file">auth_screen.dart · auth_service.dart</span></h3>
+  <p>
+    شاشة واحدة تخدم وضعين: الدخول والإنشاء، ويتغيّر الزر بين
+    « Se connecter » و« Créer mon compte ». الحقول الثلاثة
+    (Nom وE-mail وMot de passe) تُتحقَّق محلياً قبل أي طلب شبكة:
+  </p>
+  <table>
+    <tr><th style="width:26%">الحقل</th><th>قاعدة التحقق في الكود</th></tr>
+    <tr><td>Nom (إنشاء فقط)</td><td>غير فارغ بعد <code>trim()</code> — <code>auth_screen.dart:117</code></td></tr>
+    <tr><td>E-mail</td><td>يحتوي على <code>@</code> — <code>auth_screen.dart:131</code></td></tr>
+    <tr><td>Mot de passe</td><td>6 أحرف على الأقل — <code>auth_screen.dart:152</code></td></tr>
+  </table>
+  <p>
+    بعد التحقق تُستدعى <code>AuthService</code>:
+  </p>
+  <ul>
+    <li><code>inscrire()</code>: <code>createUserWithEmailAndPassword</code>، ثم <code>updateDisplayName</code>، ثم كتابة <code>users/{uid}</code> بالاسم والبريد و<code>FieldValue.serverTimestamp()</code>.</li>
+    <li><code>connecter()</code>: <code>signInWithEmailAndPassword</code> فحسب؛ الملف موجود مسبقاً.</li>
+    <li><code>deconnecter()</code>: <code>signOut()</code>.</li>
+  </ul>
+
+  <h4>كلمة المرور المنسية</h4>
+  <p>
+    زر « Mot de passe oublié ? » يظهر فقط في وضع الدخول. يتحقق أولاً
+    من وجود <code>@</code> في الحقل، ثم يستدعي
+    <code>sendPasswordResetEmail</code>، ويعرض رسالة تأكيد تحمل
+    البريد المستعمل. لا تُنشأ كلمة مرور جديدة داخل التطبيق: الرابط
+    في البريد هو من يدير العملية عند Firebase.
+  </p>
+
+  <h4>ترجمة أخطاء Firebase إلى الفرنسية</h4>
+  <p>
+    <code>AuthService.messageErreur()</code> يحوّل الأكواد التقنية:
+  </p>
+  <table>
+    <tr><th style="width:38%">كود Firebase</th><th>الرسالة المعروضة</th></tr>
+    <tr><td class="ltr">invalid-email</td><td>Adresse e-mail invalide.</td></tr>
+    <tr><td class="ltr">email-already-in-use</td><td>Cet e-mail est déjà utilisé.</td></tr>
+    <tr><td class="ltr">weak-password</td><td>Mot de passe trop court (6 caractères minimum).</td></tr>
+    <tr><td class="ltr">invalid-credential / wrong-password / user-not-found</td><td>E-mail ou mot de passe incorrect.</td></tr>
+    <tr><td class="ltr">network-request-failed</td><td>Pas de connexion Internet.</td></tr>
+    <tr><td class="ltr">too-many-requests</td><td>Trop de tentatives. Réessayez plus tard.</td></tr>
+  </table>
+  <p class="small">
+    أي كود آخر يعرض <code>e.message</code> إن وُجد، وإلا
+    « Erreur de connexion. » — وهذا مقصود لعدم إخفاء معلومة مفيدة.
+  </p>
+
+  <h3>5.2 الملف الشخصي — <span class="file">profil_screen.dart</span></h3>
+  <p>
+    الشاشة تقرأ <code>users/{uid}</code> عبر
+    <code>AuthService.lireProfil()</code> وتعرض الاسم والبريد. زر
+    القلم يفتح حواراً بالقيمة الحالية، وعند التأكيد ينفّذ
+    <code>modifierNom()</code> عمليتين:
+  </p>
+  <ol>
+    <li><code>user.updateDisplayName(nom)</code> على حساب Firebase.</li>
+    <li><code>users/{uid}.update({'nom': ...})</code> في Firestore.</li>
+  </ol>
+  <p>
+    ثم يعاد تحميل المستقبل (<code>setState(() =&gt; _profil = _chargerProfil())</code>)
+    فتتحدث القيمة المعروضة. زر « Se déconnecter » يستدعي
+    <code>deconnecter()</code> ثم يغلق الشاشة.
+  </p>
+
+  <div class="warning">
+    <strong>قيد حقيقي في الكود:</strong> أسماء الأعضاء تُخزَّن في ذاكرة
+    ثابتة داخل <code>UtilisateurRepository._cache</code>
+    (<code>utilisateur_repository.dart:18</code>) بتعليق يفترض أن
+    « nom ne change pas ». بما أن تعديل الاسم ممكن فعلاً، قد يظل
+    الاسم القديم معروضاً للآخرين حتى إعادة تشغيل التطبيق.
+  </div>
+
+  <h3>5.3 المجموعات (F2) — <span class="file">accueil_screen · groupe_detail_screen · groupe_repository</span></h3>
+
+  <h4>أ) القائمة</h4>
+  <p>
+    <code>mesGroupes(uid)</code> يستعمل
+    <code>where('membres', arrayContains: uid)</code> مع
+    <code>snapshots()</code>، ثم يفرز النتائج <strong>محلياً</strong>
+    حسب <code>creeLe</code> تنازلياً. التعليق يوضح السبب: تفادي
+    إنشاء فهرس مركّب في Firestore (الملف
+    <code>firestore.indexes.json</code> فارغ فعلاً).
+  </p>
+  <p>
+    لكل بطاقة: الحرف الأول من الاسم داخل دائرة، عدد الأعضاء، الرمز،
+    كلمة « archivé » عند الحاجة، ورصيد المستخدم الحالي عبر
+    <code>SoldeGroupe</code>. زر في الشريط العلوي يبدّل بين
+    « Mes groupes » و« Groupes archivés » (تصفية محلية لنفس
+    التيار).
+  </p>
+
+  <h4>ب) الرمز ورمز QR</h4>
+  <p>
+    الأبجدية = <code>ABCDEFGHJKLMNPQRSTUVWXYZ23456789</code>، أي 32
+    حرفاً بعد استثناء <code>O</code> و<code>0</code> و<code>I</code>
+    و<code>1</code> و<code>L</code> لتجنّب الالتباس. الطول 6، فعدد
+    الاحتمالات 32<sup>6</sup> = <strong>1,073,741,824</strong>.
+    التوليد بـ <code>Random.secure()</code>، ويمكن تمرير
+    <code>Random</code> ببذرة ثابتة في الاختبارات.
+  </p>
+  <p>
+    <code>codeInvitationValide()</code> يبني التعبير النمطي من
+    الأبجدية نفسها، فلا يمكن أن يقبل حرفاً غير مسموح. ورمز QR يحتوي
+    <strong>الرمز النصي فقط</strong>، لا رابطاً؛ لذلك أي قارئ QR
+    خارجي يعرض ستة أحرف فقط.
+  </p>
+
+  <h4>ج) الانضمام</h4>
+  <ol>
+    <li>تنظيف السطور (<code>normaliserCode</code>) ثم التحقق من الشكل.</li>
+    <li>قراءة <code>groupes/{code}</code>؛ عدم الوجود → رسالة « Aucun groupe ne correspond au code ».</li>
+    <li>إن كان المستخدم عضواً: تُعاد المجموعة كما هي (لا تكرار).</li>
+    <li>إن كانت <code>archive == true</code>: استثناء « groupe archivé ».</li>
+    <li>وإلا: <code>update({'membres': FieldValue.arrayUnion([uid])})</code>.</li>
+  </ol>
+  <p>
+    القواعد تسمح بهذه العملية فقط لمن ليس عضواً، وبإضافة <code>uid</code>
+    الخاص به فقط، ومن دون تغيير أي حقل آخر، وعلى مجموعة نشطة.
+  </p>
+
+  <h4>د) المغادرة</h4>
+  <p>
+    الزر في تبويب « Soldes »، ويُعطَّل لسببين: المستخدم هو المنشئ،
+    أو رصيده ليس صفراً (<code>peutQuitterGroupe</code> في
+    <code>regles_groupe.dart:19</code>). عند التأكيد يُستدعى
+    <code>quitterGroupe()</code> الذي يزيل uid بـ
+    <code>FieldValue.arrayRemove</code>. الغاية: منع مغادرة شخص
+    عليه دين أو له مال.
+  </p>
+
+  <h4>هـ) إعادة التسمية والأرشفة</h4>
+  <table>
+    <tr><th style="width:24%">العملية</th><th>التفاصيل</th></tr>
+    <tr>
+      <td>Renommer</td>
+      <td>حوار بنفس قواعد الاسم (≤ 60 حرفاً). القواعد تسمح للمنشئ فقط بتغيير <code>nom</code>.</td>
+    </tr>
+    <tr>
+      <td>Archiver</td>
+      <td>تغيير <code>archive</code> إلى <code>true</code>. تبقى المجموعة مقروءة، ويختفي زر « Dépense »، ويظهر شريط تنبيه.</td>
+    </tr>
+    <tr>
+      <td>Désarchiver</td>
+      <td>من القائمة نفسها أو من الشريط. تعود المجموعة نشطة وقابلة للانضمام (بشرط عدم وجود قيد آخر).</td>
+    </tr>
+  </table>
+
+  <h4>و) الحذف</h4>
+  <p>
+    الحذف لا يُنفَّذ مباشرة على وثيقة المجموعة، لأن Firestore لا يحذف
+    المجموعات الفرعية تلقائياً. لذلك
+    <code>supprimerGroupe()</code>:
+  </p>
+  <pre>_viderSousCollection(groupeId, 'depenses');
+_viderSousCollection(groupeId, 'remboursements');
+_groupes.doc(groupeId).delete();</pre>
+  <p>
+    وكل استدعاء يقرأ 400 وثيقة كحد أقصى، يحذفها في <code>batch</code>،
+    ويكرر حتى تفرغ المجموعة. الاختيار 400 يحترم سقف 500 عملية في
+    الدفعة الواحدة.
+  </p>
+
+  <h3>5.4 مسح QR — <span class="file">scanner_invitation_screen.dart</span></h3>
+  <ul>
+    <li>وحدة تحكّم واحدة: <code>MobileScannerController(formats: [BarcodeFormat.qrCode], detectionSpeed: DetectionSpeed.noDuplicates)</code>.</li>
+    <li>العلم <code>_traite</code> يمنع معالجة أكثر من قراءة.</li>
+    <li>كل قراءة تُنظَّف وتُتحقَّق؛ غير الصالحة تعرض « Ce QR code ne contient pas un code d'invitation valide. » دون إغلاق الشاشة.</li>
+    <li>الصالحة توقف الكاميرا وتُرجع الرمز عبر <code>pop(code)</code>، والشاشة الأصلية تتولى الانضمام.</li>
+    <li><code>errorBuilder</code> يعرض رسالة وزر « Saisir le code à la main » عند رفض صلاحية الكاميرا أو غيابها.</li>
+  </ul>
+  <div class="info">
+    الشاشة <strong>لا تعرف Firestore إطلاقاً</strong>: وظيفتها إرجاع
+    نص صالح فقط. هذا مثال واضح على فصل المسؤوليات.
+  </div>
+
+  <h3>5.5 المصاريف (F3/F4) — <span class="file">nouvelle_depense_screen · onglet_depenses</span></h3>
+
+  <h4>أ) حقول النموذج</h4>
+  <table>
+    <tr><th style="width:26%">الحقل</th><th>السلوك</th></tr>
+    <tr><td>Libellé</td><td>مطلوب، غير فارغ. يُملأ تلقائياً باسم التجارة بعد قراءة تذكرة.</td></tr>
+    <tr><td>Montant</td><td>يُقرأ بـ <code>parseMillimes</code>؛ يجب أن يكون أكبر من صفر. اللاحقة « DT ».</td></tr>
+    <tr><td>Payé par</td><td>قائمة منسدلة بأعضاء المجموعة. الافتراضي: الدافع في التعديل، وإلا المنشئ إن كان عضواً، وإلا أول عضو.</td></tr>
+    <tr><td>Catégorie</td><td>سبع فئات من <code>libellesCategories</code>: courses، restauration، transport، logement، factures، loisirs، autre.</td></tr>
+    <tr><td>Date</td><td>افتراضياً الآن؛ منتقي تاريخ من 2000 إلى 2100.</td></tr>
+    <tr><td>Participants</td><td>اختيار متعدد بـ CheckboxListTile، مع زرّي « Tout » و« Aucun ». عند الإنشاء الجميع محدَّدون.</td></tr>
+    <tr><td>Répartition égale</td><td>مفتاح. عند تعطيله تُملأ الحقول بالأنصبة المتساوية الحالية قبل التحرير اليدوي.</td></tr>
+  </table>
+
+  <h4>ب) كيفية حساب الأنصبة</h4>
+  <p>
+    <code>_partsActuelles()</code> (<code>nouvelle_depense_screen.dart:146</code>)
+    تتبع منطقين:
+  </p>
+  <pre>if (_repartitionEgal) {
+  final parts = partageEgal(montant, participants.length);
+  return { for (i...) participants[i]: parts[i] };
+}
+return { for (final uid in participants)
+           uid: parseMillimes(_parts[uid]?.text ?? '') ?? 0 };</pre>
+  <p>
+    في الوضع المخصّص تُعتبر الخانة الفارغة صفراً، ويُمنع الحفظ إن كان
+    المجموع مختلفاً عن المبلغ. المعاينة أسفل النموذج تعرض نصيب كل
+    شخص، والمجموع بالأخضر إن كان مطابقاً، أو بالأحمر مع جملة
+    « Il reste … à répartir » أو « Tu as dépassé le montant de … ».
+  </p>
+
+  <h4>ج) الحمايات قبل الحفظ</h4>
+  <ol>
+    <li>لا حفظ أثناء قراءة تذكرة (<code>_lectureEnCours</code>).</li>
+    <li>التحقق من صحة النموذج (اسم ومبلغ).</li>
+    <li>وجود مشارك واحد على الأقل.</li>
+    <li>وجود مستخدم مسجّل.</li>
+    <li>مبلغ &gt; 0 بعد التحويل إلى مليم.</li>
+    <li>إن كان هناك فرق بين مجموع سطور التذكرة والمبلغ، لا بد من تأكيد صريح.</li>
+    <li>مجموع الأنصبة = المبلغ بالضبط.</li>
+  </ol>
+  <p>
+    بعد ذلك: الإنشاء عبر <code>ajouter()</code> أو التعديل عبر
+    <code>modifier()</code>، وكلاهما يعيد التحقق من توازن الأنصبة
+    لأن <code>assert</code> يُزال في وضع release.
+  </p>
+
+  <h4>د) الفئات والأيقونات</h4>
+  <table>
+    <tr><th style="width:26%">الرمز المخزَّن</th><th>اللافتة الفرنسية</th><th>الأيقونة في القائمة</th></tr>
+    <tr><td class="ltr">courses</td><td>Courses</td><td class="ltr">Icons.shopping_cart</td></tr>
+    <tr><td class="ltr">restauration</td><td>Restauration</td><td class="ltr">Icons.restaurant</td></tr>
+    <tr><td class="ltr">transport</td><td>Transport</td><td class="ltr">Icons.directions_car</td></tr>
+    <tr><td class="ltr">logement</td><td>Logement</td><td class="ltr">Icons.home</td></tr>
+    <tr><td class="ltr">factures</td><td>Factures</td><td class="ltr">Icons.receipt</td></tr>
+    <tr><td class="ltr">loisirs</td><td>Loisirs</td><td class="ltr">Icons.sports_esports</td></tr>
+    <tr><td class="ltr">autre</td><td>Autre</td><td class="ltr">Icons.category</td></tr>
+  </table>
+
+  <h4>هـ) القائمة الحية والتصفية</h4>
+  <ul>
+    <li>الترتيب من Firestore: <code>orderBy('date', descending: true)</code> — ممكن لأن التاريخ نصّ ISO ثابت الطول.</li>
+    <li>شرائح أعلى القائمة: « Toutes » + الفئات السبع. الضغط على الفئة المختارة يعيد إلى « Toutes ».</li>
+    <li>كل صف: أيقونة الفئة، اسم المصروف، « Payé par … · التاريخ · الفئة »، والمبلغ.</li>
+    <li>قائمة « Actions » (Modifier / Supprimer) تظهر فقط إذا كان
+      <code>depense.auteur == uid</code>.</li>
+    <li>الحذف يمرّ بحوار تأكيد يعرض الاسم والمبلغ.</li>
+    <li>حالة فارغة مختلفة حسب وجود تصفية، مع رسالة إرشادية.</li>
+  </ul>
+</section>
+
+<!-- ==================== 5 (suite) ==================== -->
+<section class="page-break">
+  <h2>5 (تابع). الوظائف — الأرصدة، التسديدات، التذكرة، الإحصائيات</h2>
+
+  <h3>5.6 الأرصدة (F5) — <span class="file">onglet_soldes.dart · calcul.dart</span></h3>
+  <p>
+    كل عضو يظهر في بطاقة تحتوي ثلاثة أرقام محسوبة من قوائم المصاريف
+    والتسديدات:
+  </p>
+  <ul>
+    <li><strong>Payé</strong>: مجموع ما دفعه فعلاً (<code>depense.payeur == uid</code>).</li>
+    <li><strong>Part</strong>: مجموع أنصبه في كل المصاريف (<code>depense.parts[uid]</code>).</li>
+    <li><strong>Solde</strong>: ناتج <code>calculerSoldes()</code>، أي المدفوع ناقص الأنصبة معدّلاً بالتسديدات.</li>
+  </ul>
+  <p>
+    الترتيب تنازلي حسب الرصيد، والألوان: الأخضر لرصيد موجب (« on me
+    doit » / « on lui doit »)، الأحمر لسالب (« je dois » / « doit »)،
+    والرمادي لصفر (« à jour »). أعلى الشاشة شرح دائم لمعنى الإشارة،
+    وفي الأسفل « Mon solde » مع زر المغادرة (معطَّل عند اللزوم).
+  </p>
+
+  <h3>5.7 التسديدات (F6) — <span class="file">onglet_remboursements.dart · remboursement_repository.dart</span></h3>
+  <p>
+    التبويب قسمان: « À régler » (اقتراحات) و« Historique » (ما تم
+    تسجيله). الاقتراحات تأتي من <code>calculerVirements(soldes)</code>،
+    وتُعرض جملة من الشكل:
+  </p>
+  <pre>Sana doit 10,000 DT à Ali</pre>
+  <p>
+    زر « Payé » يفتح تأكيداً (« Le virement de 10,000 DT sera ajouté à
+    l'historique… »)، ثم يُنشئ <code>Remboursement</code> بـ
+    <code>auteur = uid الحالي</code> و<code>date = DateTime.now()</code>.
+    عند نجاح العملية يتغيّر الرصيد فوراً لأن المصدر تيار حي.
+  </p>
+
+  <h4>لماذا التسديد غير قابل للتعديل؟</h4>
+  <p>
+    على مستوى النموذج لا توجد دالة <code>copyWith</code> تُستخدم
+    للتعديل في الواجهة، وعلى مستوى المستودع لا توجد دالة
+    <code>modifier()</code>، وعلى مستوى القواعد:
+  </p>
+  <pre>match /remboursements/{remboursementId} {
+  allow update: if false;
+  ...
+}</pre>
+  <p>
+    التصحيح يتم بحذف العملية الخاطئة وإنشاء أخرى. هذا يمنع « تعديل
+    التاريخ » الذي يفسد تسلسل الحساب، ويترك أثراً واضحاً في السجل.
+    الحذف مسموح لصاحب العملية أو لمنشئ المجموعة فقط (نفس شرط
+    القواعد)، ويظهر زر الحذف وفق هذا الشرط
+    (<code>onglet_remboursements.dart:102</code>).
+  </p>
+
+  <div class="note">
+    <strong>ملاحظة:</strong> الشرط « de != a » مطبَّق في النموذج
+    (<code>assert</code>) وفي القواعد
+    (<code>firestore.rules:145</code>)، أي لا يمكن تسجيل « يدفع لنفسه ».
+  </div>
+
+  <h3>5.8 قراءة تذكرة بالذكاء الاصطناعي (F7)</h3>
+  <p>
+    المسار الكامل: بطاقة « Lire un ticket avec l'IA » ← اختيار
+    الكاميرا أو المعرض ← ضغط الصورة ← إرسالها إلى Gemini ← شاشة
+    تحقق ← تعبئة النموذج. التفاصيل التقنية في الفصل 10، وأهم
+    السلوكيات هنا:
+  </p>
+  <ul>
+    <li>الصورة تبقى في الذاكرة (<code>Uint8List</code>) ولا تُكتب في Firestore أو Storage.</li>
+    <li>الرد مقيَّد بمخطّط JSON، ثم يُعاد التحقق منه محلياً في <code>TicketLu.depuisJson</code>.</li>
+    <li>الحقول غير المؤكدة تُجمع في <code>champsDouteux</code> وتظهر في بطاقة صفراء.</li>
+    <li>أي فرق بين مجموع السطور والمبلغ يمنع الحفظ حتى يفعّل المستخدم « Je confirme le montant malgré l'écart ».</li>
+    <li>عند تعذّر الخدمة تظهر رسالة فرنسية واضحة، ويبقى الإدخال اليدوي ممكناً.</li>
+  </ul>
+
+  <h3>5.9 الإحصائيات (F8)</h3>
+  <p>
+    تبويب رابع مستقل تماماً عن Firestore: يستقبل
+    <code>List&lt;Depense&gt;</code> ويستدعي
+    <code>calculerStatistiques()</code>. يعرض ثلاث بطاقات
+    (Total، Dépenses، Moyenne)، ثم <code>PieChart</code> للفئات، ثم
+    <code>BarChart</code> لآخر ستة أشهر. التفاصيل في الفصل 11.
+  </p>
+
+  <h3>5.10 سلوك الأرشيف في الواجهة</h3>
+  <table>
+    <tr><th style="width:34%">الموضع</th><th>السلوك عند <code>archive == true</code></th></tr>
+    <tr><td>قائمة « Mes groupes »</td><td>يختفي من القائمة العادية ويظهر في « Groupes archivés ».</td></tr>
+    <tr><td>بطاقة المجموعة</td><td>تُضاف كلمة « · archivé » إلى السطر الفرعي.</td></tr>
+    <tr><td>شاشة المجموعة</td><td>شريط « Groupe archivé : consultation seule, les nouvelles dépenses sont désactivées. » مع زر Désarchiver للمنشئ.</td></tr>
+    <tr><td>زر الإضافة</td><td><code>floatingActionButton: groupe.archive ? null : …</code> — لا زر إطلاقاً.</td></tr>
+    <tr><td>الانضمام</td><td>مرفوض في المستودع (<code>GroupeArchiveException</code>) وفي القواعد (<code>groupeActif</code>).</td></tr>
+    <tr><td>إنشاء مصروف/تعديل</td><td>مرفوض في القواعد؛ الحذف يبقى مسموحاً لتنظيف المجموعة.</td></tr>
+  </table>
+
+  <h3>5.11 الأخطاء والحالات الفارغة</h3>
+  <p>
+    لا يظهر أي كود Firebase للمستخدم. كل خطأ يمرّ عبر
+    <code>messageErreurFirestore()</code> (<code>services/erreurs.dart</code>):
+  </p>
+  <table>
+    <tr><th style="width:34%">كود Firestore</th><th>الرسالة</th></tr>
+    <tr><td class="ltr">permission-denied</td><td>Accès refusé : vous n'avez pas les droits pour cette action.</td></tr>
+    <tr><td class="ltr">unavailable / network-request-failed</td><td>Pas de connexion Internet. Vérifiez votre réseau.</td></tr>
+    <tr><td class="ltr">not-found</td><td>Ce document n'existe plus.</td></tr>
+    <tr><td class="ltr">already-exists</td><td>Ce document existe déjà.</td></tr>
+    <tr><td class="ltr">failed-precondition</td><td>Opération impossible pour le moment. Réessayez.</td></tr>
+    <tr><td class="ltr">deadline-exceeded</td><td>Le serveur met trop de temps à répondre. Réessayez.</td></tr>
+    <tr><td class="ltr">resource-exhausted</td><td>Trop de requêtes. Réessayez dans quelques instants.</td></tr>
+    <tr><td class="ltr">ArgumentError</td><td>رسالة التحقق نفسها (مثل « Donnez un nom au groupe. »).</td></tr>
+    <tr><td class="ltr">GroupeIntrouvable / GroupeArchive</td><td>رسالة مخصّصة تحمل الرمز المطلوب.</td></tr>
+  </table>
+  <p>
+    حالة أي كود غير معروف: « Erreur de la base de données (code). »
+    لتسهيل التشخيص دون تعطيل المستخدم. أما الحالات الفارغة فتُعرض
+    بمكوّن <code>EtatVide</code> (أيقونة، عنوان، شرح، وأزرار إجراء)،
+    مثل « Aucun groupe pour le moment » و« Aucune dépense dans cette
+    catégorie » و« Tout le monde est à jour ».
+  </p>
+</section>
+
+<!-- ==================== 6. ECRANS ==================== -->
+<section class="page-break">
+  <h2>6. شاشات التطبيق ومسؤولياتها</h2>
+
+  <p>
+    سبع شاشات وتسع ودجات. الجدول يوضح ما تفعله كل شاشة وما
+    تستدعيه، لتأكيد أن الواجهة لا تحتوي منطق قاعدة بيانات.
+  </p>
+
+  <table>
+    <tr>
+      <th style="width:22%">الشاشة</th>
+      <th style="width:40%">المحتوى الفعلي</th>
+      <th>ما تستدعيه</th>
+    </tr>
+    <tr>
+      <td><strong>AuthScreen</strong><br><span class="file">auth_screen.dart</span></td>
+      <td>نموذج واحد للدخول/الإنشاء، إظهار كلمة المرور، « Mot de passe oublié ? »، رسائل خطأ مخصّصة، مؤشّر تحميل داخل الزر.</td>
+      <td class="ltr">AuthService (inscrire, connecter, reinitialiserMotDePasse) عبر Provider</td>
+    </tr>
+    <tr>
+      <td><strong>AccueilScreen</strong><br><span class="file">accueil_screen.dart</span></td>
+      <td>قائمة المجموعات، تبديل الأرشيف، زر « Groupe » العائم (إنشاء/انضمام/مسح)، بطاقة كل مجموعة مع رصيدها.</td>
+      <td class="ltr">GroupeRepository.mesGroupes, rejoindreGroupe, creerGroupe</td>
+    </tr>
+    <tr>
+      <td><strong>GroupeDetailScreen</strong><br><span class="file">groupe_detail_screen.dart</span></td>
+      <td>أربعة تبويبات، شريط الأرشيف، قائمة إدارة المنشئ، حوارات التأكيد، تنسيق كل العمليات.</td>
+      <td class="ltr">GroupeRepository, DepenseRepository, RemboursementRepository</td>
+    </tr>
+    <tr>
+      <td><strong>NouvelleDepenseScreen</strong><br><span class="file">nouvelle_depense_screen.dart</span></td>
+      <td>نموذج الإضافة/التعديل، بطاقة قراءة التذكرة، بطاقة الحقول المشكوك فيها، بطاقة الفرق، معاينة الأنصبة.</td>
+      <td class="ltr">DepenseRepository, LectureTicketService, preparerImageTicket</td>
+    </tr>
+    <tr>
+      <td><strong>VerificationTicketScreen</strong><br><span class="file">verification_ticket_screen.dart</span></td>
+      <td>عرض الصورة (من الذاكرة)، الحقول المقروءة، السطور، حالة التطابق، وتأكيد إجباري عند الفرق.</td>
+      <td>لا شيء خارجياً — شاشة عرض وقرار</td>
+    </tr>
+    <tr>
+      <td><strong>ScannerInvitationScreen</strong><br><span class="file">scanner_invitation_screen.dart</span></td>
+      <td>كاميرا QR، إطار توجيه، فلاش، رسائل خطأ، إرجاع الرمز.</td>
+      <td class="ltr">mobile_scanner + code_invitation فقط</td>
+    </tr>
+    <tr>
+      <td><strong>ProfilScreen</strong><br><span class="file">profil_screen.dart</span></td>
+      <td>الاسم والبريد، تعديل الاسم، تسجيل الخروج.</td>
+      <td class="ltr">AuthService.lireProfil, modifierNom, deconnecter</td>
+    </tr>
+  </table>
+
+  <h3>6.1 الودجات المشتركة</h3>
+  <table>
+    <tr><th style="width:26%">الودجة</th><th>الدور</th></tr>
+    <tr><td class="ltr">OngletDepenses</td><td>شرائح التصفية + قائمة المصاريف + قائمة الإجراءات.</td></tr>
+    <tr><td class="ltr">OngletSoldes</td><td>بطاقات الأعضاء (Payé / Part / Solde) + « Mon solde » + زر المغادرة.</td></tr>
+    <tr><td class="ltr">OngletRemboursements</td><td>اقتراحات التحويل + سجل التسديدات مع الحذف.</td></tr>
+    <tr><td class="ltr">OngletStatistiques</td><td>مؤشرات + PieChart + BarChart + حالة فارغة.</td></tr>
+    <tr><td class="ltr">DialogueInvitation</td><td>الرمز، QR، نسخ إلى الحافظة.</td></tr>
+    <tr><td class="ltr">DialogueTexte</td><td>حوار نصي عام مع تحقق، مستعمل للإنشاء والانضمام والتسمية وتعديل الاسم.</td></tr>
+    <tr><td class="ltr">NomsMembres</td><td>تحميل أسماء الأعضاء وإعادة بناء المحتوى، مع اسم بديل « Membre XXXX ».</td></tr>
+    <tr><td class="ltr">SoldeGroupe</td><td>رصيد المستخدم في بطاقة المجموعة، بتيارين حيّين للمصاريف والتسديدات.</td></tr>
+    <tr><td class="ltr">EtatVide</td><td>عرض موحّد للحالات الفارغة والأخطاء مع إجراءات.</td></tr>
+  </table>
+
+  <h3>6.2 التنقل</h3>
+  <pre>main
+ └── AuthScreen                    (غير مسجّل)
+     └── AccueilScreen             (مسجّل)
+         ├── ProfilScreen
+         ├── ScannerInvitationScreen (تُرجع رمزاً)
+         └── GroupeDetailScreen
+             ├── NouvelleDepenseScreen
+             │   └── VerificationTicketScreen (تُرجع ResultatTicket)
+             └── 4 تبويبات داخلية</pre>
+  <p class="small">
+    التنقل كله بـ <code>Navigator.push</code> و
+    <code>MaterialPageRoute</code>. لا يوجد نظام توجيه مسمّى
+    (<code>routes</code>)، وهذا مناسب لحجم المشروع الحالي.
+  </p>
+</section>
+
+<!-- ==================== 7. DATA MODEL ==================== -->
+<section class="page-break">
+  <h2>7. نموذج بيانات Firestore</h2>
+
+  <p>
+    البنية ثلاث مجموعات: <code>users</code> للملفات الشخصية،
+    <code>groupes</code> للوثائق الأم، ومجموعتان فرعيتان داخل كل
+    مجموعة للمصاريف والتسديدات. لا يوجد Storage ولا أي مجموعة
+    <code>codes</code>.
+  </p>
+
+  <pre>users/{uid}
+groupes/{code}
+   ├── depenses/{autoId}
+   └── remboursements/{autoId}</pre>
+
+  <h3>7.1 المجموعة <code>users</code></h3>
+  <table>
+    <tr><th style="width:18%">الحقل</th><th style="width:20%">النوع</th><th>المعنى والقيمة</th></tr>
+    <tr><td class="ltr">nom</td><td class="ltr">String</td><td>الاسم المعروض، يُحدَّث من شاشة الملف الشخصي.</td></tr>
+    <tr><td class="ltr">email</td><td class="ltr">String</td><td>البريد المستعمل في Firebase Authentication.</td></tr>
+    <tr><td class="ltr">creeLe</td><td class="ltr">Timestamp</td><td><code>FieldValue.serverTimestamp()</code> — النوع الوحيد في المشروع الذي ليس نصاً ISO.</td></tr>
+  </table>
+  <pre>users/u_ali
+{
+  "nom": "Ali Ben Salah",
+  "email": "ali@example.com",
+  "creeLe": &lt;Timestamp 2026-11-02T18:45:01Z&gt;
+}</pre>
+
+  <h3>7.2 المجموعة <code>groupes</code> — الوثيقة الأم</h3>
+  <table>
+    <tr><th style="width:16%">الحقل</th><th style="width:20%">النوع</th><th>التفاصيل</th></tr>
+    <tr><td class="ltr">id</td><td class="ltr">String</td><td>رمز الدعوة نفسه، مكرّر داخل الوثيقة. عند القراءة، معرّف الوثيقة <code>doc.id</code> هو المرجع.</td></tr>
+    <tr><td class="ltr">nom</td><td class="ltr">String</td><td>من 1 إلى 60 حرفاً بعد التحقق.</td></tr>
+    <tr><td class="ltr">devise</td><td class="ltr">String</td><td>دائماً <code>"TND"</code> في الواجهة الحالية (<code>deviseParDefaut</code>).</td></tr>
+    <tr><td class="ltr">createur</td><td class="ltr">String</td><td>uid المنشئ؛ لا يتغيّر أبداً بعد الإنشاء.</td></tr>
+    <tr><td class="ltr">membres</td><td class="ltr">List&lt;String&gt;</td><td>قائمة uid. تبدأ بعضو واحد، وتُعدَّل بـ arrayUnion / arrayRemove فقط.</td></tr>
+    <tr><td class="ltr">creeLe</td><td class="ltr">String (ISO UTC)</td><td>مثال <code>2026-11-02T18:45:01.123Z</code>، بدقة ثابتة.</td></tr>
+    <tr><td class="ltr">archive</td><td class="ltr">bool</td><td>غيابه في وثيقة قديمة يعني « نشط » (<code>get('archive', false)</code> في القواعد و<code>fromMap</code>).</td></tr>
+  </table>
+  <pre>groupes/K7M2QP
+{
+  "id": "K7M2QP",
+  "nom": "Voyage à Djerba",
+  "devise": "TND",
+  "createur": "u_ali",
+  "membres": ["u_ali", "u_sana", "u_mohamed"],
+  "creeLe": "2026-11-02T18:45:01.123Z",
+  "archive": false
+}</pre>
+
+  <h3>7.3 المجموعة الفرعية <code>depenses</code></h3>
+  <table>
+    <tr><th style="width:16%">الحقل</th><th style="width:20%">النوع</th><th>التفاصيل</th></tr>
+    <tr><td class="ltr">id</td><td class="ltr">String</td><td>معرّف تلقائي من <code>doc()</code> قبل الكتابة.</td></tr>
+    <tr><td class="ltr">groupeId</td><td class="ltr">String</td><td>رمز المجموعة؛ القواعد تشترط مطابقته للمسار.</td></tr>
+    <tr><td class="ltr">libelle</td><td class="ltr">String</td><td>وصف المصروف.</td></tr>
+    <tr><td class="ltr">montant</td><td class="ltr">int</td><td>بالمليم. القواعد تشترط <code>is int</code> و<code>&gt; 0</code>.</td></tr>
+    <tr><td class="ltr">payeur</td><td class="ltr">String</td><td>uid من دفع. لا تتحقق القواعد من كونه عضواً.</td></tr>
+    <tr><td class="ltr">parts</td><td class="ltr">Map&lt;String,int&gt;</td><td>نصيب كل uid بالمليم؛ مجموعه يساوي <code>montant</code>.</td></tr>
+    <tr><td class="ltr">categorie</td><td class="ltr">String</td><td>واحد من الرموز السبعة؛ أي قيمة أخرى تصبح <code>autre</code> عند القراءة.</td></tr>
+    <tr><td class="ltr">date</td><td class="ltr">String (ISO UTC)</td><td>يُستعمل للترتيب النصي مباشرة.</td></tr>
+    <tr><td class="ltr">auteur</td><td class="ltr">String</td><td>من أنشأ المصروف؛ القواعد تسمح له وحده بالتعديل.</td></tr>
+  </table>
+  <pre>groupes/K7M2QP/depenses/8f3kD2...
+{
+  "id": "8f3kD2...",
+  "groupeId": "K7M2QP",
+  "libelle": "Dîner",
+  "montant": 30000,
+  "payeur": "u_ali",
+  "parts": { "u_ali": 10000, "u_sana": 10000, "u_mohamed": 10000 },
+  "categorie": "restauration",
+  "date": "2026-11-15T20:10:00.000Z",
+  "auteur": "u_ali"
+}</pre>
+
+  <h3>7.4 المجموعة الفرعية <code>remboursements</code></h3>
+  <table>
+    <tr><th style="width:16%">الحقل</th><th style="width:20%">النوع</th><th>التفاصيل</th></tr>
+    <tr><td class="ltr">id</td><td class="ltr">String</td><td>معرّف تلقائي.</td></tr>
+    <tr><td class="ltr">groupeId</td><td class="ltr">String</td><td>رمز المجموعة.</td></tr>
+    <tr><td class="ltr">de</td><td class="ltr">String</td><td>من دفع.</td></tr>
+    <tr><td class="ltr">a</td><td class="ltr">String</td><td>من استلم؛ يجب أن يختلف عن <code>de</code>.</td></tr>
+    <tr><td class="ltr">montant</td><td class="ltr">int</td><td>بالمليم، أكبر من صفر.</td></tr>
+    <tr><td class="ltr">auteur</td><td class="ltr">String</td><td>من سجّل العملية؛ له وحده (أو للمنشئ) حق الحذف.</td></tr>
+    <tr><td class="ltr">date</td><td class="ltr">String (ISO UTC)</td><td>لحظة التسجيل.</td></tr>
+  </table>
+  <pre>groupes/K7M2QP/remboursements/r_9x2
+{
+  "id": "r_9x2",
+  "groupeId": "K7M2QP",
+  "de": "u_sana",
+  "a": "u_ali",
+  "montant": 10000,
+  "auteur": "u_sana",
+  "date": "2026-11-16T09:00:00.000Z"
+}</pre>
+
+  <h3>7.5 لماذا معرّف المجموعة هو رمز الدعوة؟</h3>
+  <p>
+    دفتر الشروط يقترح <code>codes/{code}</code> مع حقل
+    <code>groupeId</code>. المشروع اختار العكس، كما يبرّره تعليق
+    <code>groupe_repository.dart:10-13</code>:
+  </p>
+  <ul>
+    <li><strong>لا وثيقة يتيمة</strong>: حذف المجموعة يحذف رمزها معها، فلا يبقى <code>codes/K7M2QP</code> يشير إلى مجموعة غير موجودة.</li>
+    <li><strong>قراءة واحدة</strong> عند الانضمام بدل قراءتين (الرمز ثم المجموعة).</li>
+    <li><strong>القواعد أبسط</strong>: <code>get(groupes/$(groupeId))</code> يتحقق من وجود المجموعة نفسها.</li>
+    <li><strong>الرمز فريد بطبيعته</strong>: معرّفات Firestore في مجموعة واحدة فريدة، والتحقق قبل الإنشاء يمنع التصادم.</li>
+    <li>الرمز من 6 أحرف بفضاء 2<sup>30</sup> تقريباً، و5 محاولات إنشاء تكفي عملياً.</li>
+  </ul>
+  <div class="warning">
+    <strong>الثمن:</strong> الرمز لا يمكن تغييره أبداً (لأنه المعرّف)،
+    وإعادة التسمية لا تغيّره. يجب ذكر هذا في المناقشة.
+  </div>
+
+  <h3>7.6 المبالغ والتواريخ</h3>
+  <table>
+    <tr><th style="width:26%">الاختيار</th><th>السبب التقني</th></tr>
+    <tr>
+      <td>المبالغ <code>int</code> بالمليم</td>
+      <td>1 DT = 1000 مليم. جمع وطرح وطرح صحيح بلا أخطاء تقريب الفاصلة العائمة. القواعد تشترط <code>is int</code>.</td>
+    </tr>
+    <tr>
+      <td>التواريخ نصّ ISO UTC</td>
+      <td><code>dateVersIso</code> يثبّت الدقة على 3 أرقام، فتصبح كل النصوص بنفس الطول ويمكن فرزها نصياً (<code>orderBy('date')</code>) دون تحويل.</td>
+    </tr>
+    <tr>
+      <td>الأنصبة <code>Map</code></td>
+      <td>تسمح بعدد مشاركين متغيّر لكل مصروف، وتُقرأ مباشرة كـ <code>Map&lt;String,int&gt;</code>.</td>
+    </tr>
+    <tr>
+      <td>لا فهارس مركّبة</td>
+      <td><code>firestore.indexes.json</code> يحتوي <code>"indexes": []</code>؛ الفرز يتم محلياً لتفادي نشر فهرس.</td>
+    </tr>
+  </table>
+
+  <div class="note">
+    <strong>تفصيل دقيق:</strong> الحقل <code>id</code> مكرّر رغم توفّر
+    <code>doc.id</code>؛ المستودعات تكتبه ثم تتجاوزه عند القراءة
+    (<code>{...doc.data(), 'id': doc.id}</code>)، لكن القواعد تحتاجه
+    للتحقق من <code>id == groupeId</code>.
+  </div>
+</section>
+
+<!-- ==================== 8. SECURITY RULES ==================== -->
+<section class="page-break">
+  <h2>8. قواعد الأمان في <code>firestore.rules</code></h2>
+
+  <p>
+    الملف يبدأ بـ <code>rules_version = '2';</code> ويعرّف خمس دوال
+    مساعدة تُستعمل في كل القواعد. الفكرة العامة: العضوية هي أساس
+    كل صلاحية، والمنشئ له صلاحيات إدارة إضافية.
+  </p>
+
+  <h3>8.1 الدوال المساعدة</h3>
+  <table>
+    <tr><th style="width:26%">الدالة</th><th>ما تتحقق منه</th></tr>
+    <tr><td class="ltr">estConnecte()</td><td><code>request.auth != null</code> — شرط أولي في كل القواعد تقريباً.</td></tr>
+    <tr><td class="ltr">membresDuGroupe(id)</td><td>قراءة حقل <code>membres</code> من وثيقة المجموعة عبر <code>get()</code>.</td></tr>
+    <tr><td class="ltr">estMembre(id)</td><td>المستخدم مسجّل و<code>uid</code> موجود في قائمة الأعضاء.</td></tr>
+    <tr><td class="ltr">estCreateurDuGroupe(id)</td><td>حقل <code>createur</code> يساوي uid الحالي.</td></tr>
+    <tr><td class="ltr">groupeActif(id)</td><td><code>get('archive', false) == false</code> — الوثائق القديمة بلا حقل تُعتبر نشطة.</td></tr>
+    <tr><td class="ltr">enteteGroupeInchangee()</td><td><code>id</code> و<code>createur</code> و<code>creeLe</code> لم تتغيّر.</td></tr>
+    <tr><td class="ltr">adhesionSeule(id)</td><td>العملية الوحيدة المتغيّرة هي <code>membres</code>، والمستخدم يضيف نفسه فقط، دون حذف أحد، وعلى مجموعة نشطة.</td></tr>
+    <tr><td class="ltr">departSeul()</td><td>العملية الوحيدة المتغيّرة هي <code>membres</code>، والمستخدم يحذف نفسه فقط، وينقص عدد الأعضاء بواحد بالضبط.</td></tr>
+  </table>
+
+  <h3>8.2 قواعد <code>users/{uid}</code></h3>
+  <table>
+    <tr><th style="width:18%">العملية</th><th>الشرط</th><th>التبرير</th></tr>
+    <tr><td>read</td><td>أي مستخدم مسجّل</td><td>لازم لعرض أسماء أعضاء المجموعات.</td></tr>
+    <tr><td>create / update</td><td><code>request.auth.uid == uid</code></td><td>كل مستخدم يعدّل ملفه فقط.</td></tr>
+    <tr><td>delete</td><td><code>false</code></td><td>لا حذف للملفات؛ يبقى الاسم مرجعاً للمصاريف القديمة.</td></tr>
+  </table>
+
+  <h3>8.3 قواعد <code>groupes/{groupeId}</code></h3>
+  <table>
+    <tr><th style="width:16%">العملية</th><th>الشرط بالتفصيل</th></tr>
+    <tr>
+      <td><code>get</code></td>
+      <td>أي مستخدم مسجّل، لأنه يحتاج قراءة المجموعة للانضمام برمزها.</td>
+    </tr>
+    <tr>
+      <td><code>list</code></td>
+      <td>فقط إن كان uid موجوداً في <code>resource.data.membres</code>؛ لذلك استعلام «مجموعاتي» يرى مجموعاته فقط.</td>
+    </tr>
+    <tr>
+      <td><code>create</code></td>
+      <td>
+        • مستخدم مسجّل.<br>
+        • <code>id == groupeId</code>.<br>
+        • <code>createur == uid</code>.<br>
+        • <code>membres.size() == 1</code> والعضو هو <code>uid</code>.<br>
+        • <code>archive == false</code>.
+      </td>
+    </tr>
+    <tr>
+      <td><code>update</code></td>
+      <td>
+        مسجّل + <code>enteteGroupeInchangee()</code> + واحد من ثلاثة:
+        <br>① <code>adhesionSeule</code> (انضمام)،
+        <br>② <code>departSeul</code> (مغادرة)،
+        <br>③ عضو + منشئ + تغيير محصور في
+        <code>['nom','devise','archive']</code>.
+      </td>
+    </tr>
+    <tr>
+      <td><code>delete</code></td>
+      <td>المنشئ فقط.</td>
+    </tr>
+  </table>
+  <p class="small">
+    ملاحظة: تغيير <code>devise</code> مسموح في القواعد لكن لا توجد
+    واجهة تستعمله؛ العملة تبقى TND.
+  </p>
+
+  <h3>8.4 قواعد <code>depenses</code></h3>
+  <table>
+    <tr><th style="width:16%">العملية</th><th>الشرط</th></tr>
+    <tr><td>read</td><td>عضو في المجموعة فقط.</td></tr>
+    <tr>
+      <td>create</td>
+      <td>
+        • عضو في المجموعة، والمجموعة نشطة.<br>
+        • <code>auteur == uid</code>.<br>
+        • <code>groupeId</code> مطابق للمسار.<br>
+        • <code>montant</code> عدد صحيح أكبر من 0.<br>
+        • <code>parts</code> خريطة (<code>map</code>).
+      </td>
+    </tr>
+    <tr>
+      <td>update</td>
+      <td>
+        • عضو، والمجموعة نشطة.<br>
+        • مؤلف الوثيقة الأصلية هو uid.<br>
+        • <code>auteur</code> يبقى نفسه.<br>
+        • <code>groupeId</code> مطابق للمسار.<br>
+        • مبلغ صحيح موجب.
+      </td>
+    </tr>
+    <tr>
+      <td>delete</td>
+      <td>عضو + (مؤلف المصروف أو منشئ المجموعة).</td>
+    </tr>
+  </table>
+
+  <div class="warning">
+    <strong>قيد معلن في الملف نفسه</strong> (الأسطر 106-110): قواعد
+    Firestore لا تستطيع جمع قيم <code>map</code>، لذلك
+    «مجموع الأنصبة = المبلغ» غير قابل للتحقق في القواعد. التحقق
+    موجود في ثلاث طبقات من التطبيق:
+    <code>assert</code> في النموذج، وفحص <code>partsEquilibrees</code>
+    في المستودع قبل الكتابة، والتحقق في شاشة الإدخال.
+  </div>
+
+  <h3>8.5 قواعد <code>remboursements</code></h3>
+  <table>
+    <tr><th style="width:16%">العملية</th><th>الشرط</th></tr>
+    <tr><td>read</td><td>عضو في المجموعة.</td></tr>
+    <tr>
+      <td>create</td>
+      <td>
+        • عضو في المجموعة.<br>
+        • <code>auteur == uid</code>.<br>
+        • <code>groupeId</code> مطابق للمسار.<br>
+        • مبلغ صحيح موجب.<br>
+        • <code>de != a</code>.
+      </td>
+    </tr>
+    <tr><td>update</td><td><code>false</code> — لا تعديل أبداً.</td></tr>
+    <tr><td>delete</td><td>عضو + (المؤلف أو منشئ المجموعة).</td></tr>
+  </table>
+  <p class="small">
+    لاحظ الفرق: <code>create</code> هنا <strong>لا يتحقق من
+    <code>groupeActif</code></strong>، بخلاف المصاريف. أي أن تسجيل
+    تسديد يبقى ممكناً داخل مجموعة مؤرشفة، وهذا منطقي عملياً (تصفية
+    الدين بعد نهاية الرحلة) لكنه سلوك غير موثَّق في التعليقات ويجب
+    شرحه في المناقشة.
+  </p>
+
+  <h3>8.6 مصفوفة الصلاحيات</h3>
+  <table>
+    <tr>
+      <th style="width:30%">الإجراء</th>
+      <th>زائر</th>
+      <th>مسجّل غير عضو</th>
+      <th>عضو</th>
+      <th>منشئ</th>
+    </tr>
+    <tr><td>قراءة وثيقة مجموعة برمزها</td><td>✗</td><td>✓</td><td>✓</td><td>✓</td></tr>
+    <tr><td>قراءة قائمة مجموعاته</td><td>✗</td><td>✓ (فارغة)</td><td>✓</td><td>✓</td></tr>
+    <tr><td>الانضمام بالرمز</td><td>✗</td><td>✓ (نشطة فقط)</td><td>—</td><td>—</td></tr>
+    <tr><td>إضافة مصروف</td><td>✗</td><td>✗</td><td>✓ (نشطة)</td><td>✓</td></tr>
+    <tr><td>تعديل مصروف</td><td>✗</td><td>✗</td><td>مؤلفه فقط</td><td>مؤلفه فقط</td></tr>
+    <tr><td>حذف مصروف</td><td>✗</td><td>✗</td><td>مؤلفه فقط</td><td>أي مصروف</td></tr>
+    <tr><td>تسجيل تسديد / حذفه</td><td>✗</td><td>✗</td><td>✓ / مؤلفه</td><td>✓ / أي تسديد</td></tr>
+    <tr><td>المغادرة</td><td>✗</td><td>—</td><td>✓ (حذف نفسه)</td><td>✗ عملياً</td></tr>
+    <tr><td>تسمية / أرشفة / حذف مجموعة</td><td>✗</td><td>✗</td><td>✗</td><td>✓</td></tr>
+  </table>
+
+  <h3>8.7 ثغرات وتنازلات مقصودة</h3>
+  <ul>
+    <li><strong>المغادرة برصيد غير صفري:</strong> الشرط « solde == 0 » موجود في الواجهة (<code>peutQuitterGroupe</code>) فقط؛ قاعدة <code>departSeul</code> لا تتحقق من الأرصدة لأن القواعد لا تجمع الوثائق. من يستدعي Firestore مباشرة يمكنه المغادرة مع دين.</li>
+    <li><strong>عدم التحقق من <code>payeur</code> و<code>parts</code>:</strong> القواعد لا تتحقق من أن الدافع والمشاركين أعضاء، ولا من مجموع الأنصبة. بيانات غير متسقة ممكنة نظرياً من عضو خبيث.</li>
+    <li><strong>قراءة الملفات الشخصية:</strong> أي مسجّل يقرأ أي <code>users/{uid}</code> إن عرف المعرّف؛ هذا ثمن عرض الأسماء.</li>
+    <li><strong>تعداد الرموز:</strong> <code>get</code> مسموح لأي مسجّل، لكن فضاء الرموز كبير (≈ 1.07 مليار) وApp Check يحدّ من المحاولات الآلية.</li>
+    <li><strong>حذف المصروف:</strong> الواجهة تعرض الحذف للمؤلف فقط، بينما القواعد تسمح للمنشئ أيضاً بحذف أي مصروف (تنظيف المجموعة). التفاوت مقصود لكنه غير ظاهر في الواجهة.</li>
+  </ul>
+
+  <h3>8.8 حالة النشر</h3>
+  <p>
+    الملف مكتوب وجاهز. عند التحقق في 17/11/2026 كان
+    <code>firebase projects:list</code> يعرض المشروع
+    <code>depenses-partagees-6cff5</code>، و
+    <code>firebase firestore:databases:list</code> يؤكد وجود قاعدة
+    <code>(default)</code>. لم تُنشر القواعد في هذه الجلسة، لأن
+    المطلوب هو التقرير فقط. الأمر المستعمل عند الحاجة:
+  </p>
+  <pre>firebase deploy --only firestore:rules --project depenses-partagees-6cff5</pre>
+</section>
+
+<!-- ==================== 9. CALCULS ==================== -->
+<section class="page-break">
+  <h2>9. الحسابات: المليم، الأرصدة، التسديدات</h2>
+
+  <p>
+    كل منطق الحساب المالي موجود في ملفين نقيين لا يعرفان Firebase:
+    <code>utils/money.dart</code> و<code>services/calcul.dart</code>.
+    لذلك تُختبران مباشرة (الفصل 13).
+  </p>
+
+  <h3>9.1 لماذا المليم وليس الدينار العشري؟</h3>
+  <p>
+    <code>double</code> لا يمثّل كل الكسور العشرية بدقة، فتصبح مقارنة
+    المجاميع مصدر أخطاء (مثال شهير: <code>0.1 + 0.2 != 0.3</code>).
+    الحل المعتمد: كل قيمة مالية <code>int</code> بالمليم
+    (1 DT = 1000 مليم). لا يوجد في الكود أي حقل مالي من نوع
+    <code>double</code>.
+  </p>
+
+  <h3>9.2 دوال <code>money.dart</code></h3>
+  <table>
+    <tr><th style="width:28%">الدالة</th><th>السلوك</th><th>أمثلة (من الاختبارات)</th></tr>
+    <tr>
+      <td class="ltr">formatSaisieMontant(int)</td>
+      <td>نص بثلاث خانات عشرية بفاصلة، دون كلمة DT، لتعبئة حقل إدخال.</td>
+      <td class="ltr">12500 → "12,500"<br>1234 → "1,234"<br>-500 → "-0,500"</td>
+    </tr>
+    <tr>
+      <td class="ltr">formatDT(int)</td>
+      <td>مثل السابق مع لاحقة « DT ».</td>
+      <td class="ltr">47350 → "47,350 DT"</td>
+    </tr>
+    <tr>
+      <td class="ltr">parseMillimes(String)</td>
+      <td>يقبل فاصلة أو نقطة، من 0 إلى 3 أرقام عشرية، ويرفض أي محتوى آخر أو إشارة سالبة.</td>
+      <td class="ltr">"12,500" → 12500<br>"12.5" → 12500<br>"3" → 3000<br>"abc" → null</td>
+    </tr>
+    <tr>
+      <td class="ltr">partageEgal(montant, n)</td>
+      <td>قسمة صحيحة ثم توزيع الباقي ميليمياً واحداً على أول المشاركين.</td>
+      <td class="ltr">10000 / 3 → [3334, 3333, 3333]</td>
+    </tr>
+  </table>
+  <p>
+    تحليل <code>partageEgal</code>:
+  </p>
+  <pre>final base  = montant ~/ nbParticipants;   // القسمة الصحيحة
+final reste = montant %  nbParticipants;   // الباقي بالمليم
+return List.generate(nb, (i) => i &lt; reste ? base + 1 : base);</pre>
+  <p>
+    مجموع الناتج يساوي المبلغ دائماً بالضبط
+    (<code>base × n + reste</code>)، دون أي كسر عشري. هذا ما يمنع
+    «ضياع مليم» عند تقسيم مبلغ على ثلاثة.
+  </p>
+
+  <h3>9.3 <code>calculerSoldes</code></h3>
+  <p>
+    التوقيع: <code>Map&lt;String,int&gt; calculerSoldes(List&lt;String&gt; membres,
+    List&lt;Depense&gt; depenses, List&lt;Remboursement&gt; remboursements)</code>.
+  </p>
+  <ol>
+    <li>تهيئة رصيد كل عضو بعضوية القائمة إلى 0.</li>
+    <li>لكل مصروف: إضافة المبلغ كاملاً إلى رصيد الدافع، ثم خصم نصيب كل مشارك من رصيده.</li>
+    <li>لكل تسديد: إضافة المبلغ إلى رصيد من دفع، وخصمه من رصيد من استلم.</li>
+  </ol>
+  <div class="formula">
+    solde[payeur] += montant<br>
+    solde[participant] −= parts[participant]<br>
+    solde[de] += montant&nbsp;&nbsp;·&nbsp;&nbsp;solde[a] −= montant
+  </div>
+  <p>
+    المعنى: الرصيد الموجب = المجتمع يدين له؛ السالب = هو مدين؛
+    الصفر = حسابه متوازن. ولأن كل مصروف يوزّع مبلغه بالكامل على
+    الأنصبة، فإن <strong>مجموع كل الأرصدة يساوي صفراً دائماً</strong>،
+    وهذا مؤكَّد في الاختبارات
+    (<code>soldes.values.reduce((a,b) =&gt; a+b) == 0</code>).
+  </p>
+
+  <h4>مثال رقمي كامل (من <code>test/calcul_test.dart</code>)</h4>
+  <p>ثلاثة أعضاء A وB وC، ومصروفان:</p>
+  <table>
+    <tr><th>المصروف</th><th>المبلغ</th><th>الدافع</th><th>الأنصبة</th></tr>
+    <tr><td>d1</td><td class="ltr">30 000</td><td>A</td><td class="ltr">{A: 15 000, B: 15 000}</td></tr>
+    <tr><td>d2</td><td class="ltr">9 000</td><td>C</td><td class="ltr">{A: 3 000, B: 3 000, C: 3 000}</td></tr>
+  </table>
+  <p>التطبيق خطوة بخطوة:</p>
+  <table>
+    <tr><th>العملية</th><th>A</th><th>B</th><th>C</th></tr>
+    <tr><td>البداية</td><td>0</td><td>0</td><td>0</td></tr>
+    <tr><td>d1: +30 000 للدافع A</td><td>+30 000</td><td>0</td><td>0</td></tr>
+    <tr><td>d1: −أنصبة</td><td>+15 000</td><td>−15 000</td><td>0</td></tr>
+    <tr><td>d2: +9 000 للدافع C</td><td>+15 000</td><td>−15 000</td><td>+9 000</td></tr>
+    <tr><td>d2: −أنصبة</td><td><strong>+12 000</strong></td><td><strong>−18 000</strong></td><td><strong>+6 000</strong></td></tr>
+  </table>
+  <p>
+    المجموع: 12 000 − 18 000 + 6 000 = 0 ✓ — وهو ما يتوقعه الاختبار
+    حرفياً.
+  </p>
+  <p>وبتسجيل تسديد B ← A بمبلغ 12 000:</p>
+  <div class="formula">
+    A = 12 000 − 12 000 = 0&nbsp;&nbsp;·&nbsp;&nbsp;B = −18 000 + 12 000 = −6 000&nbsp;&nbsp;·&nbsp;&nbsp;C = +6 000
+  </div>
+
+  <h3>9.4 <code>calculerVirements</code></h3>
+  <p>
+    الخوارزمية جشعة (greedy) على نسخة قابلة للتعديل من الأرصدة:
+  </p>
+  <pre>while (true) {
+  debiteur = العضو صاحب أصغر رصيد سلبي
+  creancier = العضو صاحب أكبر رصيد موجب
+  if (لا يوجد أحدهما) break
+  montant = min(-restes[debiteur], restes[creancier])
+  أضف Virement(de, a, montant)
+  restes[debiteur] += montant
+  restes[creancier] -= montant
+}</pre>
+  <p>
+    في كل دورة يُصفّى أحد الطرفين كلياً على الأقل (مدين أو دائن)،
+    لذلك يتوقف العدد عند <code>n − 1</code> تحويلاً كحدّ أقصى لـ
+    <code>n</code> أعضاء. هذا حدّ أعلى مضمون، وليس حدّاً أدنى: الخوارزمية
+    لا تضمن الوصول إلى أصغر عدد ممكن من التحويلات في كل الحالات، لأن
+    إيجاد ذلك العدد الأمثل مسألة أصعب (تقارُب من مسألة تجزيء
+    المجموعة). لكنها تعطي دائماً حلاً صحيحاً، وسريعاً، وقابلاً للتحقق
+    يدوياً.
+  </p>
+
+  <h4>تطبيق على المثال السابق</h4>
+  <table>
+    <tr><th>الدورة</th><th>أكبر مدين</th><th>أكبر دائن</th><th>المبلغ</th><th>الأرصدة بعد التنفيذ</th></tr>
+    <tr><td>1</td><td>B (−18 000)</td><td>A (+12 000)</td><td class="ltr">12 000</td><td class="ltr">A 0 · B −6 000 · C +6 000</td></tr>
+    <tr><td>2</td><td>B (−6 000)</td><td>C (+6 000)</td><td class="ltr">6 000</td><td class="ltr">A 0 · B 0 · C 0</td></tr>
+  </table>
+  <p>
+    النتيجة المطابقة للاختبار:
+    <code>["B-&gt;A:12000", "B-&gt;C:6000"]</code>، أي تحويلان لثلاثة
+    أعضاء (n − 1).
+  </p>
+
+  <div class="note">
+    <strong>حالة حدّية:</strong> <code>calculerVirements</code> يعيد
+    قائمة فارغة إذا كانت كل الأرصدة صفراً، فتعرض الواجهة
+    « Tout le monde est à jour ». وإذا وُجد مدين بلا دائن (بيانات
+    غير متسقة نظرياً) تتوقف الحلقة بدل الدوران إلى ما لا نهاية.
+  </div>
+</section>
+
+<!-- ==================== 10. TICKET IA ==================== -->
+<section class="page-break">
+  <h2>10. قراءة التذكرة بالذكاء الاصطناعي</h2>
+
+  <h3>10.1 المسار الكامل</h3>
+  <div class="flow">
+    <div class="flow-step"><b>1</b>camera أو galerie</div>
+    <div class="flow-step"><b>2</b>compress 1280 / q80</div>
+    <div class="flow-step"><b>3</b>Firebase AI Logic</div>
+    <div class="flow-step"><b>4</b>Gemini 2.5 Flash</div>
+    <div class="flow-step"><b>5</b>JSON مقيَّد</div>
+    <div class="flow-step"><b>6</b>تحقق محلي</div>
+    <div class="flow-step"><b>7</b>شاشة مراجعة</div>
+  </div>
+
+  <h3>10.2 إعداد النموذج</h3>
+  <table>
+    <tr><th style="width:34%">الإعداد</th><th>القيمة في الكود</th></tr>
+    <tr><td>الخدمة</td><td><code>FirebaseAI.googleAI()</code> — بلا مفتاح API في التطبيق</td></tr>
+    <tr><td>النموذج</td><td class="ltr">gemini-2.5-flash</td></tr>
+    <tr><td>نوع الرد</td><td class="ltr">responseMimeType: 'application/json'</td></tr>
+    <tr><td>مخطّط الرد</td><td><code>Schema.object</code> بحقول commerce وdate وtotal وdevise وcategorie وlignes</td></tr>
+    <tr><td>درجة العشوائية</td><td class="ltr">temperature: 0.1</td></tr>
+    <tr><td>حدّ الإخراج</td><td class="ltr">maxOutputTokens: 2048</td></tr>
+    <tr><td>المهلة</td><td>45 ثانية (<code>.timeout(delai)</code>)</td></tr>
+    <tr><td>المحتوى</td><td>نص تعليمة + <code>InlineDataPart(mimeType, bytes)</code> — الصورة في الذاكرة</td></tr>
+  </table>
+
+  <h3>10.3 التعليمة النظامية</h3>
+  <p>
+    النص المطلوب من النموذج، مع قائمة الفئات المبنية ديناميكياً من
+    <code>libellesCategories</code>:
+  </p>
+  <pre>Tu lis la photo d'un ticket de caisse tunisien.
+Réponds uniquement avec un objet JSON valide, sans texte autour, au format :
+{"commerce": "...", "date": "AAAA-MM-JJ", "total": 47.350,
+ "devise": "TND", "categorie": "courses",
+ "lignes": [{"libelle": "...", "montant": 8.400}]}
+
+Règles :
+- tous les montants sont en dinars, avec exactement 3 décimales ;
+- la date est au format AAAA-MM-JJ et ne peut pas être dans le futur ;
+- la catégorie doit être l'une de : courses, restauration, ... ;
+- le total est le montant total payé, toutes taxes comprises ;
+- mets une ligne par article lisible ;
+- n'invente aucun montant : si une valeur est illisible, laisse-la absente.</pre>
+  <p>
+    المخطّط (<code>Schema</code>) يجبر البنية أصلاً: النموذج لا يمكنه
+    إرجاع نص حر أو حقل من نوع آخر. ورغم ذلك يبقى التحقق المحلي
+    إجبارياً، لأن القيم نفسها قد تكون خاطئة (تاريخ مستقبلي، مبلغ
+    سالب، فئة غير موجودة…).
+  </p>
+
+  <h3>10.4 التحقق المحلي في <code>TicketLu.depuisJson</code></h3>
+  <table>
+    <tr><th style="width:20%">الحقل</th><th style="width:44%">القاعدة</th><th>السلوك عند الفشل</th></tr>
+    <tr>
+      <td>commerce</td>
+      <td>نص غير فارغ بعد trim؛ يُقصّ إلى 120 حرفاً.</td>
+      <td>« Ticket de caisse » + إضافة <code>commerce</code> إلى القائمة المشكوك فيها.</td>
+    </tr>
+    <tr>
+      <td>date</td>
+      <td>نص ISO صالح، ليس في المستقبل، وسنته ≥ 2000.</td>
+      <td>تاريخ اليوم + إشارة <code>date</code>.</td>
+    </tr>
+    <tr>
+      <td>total</td>
+      <td><strong>إجباري</strong>: قابل للتحويل إلى مليم وأكبر من صفر.</td>
+      <td><code>FormatException</code> تُوقف العملية كلها.</td>
+    </tr>
+    <tr>
+      <td>devise</td>
+      <td>TND أو DT فقط.</td>
+      <td>تُفرض TND + إشارة <code>devise</code>.</td>
+    </tr>
+    <tr>
+      <td>categorie</td>
+      <td>واحدة من السبع.</td>
+      <td><code>autre</code> + إشارة <code>categorie</code>.</td>
+    </tr>
+    <tr>
+      <td>lignes</td>
+      <td>قائمة عناصر، كل عنصر له libelle غير فارغ ومبلغ ≥ 0؛ libelle ≤ 120 حرفاً.</td>
+      <td>تُهمل السطور غير الصالحة وتُضاف إشارة <code>lignes</code>.</td>
+    </tr>
+    <tr>
+      <td>التطابق</td>
+      <td>مجموع السطور = total، والقائمة غير فارغة.</td>
+      <td>إشارة <code>lignes</code>، ويُحسب <code>ecartLignes</code>.</td>
+    </tr>
+  </table>
+
+  <h3>10.5 تحويل المبالغ دون أخطاء عائمة</h3>
+  <p>
+    <code>millimesDepuisValeur</code> يقبل رقماً أو نصاً:
+  </p>
+  <ul>
+    <li>رقم: يُمرَّر عبر <code>toStringAsFixed(3)</code> ثم يُحلَّل كنص، فلا يبقى أثر لتمثيل الفاصلة العائمة.</li>
+    <li>نص: تُزال الفراغات والفراغات غير القابلة للفصل (<code>\u00A0</code>) ثم يُطبَّق <code>parseMillimes</code>.</li>
+    <li>القيم غير المنتهية (NaN / Infinity) أو السالبة أو غير الرقمية تُعيد <code>null</code>.</li>
+  </ul>
+  <pre>millimesDepuisValeur(47.35)                 → 47350
+millimesDepuisValeur(47.35000000000001)     → 47350
+millimesDepuisValeur(" 1 234,500 ")         → 1234500
+millimesDepuisValeur(-1)                    → null</pre>
+
+  <h3>10.6 الرسالة النصية والرد غير النظيف</h3>
+  <p>
+    <code>extraireJson</code> يأخذ ما بين أول <code>{</code> وآخر
+    <code>}</code>. هذا يعالج حالة إرجاع النموذج لأسوار Markdown أو
+    نص تمهيدي رغم التعليمات. إن غاب القوسان تُرفع
+    <code>FormatException</code>.
+  </p>
+
+  <h3>10.7 ترجمة أخطاء الذكاء الاصطناعي</h3>
+  <table>
+    <tr><th style="width:32%">الحالة</th><th>الرسالة الفرنسية</th></tr>
+    <tr><td class="ltr">ServiceApiNotEnabled</td><td>Firebase AI Logic n'est pas activé pour ce projet Firebase…</td></tr>
+    <tr><td class="ltr">QuotaExceeded</td><td>Le quota gratuit de l'IA est épuisé…</td></tr>
+    <tr><td class="ltr">UnsupportedUserLocation</td><td>Le service d'IA n'est pas disponible dans cette région…</td></tr>
+    <tr><td class="ltr">FirebaseAIException</td><td>Le service d'IA a refusé la demande…</td></tr>
+    <tr><td class="ltr">TimeoutException</td><td>Le service d'IA met trop de temps à répondre…</td></tr>
+    <tr><td class="ltr">FormatException</td><td>Le ticket n'a pas pu être lu correctement…</td></tr>
+    <tr><td>أي خطأ آخر</td><td>Lecture du ticket impossible. Vérifie ta connexion…</td></tr>
+    <tr><td>رد فارغ</td><td>L'IA n'a renvoyé aucun texte…</td></tr>
+  </table>
+
+  <h3>10.8 شاشة التحقق والفرق</h3>
+  <p>
+    <code>VerificationTicketScreen</code> تعرض الصورة (<code>Image.memory</code>)
+    مع نص « Photo non enregistrée : elle sert uniquement à la lecture. »،
+    ثم الحقول والسطور والمجموع. إذا كان <code>ticket.coherent</code>
+    خاطئاً تظهر بطاقة حمراء فيها الفرق وCheckbox إجباري؛ وزر
+    « Valider » يُرفض مع رسالة إن لم تُفعَّل الخانة:
+  </p>
+  <pre>if (!widget.ticket.coherent &amp;&amp; !_confirmeEcart) {
+  SnackBar('Coche la case pour confirmer le total malgré l'écart…');
+  return;
+}</pre>
+  <p>
+    ثم يعاد الفرق نفسه إلى النموذج، ويُمنع الحفظ هناك مرة ثانية
+    (<code>_ecartCourant != 0 &amp;&amp; !_ecartConfirme</code>). أي
+    أن التأكيد مطلوب في <strong>مكانين</strong>، لأن المستخدم قد
+    يعدّل المبلغ بعد الرجوع إلى النموذج.
+  </p>
+
+  <h3>10.9 الخصوصية</h3>
+  <ul>
+    <li>الصورة <code>Uint8List</code> في الذاكرة فقط؛ لا <code>putFile</code> ولا Storage.</li>
+    <li>لا تُكتب في Firestore: المصروف النهائي يحفظ الأرقام فقط.</li>
+    <li>لا يوجد مفتاح Gemini في التطبيق؛ الطلب موقَّع بهوية مشروع Firebase وApp Check.</li>
+    <li>الضغط إلى 1280 بكسل/جودة 80 يقلّل البيانات المرسلة، وإن فشل الضغط تُرسل الصورة الأصلية.</li>
+  </ul>
+</section>
+
+<!-- ==================== 11. STATISTIQUES ==================== -->
+<section class="page-break">
+  <h2>11. الإحصائيات ورسوم <code>fl_chart</code></h2>
+
+  <h3>11.1 الخدمة النقية</h3>
+  <p>
+    <code>services/statistiques.dart</code> لا تستورد Flutter ولا
+    Firebase. مدخلها <code>List&lt;Depense&gt;</code> ومخرجها
+    <code>StatistiquesDepenses</code> بالحقول التالية:
+  </p>
+  <table>
+    <tr><th style="width:26%">الحقل / الدالة</th><th>المعنى</th></tr>
+    <tr><td class="ltr">total</td><td>مجموع المصاريف بالمليم.</td></tr>
+    <tr><td class="ltr">nombre</td><td>عدد المصاريف (<code>depenses.length</code>).</td></tr>
+    <tr><td class="ltr">moyenne</td><td><code>total ~/ nombre</code> — قسمة صحيحة، و0 عند غياب المصاريف.</td></tr>
+    <tr><td class="ltr">parCategorie</td><td>خريطة تحتوي <strong>كل الفئات السبع</strong> بقيمة ابتدائية 0.</td></tr>
+    <tr><td class="ltr">parMois</td><td>قائمة <code>TotalMois</code> مرتّبة من الأقدم إلى الأحدث، ومفتاحها <code>YYYY-MM</code>.</td></tr>
+    <tr><td class="ltr">categoriesTriees</td><td>الفئات التي مجموعها &gt; 0 فقط، تنازلياً حسب المبلغ.</td></tr>
+    <tr><td class="ltr">libelleMoisCourt</td><td>« janv. » … « déc. » من مصفوفة ثابتة، أو نص فارغ خارج 1..12.</td></tr>
+  </table>
+  <p>
+    التجميع يتم في مرور واحد على المصاريف: يُضاف المبلغ إلى
+    <code>total</code> وإلى فئته، ويُحوَّل التاريخ إلى التوقيت المحلي
+    لاستخراج السنة والشهر، ثم يُدمج في <code>parMois</code>.
+  </p>
+  <p class="small">
+    ملاحظة: <code>toLocal()</code> قد ينقل مصروفاً مسجّلاً في آخر
+    ساعة من الشهر إلى الشهر المجاور حسب المنطقة الزمنية؛ سلوك مقصود.
+  </p>
+
+  <h3>11.2 الواجهة</h3>
+  <table>
+    <tr><th style="width:28%">العنصر</th><th>التفاصيل</th></tr>
+    <tr>
+      <td>المؤشرات الثلاثة</td>
+      <td>المؤشرات الثلاثة في بطاقة واحدة مع <code>FittedBox</code> لمنع فيض النص.</td>
+    </tr>
+    <tr>
+      <td>PieChart</td>
+      <td>نصف قطر 58 وفراغ مركزي 44. تُعرض النسبة فقط إذا كانت الفئة ≥ 5% من المجموع (<code>valeur × 100 ≥ total × 5</code>)، لتجنّب تكدّس النصوص.</td>
+    </tr>
+    <tr>
+      <td>ألوان الفئات</td>
+      <td>خريطة ثابتة: courses أخضر، restauration برتقالي، transport أزرق، logement بنفسجي، factures سماوي، loisirs وردي، autre رمادي مزرق.</td>
+    </tr>
+    <tr>
+      <td>قائمة الأسفل</td>
+      <td>مربّع لون + اسم الفئة + المبلغ، بنفس ترتيب الرسم.</td>
+    </tr>
+    <tr>
+      <td>BarChart</td>
+      <td>آخر 6 أشهر فقط (<code>sublist</code> من النهاية). المحور Y بالدينار (<code>total / 1000</code>)، وأقصى قيمة = أكبر شهر × 1.2، وتسمية سفلية « mois + année ».</td>
+    </tr>
+    <tr>
+      <td>الحالة الفارغة</td>
+      <td>إن كانت القائمة فارغة: « Pas encore de statistiques » بدل رسم فارغ.</td>
+    </tr>
+  </table>
+
+  <h3>11.3 ما تؤكده الاختبارات</h3>
+  <ul>
+    <li>المجموع والعدد والمتوسط: 12000 + 8000 + 5000 = 25000، والمتوسط 8333 (قسمة صحيحة).</li>
+    <li>الفئات: courses = 20000، transport = 5000، loisirs = 0 مع أنها موجودة في الخريطة.</li>
+    <li>الترتيب: <code>['2025-12', '2026-03']</code> مع تجميع مصروفين في نفس الشهر.</li>
+    <li>قائمة فارغة (كل القيم صفر و<code>parMois</code> فارغة)، وأسماء الأشهر الفرنسية مع حالة الخروج عن المجال.</li>
+  </ul>
+</section>
+
+<!-- ==================== 12. PERMISSIONS ==================== -->
+<section class="page-break">
+  <h2>12. الصلاحيات وإعدادات المنصّات</h2>
+
+  <h3>12.1 Android</h3>
+  <p>
+    الملف <code>android/app/src/main/AndroidManifest.xml</code> يعلن
+    صلاحيتين فقط:
+  </p>
+  <table>
+    <tr><th style="width:32%">العنصر</th><th>السبب كما هو معلَّق في الملف</th></tr>
+    <tr>
+      <td class="ltr">&lt;uses-permission android:name="android.permission.INTERNET"/&gt;</td>
+      <td>« Nécessaire en release : sans elle, l'APK ne peut joindre ni Firebase ni l'IA. »</td>
+    </tr>
+    <tr>
+      <td class="ltr">&lt;uses-permission android:name="android.permission.CAMERA"/&gt;</td>
+      <td>مسح QR و photographic تذكرة الشراء.</td>
+    </tr>
+    <tr>
+      <td class="ltr">&lt;uses-feature android:name="android.hardware.camera" android:required="false"/&gt;</td>
+      <td>الكاميرا غير إلزامية: التطبيق يبقى قابلاً للتثبيت على جهاز بدونها، مع إدخال يدوي.</td>
+    </tr>
+  </table>
+  <p>
+    لا يوجد طلب صلاحية تخزين خارجي: الصور تُقرأ عبر
+    <code>image_picker</code> ثم تُعالج في الذاكرة.
+  </p>
+
+  <h4>إعدادات البناء</h4>
+  <table>
+    <tr><th style="width:34%">الإعداد</th><th>القيمة</th></tr>
+    <tr><td>applicationId / namespace</td><td class="ltr">com.example.depenses_partagees (لا يزال مثالياً)</td></tr>
+    <tr><td>Java / Kotlin</td><td class="ltr">Java 17 · JVM target 17</td></tr>
+    <tr><td>Google Services</td><td class="ltr">plugin com.google.gms.google-services + android/app/google-services.json</td></tr>
+    <tr><td>التوقيع في release</td><td class="ltr">signingConfig = debug (TODO في الملف) — غير صالح للنشر</td></tr>
+    <tr><td>versionCode / versionName</td><td>من <code>pubspec.yaml</code> (<code>1.0.0+1</code>)</td></tr>
+  </table>
+
+  <h3>12.2 iOS</h3>
+  <p>
+    <code>ios/Runner/Info.plist</code> يحتوي نصّي الاستعمال
+    الإلزاميين من Apple:
+  </p>
+  <table>
+    <tr><th style="width:38%">المفتاح</th><th>النص</th></tr>
+    <tr>
+      <td class="ltr">NSCameraUsageDescription</td>
+      <td>« La caméra sert à scanner le QR code d'invitation et à photographier un ticket de caisse. »</td>
+    </tr>
+    <tr>
+      <td class="ltr">NSPhotoLibraryUsageDescription</td>
+      <td>« La photothèque sert à choisir la photo d'un ticket de caisse. »</td>
+    </tr>
+  </table>
+  <p>
+    كما يظهر الاسم المعروض <code>Depenses Partagees</code>، ومعرّف
+    الحزمة <code>com.example.depensesPartagees</code>، والاتجاهات
+    المدعومة (portrait + landscape). لا يوجد أي تعديل على
+    App Transport Security.
+  </p>
+
+  <h3>12.3 App Check</h3>
+  <p>
+    <code>initialiserAppCheck()</code> تُستدعى في
+    <code>main.dart:15</code> قبل <code>runApp</code>، وتُغلِّف كل
+    شيء بـ <code>try/catch</code> مع <code>debugPrint</code>، فلا
+    يمنع فشلها تشغيل التطبيق.
+  </p>
+  <table>
+    <tr><th style="width:24%">المنصّة</th><th>وضع التطوير</th><th>وضع الإنتاج</th></tr>
+    <tr><td>Android</td><td class="ltr">AndroidDebugProvider</td><td class="ltr">AndroidPlayIntegrityProvider</td></tr>
+    <tr><td>iOS / macOS</td><td class="ltr">AppleDebugProvider</td><td class="ltr">AppleDeviceCheckProvider</td></tr>
+    <tr><td>Web</td><td class="ltr">WebDebugProvider (kDebugMode)</td><td><strong>لا شيء</strong> — يحتاج reCAPTCHA</td></tr>
+    <tr><td>Linux / Windows</td><td colspan="2">غير مفعّل (لا مزوّد)</td></tr>
+  </table>
+  <p class="small">
+    في وضع التطوير يجب تسجيل « debug token » في وحدة تحكم Firebase
+    (App Check ← التطبيقات ← رموز التصحيح) إن كان التطبيق مفروضاً،
+    وإلا رُفضت طلبات Firestore وAI Logic.
+  </p>
+
+  <h3>12.4 تهيئة Firebase</h3>
+  <ul>
+    <li><code>firebase.json</code>: يشير إلى <code>firestore.rules</code> و<code>firestore.indexes.json</code>، ويضبط منفذ محاكي Firestore على 8090.</li>
+    <li>مشروع <code>depenses-partagees-6cff5</code>، وتطبيقات Android وiOS وWeb وWindows مسجّلة.</li>
+    <li><code>DefaultFirebaseOptions.currentPlatform</code> يختار الإعداد المناسب، ويرفع <code>UnsupportedError</code> على Linux.</li>
+  </ul>
+</section>
+
+<!-- ==================== 13. TESTS ==================== -->
+<section class="page-break">
+  <h2>13. الاختبارات والتحقق الآلي</h2>
+
+  <h3>13.1 الأمر والنتيجة</h3>
+  <pre>cd C:\Users\USER\Downloads\depenses_partagees\depenses_partagees
+flutter test</pre>
+  <div class="note">
+    <strong>النتيجة الفعلية:</strong> <code>00:06 +73: All tests passed!</code><br>
+    73 اختباراً في 10 ملفات، كلها ناجحة، دون الحاجة إلى محاكي أو
+    اتصال Firebase.
+  </div>
+
+  <h3>13.2 توزيع الاختبارات</h3>
+  <table>
+    <tr><th style="width:32%">الملف</th><th style="width:10%">العدد</th><th>ما يغطّيه فعلياً</th></tr>
+    <tr>
+      <td class="ltr">test/modeles_test.dart</td><td class="center">20</td>
+      <td>Groupe: toMap/fromMap، حقول archive والوثائق القديمة، avecMembre/sansMembre، codeInvitation. Depense: millimes، ISO، assert على مجموع الأنصبة وعلى الأنصبة السالبة، تصحيح الفئة، تحويل double إلى int. Remboursement: montant موجب، de != a، copyWith.</td>
+    </tr>
+    <tr>
+      <td class="ltr">test/ticket_test.dart</td><td class="center">14</td>
+      <td>قراءة JSON صالح، مبالغ نصية، total إجباري، تواريخ مستقبلية/غير صالحة/حدّية، فئة مجهولة، تجارة فارغة، عملة مختلفة، حساب الفرق، سطور ناقصة، قصّ النصوص، وتحويل millimesDepuisValeur.</td>
+    </tr>
+    <tr>
+      <td class="ltr">test/dates_test.dart</td><td class="center">7</td>
+      <td>ISO UTC بدقة ثابتة، تحويل محلي ← UTC والعكس، الفرز النصي، قبول millisecondes وDateTime، القيمة التالفة، dateCourte.</td>
+    </tr>
+    <tr>
+      <td class="ltr">test/erreurs_test.dart</td><td class="center">7</td>
+      <td>ترجمة permission-denied وunavailable وnot-found، الكود المجهول، ArgumentError، GroupeIntrouvable، والخطأ العام.</td>
+    </tr>
+    <tr>
+      <td class="ltr">test/statistiques_test.dart</td><td class="center">5</td>
+      <td>المجاميع والفئات والمتوسط، ترتيب الأشهر، القائمة الفارغة، وأسماء الأشهر.</td>
+    </tr>
+    <tr>
+      <td class="ltr">test/code_invitation_test.dart</td><td class="center">5</td>
+      <td>الطول والأبجدية (200 رمز)، غياب O/I/0/1، بذرة ثابتة، عدم التكرار، التطبيع، ورفض الصيغ الخاطئة.</td>
+    </tr>
+    <tr>
+      <td class="ltr">test/regles_groupe_test.dart</td><td class="center">5</td>
+      <td>اسم فارغ/عادي/طويل، والمغادرة برصيد صفر أو غير صفر أو لعضو غير موجود.</td>
+    </tr>
+    <tr>
+      <td class="ltr">test/money_test.dart</td><td class="center">4</td>
+      <td>partageEgal 10000/3، التنسيق، تنسيق الإدخال، والتحليل.</td>
+    </tr>
+    <tr>
+      <td class="ltr">test/calcul_test.dart</td><td class="center">3</td>
+      <td>الأرصدة اليدوية (12000/−18000/6000)، حدّ n−1 للتحويلات، وأثر التسديد.</td>
+    </tr>
+    <tr>
+      <td class="ltr">test/lecture_ticket_test.dart</td><td class="center">3</td>
+      <td>extraireJson: JSON نظيف، إزالة Markdown والنص المحيط، ورفض غياب الكائن.</td>
+    </tr>
+    <tr><td><strong>المجموع</strong></td><td class="center"><strong>73</strong></td><td>—</td></tr>
+  </table>
+
+  <h3>13.3 التحليل الساكن</h3>
+  <pre>flutter analyze
+→ 17 issues found. (ran in 4.2s)</pre>
+  <p>
+    كل الـ17 من نوع <code>info</code> وبنفس السبب: استيراد
+    <code>package:flutter/material.dart</code> أصبح مهجوراً في
+    Flutter 3.47+ لصالح <code>package:material_ui/material_ui.dart</code>.
+    لا يوجد أي خطأ (<code>error</code>) ولا تحذير (<code>warning</code>).
+  </p>
+  <table>
+    <tr><th style="width:45%">الملف</th><th>السطر</th></tr>
+    <tr><td class="ltr">lib/screens/*.dart (7 ملفات)</td><td class="center">1 أو 2</td></tr>
+    <tr><td class="ltr">lib/widgets/*.dart (8 ملفات)</td><td class="center">1 أو 2</td></tr>
+    <tr><td class="ltr">lib/main.dart</td><td class="center">2</td></tr>
+    <tr><td class="ltr">lib/providers/session_provider.dart</td><td class="center">4</td></tr>
+  </table>
+
+  <h3>13.4 ما لا تغطّيه الاختبارات</h3>
+  <div class="warning">
+    لا يوجد أي اختبار تكامل أو اختبار واجهة
+    (<code>testWidgets</code>)، ولا اختبار لقواعد Firestore
+    (قواعد المحاكي)، ولا اختبار حقيقي لدالة
+    <code>LectureTicketService.lireTicket</code> (فقط دالة
+    <code>extraireJson</code>). هذه نقطة يجب ذكرها بصراحة في
+    المناقشة.
+  </div>
+
+  <h3>13.5 جدول التحقق</h3>
+  <table>
+    <tr><th style="width:44%">العنصر</th><th>الحالة (17/11/2026)</th></tr>
+    <tr><td>73 اختبار وحدة</td><td><span class="badge ok">ناجح</span> — All tests passed</td></tr>
+    <tr><td>flutter analyze</td><td><span class="badge part">17 info</span> — لا أخطاء ولا تحذيرات</td></tr>
+    <tr><td>ناتج بناء الويب</td><td><span class="badge ok">موجود</span> — <code>build/web/index.html</code></td></tr>
+    <tr><td>ملف APK</td><td><span class="badge todo">غير موجود</span> — لا يوجد أي <code>.apk</code> في <code>build/</code></td></tr>
+    <tr><td>نشر قواعد Firestore</td><td><span class="badge todo">غير منفَّذ</span> في هذه الجلسة</td></tr>
+    <tr><td>تجربة AI حقيقية</td><td><span class="badge todo">غير موثّقة</span> داخل المشروع</td></tr>
+  </table>
+</section>
+
+<!-- ==================== 14. LIMITES ==================== -->
+<section class="page-break">
+  <h2>14. الحدود والمشاكل المعروفة</h2>
+
+  <p>
+    ما يلي ليس سرداً نظرياً: كل بند مرتبط بسطر في الكود أو بنتيجة
+    تحقق فعلية، مع تصنيف الأثر.
+  </p>
+
+  <table>
+    <tr>
+      <th style="width:26%">البند</th>
+      <th style="width:46%">التفصيل والدليل</th>
+      <th>الأثر</th>
+    </tr>
+    <tr>
+      <td>F9 غير منجز</td>
+      <td>
+        تخصيص كل سطر من التذكرة لأشخاص معيّنين غير موجود: شاشة
+        التحقق تعرض السطور فقط (<code>verification_ticket_screen.dart:137-155</code>)،
+        ولا يوجد أي ربط بين <code>LigneTicket</code> و<code>parts</code>.
+      </td>
+      <td>بونوس</td>
+    </tr>
+    <tr>
+      <td>نشر القواعد</td>
+      <td>
+        لم تُنشر في هذه الجلسة. عند التحقق، CLI يرى المشروع وقاعدة
+        <code>(default)</code> موجودة، لذا النشر ممكن الآن؛ المحاولات
+        السابقة فشلت بسبب صلاحيات الحساب.
+      </td>
+      <td>حرج قبل التسليم</td>
+    </tr>
+    <tr>
+      <td>تجربة AI حقيقية</td>
+      <td>
+        الكود كامل ويترجم، لكن لا أثر لتجربة ناجحة في المشروع. يلزم
+        تفعيل Firebase AI Logic وApp Check وتسجيل debug token ثم
+        تجربة صورة فعلية.
+      </td>
+      <td>وظيفي</td>
+    </tr>
+    <tr>
+      <td>APK غير مبني</td>
+      <td>
+        <code>build/</code> لا يحتوي أي <code>.apk</code>. الأمر:
+        <code>flutter build apk --debug</code>. كما أن توقيع release
+        لا يزال بمفتاح debug.
+      </td>
+      <td>تسليم</td>
+    </tr>
+    <tr>
+      <td>17 ملاحظة material_ui</td>
+      <td>
+        ترقية Flutter 3.50 جعلت <code>material.dart</code> مهجوراً.
+        الحل التدريجي: استبدال الاستيراد بـ<code>material_ui</code>
+        في 17 ملفاً.
+      </td>
+      <td>تجميلي</td>
+    </tr>
+    <tr>
+      <td>ذاكرة الأسماء لا تُبطَل</td>
+      <td>
+        <code>UtilisateurRepository._cache</code> ثابت، وتعليقه يفترض
+        أن الاسم لا يتغيّر، بينما <code>modifierNom()</code> يغيّره.
+        النتيجة: اسم قديم حتى إعادة التشغيل.
+      </td>
+      <td>واجهة</td>
+    </tr>
+    <tr>
+      <td>حذف المجموعة غير ذرّي</td>
+      <td>
+        مسح المصاريف ثم التسديدات ثم الوثيقة، دون معاملة واحدة. توقف
+        في المنتصف يترك وثيقة أو مجموعات فرعية يتيمة.
+      </td>
+      <td>بيانات</td>
+    </tr>
+    <tr>
+      <td>المغادرة برصيد غير صفري</td>
+      <td>
+        المنع في الواجهة فقط (<code>peutQuitterGroupe</code>)؛ قاعدة
+        <code>departSeul</code> لا تتحقق من الأرصدة.
+      </td>
+      <td>أمان/محاسبة</td>
+    </tr>
+    <tr>
+      <td>التحقق من الأنصبة خارج القواعد</td>
+      <td>
+        «مجموع الأنصبة = المبلغ» و«الدافع والمشاركون أعضاء» غير
+        قابلين للتحقق في Firestore. أي عميل مباشر يستطيع كتابة بيانات
+        غير متسقة.
+      </td>
+      <td>أمان</td>
+    </tr>
+    <tr>
+      <td>أرصدة أعضاء سابقين</td>
+      <td>
+        <code>calculerSoldes</code> يضيف مفاتيح لأي uid يظهر في
+        المصاريف، بينما الشاشة تعرض <code>groupe.membres</code> فقط.
+        بعد مغادرة أو حذف عضو تبقى قيمته محسوبة وغير معروضة.
+      </td>
+      <td>عرض</td>
+    </tr>
+    <tr>
+      <td>تكلفة القراءة</td>
+      <td>
+        كل بطاقة مجموعة في الصفحة الرئيسية تفتح تيارين
+        (<code>solde_groupe.dart:22-25</code>)، ولا توجد ترقيم صفحات
+        لتيار المصاريف.
+      </td>
+      <td>أداء/تكلفة</td>
+    </tr>
+    <tr>
+      <td>App Check على الويب</td>
+      <td>
+        لا يُفعَّل أي مزوّد خارج وضع debug، فإصدار ويب إنتاجي قد
+        يفشل في AI Logic حتى إضافة reCAPTCHA.
+      </td>
+      <td>نشر ويب</td>
+    </tr>
+    <tr>
+      <td>مكتبات غير مستعملة</td>
+      <td>
+        <code>intl</code> و<code>cupertino_icons</code> معلنتان دون
+        استيراد في <code>lib/</code>.
+      </td>
+      <td>نظافة</td>
+    </tr>
+    <tr>
+      <td>هوية التطبيق</td>
+      <td>
+        <code>com.example.depenses_partagees</code> وREADME قالب
+        افتراضي. لا يصلح للنشر كما هو.
+      </td>
+      <td>نشر</td>
+    </tr>
+    <tr>
+      <td>العملة</td>
+      <td>
+        TND دائماً في الواجهة، رغم أن القواعد تسمح بتعديل
+        <code>devise</code>.
+      </td>
+      <td>وظيفي</td>
+    </tr>
+    <tr>
+      <td>التدويل</td>
+      <td>
+        لا يوجد <code>flutter_localizations</code> ولا ملفات ARB؛
+        الفرنسية مكتوبة مباشرة في الودجات.
+      </td>
+      <td>توسّع</td>
+    </tr>
+    <tr>
+      <td>Git</td>
+      <td>
+        مستودع فيه commitان فقط، وتعديلات كثيرة غير محفوظة
+        (<code>git status</code> يُظهر ملفات معدَّلة).
+      </td>
+      <td>تسليم</td>
+    </tr>
+  </table>
+
+  <div class="danger">
+    <strong>أهم ثلاث نقاط للإصلاح قبل المناقشة:</strong>
+    ① نشر القواعد وتجربة AI على جهاز حقيقي؛
+    ② بناء APK؛
+    ③ إغلاق ثغرة المغادرة برصيد غير صفري (قاعدة أو دالة سحابية).
+  </div>
+</section>
+
+<!-- ==================== 15. TRAVAIL RESTANT ==================== -->
+<section class="page-break">
+  <h2>15. العمل المتبقي والتحسينات المقترحة</h2>
+
+  <p>
+    هذا الفصل يفصل بين ما هو <strong>مطلوب قبل التسليم</strong>، وما
+    هو <strong>تحسين جودة</strong>، وما هو <strong>تطوير مستقبلي</strong>.
+    كل بند مكتوب بصيغة إجرائية مع الملف المعني، ولا يتضمن أي تعديل
+    فعلي على الكود.
+  </p>
+
+  <h3>15.1 الأولوية القصوى (قبل التسليم)</h3>
+  <table>
+    <tr><th style="width:6%">#</th><th style="width:30%">المهمة</th><th style="width:42%">الخطوات الملموسة</th><th>معيار الإنجاز</th></tr>
+    <tr>
+      <td>1</td>
+      <td>نشر قواعد Firestore</td>
+      <td class="ltr">
+        firebase deploy --only firestore:rules --project depenses-partagees-6cff5
+      </td>
+      <td>نجاح الأمر، ثم اختبار يدوي: مستخدم غير عضو لا يقرأ <code>depenses</code> (permission-denied).</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td>تجربة قراءة تذكرة حقيقية</td>
+      <td>
+        تفعيل Firebase AI Logic في وحدة التحكم، تسجيل
+        <em>debug token</em> الخاص بـ App Check، ثم تصوير تذكرة
+        تونسية فعلية على جهاز Android.
+      </td>
+      <td>وصول <code>TicketLu</code> سليم، أو رسالة خطأ مفهومة بدل تعطّل.</td>
+    </tr>
+    <tr>
+      <td>3</td>
+      <td>بناء APK</td>
+      <td class="ltr">
+        flutter build apk --debug<br>
+        flutter build apk --release (بعد ضبط التوقيع)
+      </td>
+      <td>ملف <code>.apk</code> في <code>build/app/outputs/flutter-apk/</code> يثبَّت ويعمل.</td>
+    </tr>
+    <tr>
+      <td>4</td>
+      <td>تثبيت حالة المستودع</td>
+      <td class="ltr">git add -A &amp;&amp; git commit -m "…" &amp;&amp; git push</td>
+      <td>وصول المشرف إلى نسخة مطابقة للتي شُرح عنها، بلا تعديلات معلّقة.</td>
+    </tr>
+    <tr>
+      <td>5</td>
+      <td>تحديث <code>README.md</code></td>
+      <td>استبدال نصّ قالب Flutter بوصف المشروع، خطوات التشغيل، وحساب تجريبي.</td>
+      <td>قارئ جديد يشغّل المشروع دون سؤالك.</td>
+    </tr>
+  </table>
+
+  <div class="danger">
+    <strong>تنبيه تقني:</strong> التوقيع في
+    <code>android/app/build.gradle.kts</code> لا يزال
+    <code>signingConfig = signingConfigs.getByName("debug")</code>.
+    بناء <code>--release</code> بهذه الحالة ينتج APK غير صالح للنشر
+    في Google Play، لكنه يكفي للعرض الجامعي. إن طُلب النشر، يجب
+    إنشاء keystore و<code>key.properties</code> وربطهما.
+  </div>
+
+  <h3>15.2 تحسينات الجودة والأمان (بعد التسليم)</h3>
+  <table>
+    <tr><th style="width:24%">التحسين</th><th style="width:40%">المشكلة الحالية</th><th>الاقتراح التقني</th></tr>
+    <tr>
+      <td>إبطال ذاكرة الأسماء</td>
+      <td>
+        <code>UtilisateurRepository._cache</code> ثابت لا يُفرَّغ،
+        فيبقى الاسم القديم بعد <code>modifierNom()</code>.
+      </td>
+      <td>
+        إضافة <code>static void viderCache()</code> تُستدعى بعد تعديل
+        الاسم، أو تخزين الاسم في <code>Groupe</code> عند العرض
+        وتحديثه بالتيار.
+      </td>
+    </tr>
+    <tr>
+      <td>حذف ذرّي للمجموعة</td>
+      <td>
+        الحذف الحالي = مسح المصاريف، ثم التسديدات، ثم الوثيقة. أي
+        انقطاع يترك بقايا.
+      </td>
+      <td>
+        دالة سحابية <code>onCall</code> تنفّذ الحذف على الخادم
+        بصلاحيات إدارية، أو وسم المجموعة <code>suppressionEnCours</code>
+        ثم استئناف الحذف عند إعادة المحاولة.
+      </td>
+    </tr>
+    <tr>
+      <td>فرض الرصيد الصفري عند المغادرة</td>
+      <td>
+        <code>departSeul()</code> في القواعد لا يجمع الوثائق، فلا
+        يعرف الأرصدة.
+      </td>
+      <td>
+        حفظ ملخّص <code>soldes</code> داخل وثيقة المجموعة
+        (<code>soldes.{uid} == 0</code>) وتحديثه بعد كل عملية، فيصبح
+        الشرط قابلاً للتقييم في القواعد. البديل: دالة سحابية
+        <code>quitterGroupe</code>.
+      </td>
+    </tr>
+    <tr>
+      <td>التحقق من <code>payeur</code> و<code>parts</code></td>
+      <td>
+        القواعد تقبل أي <code>payeur</code> وأي خريطة أنصبة، ولا
+        تتحقق من مجموعها.
+      </td>
+      <td>
+        التحقق من <code>payeur in membres</code> ومن
+        <code>parts.keys().hasOnly(membres)</code> ممكن في القواعد؛
+        أما المجموع فيحتاج دالة سحابية أو حقلاً محسوباً
+        (<code>totalParts</code>) يُقارَن بـ <code>montant</code>.
+      </td>
+    </tr>
+    <tr>
+      <td>ترقيم صفحات المصاريف</td>
+      <td>
+        <code>observerDepenses</code> يجلب كل المصاريف، وكل بطاقة
+        مجموعة تفتح تيارين.
+      </td>
+      <td>
+        <code>limit(30)</code> + تحميل تدريجي، أو مستمع واحد يجمع
+        مجموع الرصيد بدل تيارين لكل بطاقة.
+      </td>
+    </tr>
+    <tr>
+      <td>App Check على الويب</td>
+      <td>
+        لا مزوّد إلا <code>WebDebugProvider</code> داخل
+        <code>kDebugMode</code>.
+      </td>
+      <td>
+        إضافة مفتاح reCAPTCHA v3 في
+        <code>app_check_service.dart</code> لفرع <code>kIsWeb</code>
+        خارج وضع التصحيح.
+      </td>
+    </tr>
+    <tr>
+      <td>أرشفة التسديدات</td>
+      <td>
+        تسجيل تسديد ممكن داخل مجموعة مؤرشفة (القواعد لا تفحص
+        <code>groupeActif</code> في <code>remboursements</code>).
+      </td>
+      <td>
+        إما اعتباره ميزة موثّقة (تصفية الدين)، وإما إضافة
+        <code>&amp;&amp; groupeActif(groupeId)</code> لقاعدة
+        <code>create</code>.
+      </td>
+    </tr>
+    <tr>
+      <td>اختبارات القواعد</td>
+      <td>
+        لا يوجد أي اختبار لـ <code>firestore.rules</code>.
+      </td>
+      <td>
+        <code>@firebase/rules-unit-testing</code> مع محاكي Firestore
+        (المنفذ 8090 معدّ مسبقاً في <code>firebase.json</code>):
+        اختبار عضو/غير عضو/منشئ/مؤرشف.
+      </td>
+    </tr>
+    <tr>
+      <td>اختبارات واجهة</td>
+      <td>
+        كل الاختبارات وحدوية، بلا <code>testWidgets</code>.
+      </td>
+      <td>
+        اختبار <code>NouvelleDepenseScreen</code> بمستودعات وهمية
+        (المستودعات تقبل <code>FirebaseFirestore?</code>).
+      </td>
+    </tr>
+    <tr>
+      <td>تنظيف التبعيات</td>
+      <td>
+        <code>intl</code> و<code>cupertino_icons</code> غير
+        مستعملتين.
+      </td>
+      <td>
+        حذفهما من <code>pubspec.yaml</code> ثم
+        <code>flutter pub get</code>؛ لا أثر على الكود.
+      </td>
+    </tr>
+    <tr>
+      <td>ترقية الاستيرادات</td>
+      <td>
+        17 ملاحظة <code>deprecated_member_use</code> على
+        <code>package:flutter/material.dart</code>.
+      </td>
+      <td>
+        استبدال تدريجي بـ <code>package:material_ui/material_ui.dart</code>
+        مع إضافة التبعية المناسبة عند الاستقرار.
+      </td>
+    </tr>
+  </table>
+
+  <h3>15.3 تطويرات مستقبلية</h3>
+  <div class="grid-2">
+    <div class="card">
+      <h4>F9 — تقسيم التذكرة سطراً بسطر</h4>
+      <p>
+        إضافة اختيار « من يشارك في كل سطر » في
+        <code>VerificationTicketScreen</code>، ثم بناء
+        <code>parts</code> بجمع أنصبة السطور لكل شخص. النموذج
+        <code>LigneTicket</code> موجود أصلاً، والنقص هو واجهة الاختيار
+        وحساب التجميع.
+      </p>
+    </div>
+    <div class="card">
+      <h4>تعدد العملات</h4>
+      <p>
+        الحقل <code>devise</code> موجود في <code>Groupe</code> وفي
+        القواعد، لكن الواجهة تفرض TND. يكفي إضافة قائمة عملات
+        وتنسيق <code>formatDT</code> حسب الرمز.
+      </p>
+    </div>
+    <div class="card">
+      <h4>تدويل الواجهة</h4>
+      <p>
+        إضافة <code>flutter_localizations</code> وملفات ARB
+        (fr/ar/en) واستبدال النصوص المباشرة بمفاتيح. حالياً لا توجد
+        أي بنية تدويل.
+      </p>
+    </div>
+    <div class="card">
+      <h4>إشعارات</h4>
+      <p>
+        إشعار عند إضافة مصروف أو تسديد عبر Cloud Functions +
+        FCM، مع احترام تفضيلات كل عضو. لا يوجد أي أثر لهذا في
+        الكود الحالي.
+      </p>
+    </div>
+    <div class="card">
+      <h4>تصدير البيانات</h4>
+      <p>
+        زر « تصدير CSV/PDF » لسجل المجموعة، يُبنى من نفس
+        <code>List&lt;Depense&gt;</code> و<code>List&lt;Remboursement&gt;</code>
+        المعروضين، دون أي قراءة إضافية.
+      </p>
+    </div>
+    <div class="card">
+      <h4>إدارة الأعضاء</h4>
+      <p>
+        حذف عضو غير منشئ من طرف المنشئ (حالياً لا توجد هذه الوظيفة؛
+        العضو يغادر بنفسه فقط). تحتاج قاعدة جديدة + دالة سحابية
+        لتسوية الرصيد.
+      </p>
+    </div>
+  </div>
+
+  <h3>15.4 ما يجب ألّا يُكسر أثناء أي تعديل</h3>
+  <ul class="checklist">
+    <li>✔ <strong>مجموع الأنصبة = <code>montant</code></strong> في كل مصروف.</li>
+    <li>✔ <strong>مجموع الأرصدة = 0</strong> دائماً.</li>
+    <li>✔ <strong>معرّف المجموعة = رمز الدعوة</strong> (تغييره يهدم القواعد والانضمام).</li>
+    <li>✔ <strong>المبالغ <code>int</code> بالمليم</strong> في كل الطبقات.</li>
+    <li>✔ <strong>التواريخ ISO UTC</strong> بنفس الدقة، وإلا انكسر <code>orderBy('date')</code>.</li>
+    <li>✔ <strong>التسديدات غير قابلة للتعديل</strong> (حذف ثم إنشاء).</li>
+    <li>✔ <strong>لا مفتاح Gemini</strong> ولا صورة في Firestore.</li>
+  </ul>
+</section>
+
+<!-- ==================== 16. CONCLUSION & SOUTENANCE ==================== -->
+<section class="page-break">
+  <h2>16. الخلاصة وأسئلة المناقشة المتوقعة</h2>
+
+  <h3>16.1 الخلاصة</h3>
+  <p>
+    تطبيق « Dépenses partagées » ينفّذ دورة كاملة لتقاسم المصاريف:
+    حساب مستخدم، إنشاء مجموعة برمز فريد، دعوة الآخرين، تسجيل
+    المصاريف بتقسيم متساوٍ أو مخصّص، متابعة الأرصدة لحظياً، ثم
+    تصفية الحساب بتسديدات مسجّلة. ويضيف ثلاث طبقات قيمة: قراءة
+    تذكرة الشراء بالذكاء الاصطناعي دون مفتاح API، إحصائيات مرئية،
+    وقواعد أمان تُقيّد كل عملية بعضوية المجموعة.
+  </p>
+  <p>
+    من الناحية الهندسية، القوة الحقيقية للمشروع ليست في عدد
+    الشاشات بل في <strong>العقود الصغيرة القابلة للاختبار</strong>:
+    منطق مالي نقي (<code>calcul.dart</code>, <code>money.dart</code>)،
+    نماذج بلا Firebase، مستودعات معزولة، و73 اختباراً تعمل في ست
+    ثوانٍ دون محاكي. هذا ما يجعل الأخطاء تُكتشف قبل تشغيل التطبيق،
+    ويجعل الشرح في المناقشة ممكناً بالدليل لا بالادعاء.
+  </p>
+
+  <div class="lead">
+    <strong>الحالة عند إعداد التقرير (17/11/2026):</strong>
+    73/73 اختباراً ناجحاً · 0 أخطاء تحليل · 17 ملاحظة
+    <code>info</code> · قواعد جاهزة غير منشورة · AI مكتمل الكود
+    وغير مجرَّب على تذكرة حقيقية · APK غير مبني.
+  </div>
+
+  <h3>16.2 نقاط القوة التي يُستحسن إبرازها</h3>
+  <ol>
+    <li><strong>المليم:</strong> كل المبالغ أعداد صحيحة، والقسمة توزّع الباقي بلا فقدان مليم.</li>
+    <li><strong>الفصل الطبقي:</strong> لا استيراد لـ Firebase أو AI داخل <code>screens/</code>.</li>
+    <li><strong>الوقت الحقيقي:</strong> <code>snapshots()</code> يجعل كل جهاز يرى التحديث فوراً.</li>
+    <li><strong>الأمان:</strong> العضوية أساس الصلاحيات، والمنشئ وحده يدير المجموعة.</li>
+    <li><strong>الخصوصية:</strong> صورة التذكرة لا تُخزَّن، ولا مفتاح Gemini في التطبيق.</li>
+    <li><strong>قابلية الاختبار:</strong> 73 اختباراً بلا Firebase، وكل مستودع يقبل حقن <code>FirebaseFirestore</code>.</li>
+  </ol>
+
+  <h3>16.3 أسئلة متوقعة وأجوبة مدعومة بالكود</h3>
+
+  <div class="no-break">
+    <h4>س1. لماذا تستعملون <code>int</code> بالمليم بدل <code>double</code>؟</h4>
+    <p>
+      لأن <code>double</code> لا يمثّل الكسور العشرية بدقة، فتصبح
+      المقارنات مصدر أخطاء. المليم وحدة صحيحة (1 DT = 1000 مليم)،
+      وكل العمليات جمع وطرح وقسمة صحيحة. الاختبار
+      <code>partageEgal(10000, 3)</code> يثبت أن المجموع يبقى
+      10000 بالضبط: <code>[3334, 3333, 3333]</code>.
+    </p>
+  </div>
+
+  <div class="no-break">
+    <h4>س2. لماذا معرّف المجموعة هو رمز الدعوة نفسه؟</h4>
+    <p>
+      لتجنّب وثيقة <code>codes/{code}</code> منفصلة. بهذا: لا رمز
+      يشير إلى مجموعة محذوفة، والانضمام يحتاج قراءة واحدة، والقواعد
+      تتحقق من وجود المجموعة مباشرة. الثمن أن الرمز لا يمكن تغييره،
+      وهذا مذكور صراحة في تعليق <code>groupe_repository.dart</code>.
+    </p>
+  </div>
+
+  <div class="no-break">
+    <h4>س3. كيف تضمنون عدم تكرار رمز الدعوة؟</h4>
+    <p>
+      قبل الكتابة نقرأ <code>groupes/{code}</code>؛ إن وُجد نولّد
+      رمزاً آخر، حتى 5 محاولات، ثم نرفع خطأ. الفضاء 32<sup>6</sup>
+      ≈ 1.07 مليار، فاحتمال التصادم ضئيل أصلاً، والفحص يغطي الحالة
+      النادرة.
+    </p>
+  </div>
+
+  <div class="no-break">
+    <h4>س4. هل خوارزمية التسديدات مثالية؟</h4>
+    <p>
+      ليست حلاً أمثل مضموناً (المشكلة تشبه partition)، لكنها
+      <strong>جشعة</strong> وتضمن حدّاً أعلى <code>n − 1</code>
+      تحويلاً لـ <code>n</code> أعضاء، وهو الحد الأدنى الكافي
+      عملياً. كل دورة تُصفّي طرفاً واحداً على الأقل، لذلك تتوقف
+      دائماً. المثال في الاختبار: ثلاثة أعضاء ← تحويلان.
+    </p>
+  </div>
+
+  <div class="no-break">
+    <h4>س5. ماذا يحدث إذا أضاف شخصان مصروفاً في نفس اللحظة؟</h4>
+    <p>
+      Firestore يعالج الكتابتين بشكل مستقل لأن كل مصروف وثيقة جديدة
+      بمعرّف تلقائي (<code>doc()</code>). لا تعارض. الأرصدة ليست
+      مخزَّنة بل <strong>محسوبة</strong> من القائمتين، لذلك لا توجد
+      قيمة مشتركة يمكن أن تتضارب. هذا أحد أسباب اختيار الحساب عند
+      القراءة بدل تخزين الرصيد.
+    </p>
+  </div>
+
+  <div class="no-break">
+    <h4>س6. لماذا لا يمكن تعديل تسديد؟</h4>
+    <p>
+      لأنه <strong>واقعة مالية</strong> حدثت فعلاً. القاعدة
+      <code>allow update: if false</code>، ولا توجد دالة
+      <code>modifier()</code> في المستودع. التصحيح = حذف وإنشاء،
+      فيبقى أثر العملية واضحاً بدل تعديل صامت يغيّر تاريخ الحساب.
+    </p>
+  </div>
+
+  <div class="no-break">
+    <h4>س7. كيف يقرأ التطبيق التذكرة دون مفتاح API؟</h4>
+    <p>
+      عبر <code>firebase_ai</code> و<code>FirebaseAI.googleAI()</code>:
+      الطلب يمرّ بمشروع Firebase وApp Check، والصلاحية مرتبطة
+      بالمشروع لا بمفتاح مضمَّن. النموذج
+      <code>gemini-2.5-flash</code>، والرد مقيَّد بمخطّط JSON.
+    </p>
+  </div>
+
+  <div class="no-break">
+    <h4>س8. كيف تمنعون الذكاء الاصطناعي من اختراع مبالغ؟</h4>
+    <p>
+      ثلاث طبقات: تعليمة صريحة (« n'invente aucun montant »)،
+      مخطّط <code>Schema</code> يفرض الأنواع، ثم تحقق محلي صارم في
+      <code>TicketLu.depuisJson</code>: <code>total</code> إجباري
+      وموجب، التاريخ ليس مستقبلياً، الفئة من السبع، والسطور
+      غير الصالحة تُهمل. وأي فرق بين مجموع السطور والمبلغ يستلزم
+      تأكيداً صريحاً من المستخدم في شاشة التحقق ثم في النموذج.
+    </p>
+  </div>
+
+  <div class="no-break">
+    <h4>س9. أين تُخزَّن صورة التذكرة؟</h4>
+    <p>
+      في الذاكرة فقط، كـ <code>Uint8List</code>. لا يوجد أي
+      استدعاء لـ Firebase Storage، ولا حقل صورة في
+      <code>depenses</code>. شاشة التحقق تعرض « Photo non
+      enregistrée ». بعد الحفظ يبقى في Firestore النص والمبلغ
+      والأنصبة فقط.
+    </p>
+  </div>
+
+  <div class="no-break">
+    <h4>س10. لماذا لا تتصل الشاشات بـ Firebase مباشرة؟</h4>
+    <p>
+      لأن ذلك يخلط العرض بالوصول إلى البيانات، ويجعل الاختبار
+      مستحيلاً دون Firebase، ويكرّر نفس الاستعلامات في عدة شاشات.
+      المستودعات تعزل المسارات، والخدمات تعزل المنطق، فتصبح
+      الشاشة مجرّد تنسيق. والدليل: البحث عن
+      <code>cloud_firestore</code> أو <code>firebase_ai</code> في
+      <code>lib/screens/</code> لا يعطي أي نتيجة.
+    </p>
+  </div>
+
+  <div class="no-break">
+    <h4>س11. كيف يتحدّث الرصيد فوراً عند الآخرين؟</h4>
+    <p>
+      <code>GroupeDetailScreen</code> يشترك في
+      <code>observerDepenses()</code> و<code>observerRemboursements()</code>،
+      وكلاهما مبني على <code>snapshots()</code>. أي كتابة تُطلق
+      لقطة جديدة، فيُعاد حساب <code>calculerSoldes</code> وتُبنى
+      الواجهة من جديد. لا يوجد تحديث يدوي ولا polling.
+    </p>
+  </div>
+
+  <div class="no-break">
+    <h4>س12. كيف يُمنع عضو من قراءة مصاريف مجموعة ليس فيها؟</h4>
+    <p>
+      قاعدة <code>depenses</code>: <code>allow read: if
+      estMembre(groupeId)</code>، و<code>estMembre</code> تقرأ حقل
+      <code>membres</code> من وثيقة المجموعة وتتحقق من وجود
+      <code>request.auth.uid</code>. حتى لو عرف المعرّفات، الرد
+      سيكون <code>permission-denied</code>.
+    </p>
+  </div>
+
+  <div class="no-break">
+    <h4>س13. هل توجد ثغرات في القواعد؟</h4>
+    <p>
+      نعم، وثلاثة منها موثّقة: (①) المغادرة برصيد غير صفري ممنوعة في
+      الواجهة فقط، لأن القواعد لا تجمع الوثائق؛ (②) مجموع الأنصبة
+      وصحة <code>payeur</code> غير قابلين للتحقق في القواعد؛
+      (③) أي مستخدم مسجّل يقرأ ملفات الآخرين الضرورية للأسماء.
+      هذه تنازلات معروفة، وحلّها الكامل يحتاج دوال سحابية.
+    </p>
+  </div>
+
+  <div class="no-break">
+    <h4>س14. لماذا التواريخ نصّ وليست <code>Timestamp</code>؟</h4>
+    <p>
+      <code>dateVersIso</code> يكتب UTC بدقة ثابتة (3 أرقام)، فتصبح
+      كل النصوص بنفس الطول وقابلة للفرز النصي مباشرة
+      (<code>orderBy('date')</code>) دون فهرس خاص. والقراءة تعيد
+      التحويل إلى التوقيت المحلي. الاختبار يثبت الفرز بين
+      <code>.001Z</code> و<code>.002Z</code>.
+    </p>
+  </div>
+
+  <div class="no-break">
+    <h4>س15. ما فائدة App Check إن كانت القواعد موجودة؟</h4>
+    <p>
+      القواعد تحمي <em>من</em> يستطيع الوصول، وApp Check يحمي
+      <em>من أي عميل</em> يرسل الطلب (تطبيقكم لا برنامج خارجي).
+      وهو مهم خصوصاً لـ AI Logic لأنه يمنع استهلاك حصة Gemini من
+      خارج التطبيق. التفعيل يتم قبل <code>runApp</code>، وفشله لا
+      يمنع الإقلاع.
+    </p>
+  </div>
+
+  <div class="no-break">
+    <h4>س16. كيف اختبرتم 73 اختباراً دون Firebase؟</h4>
+    <p>
+      لأن كل ما اختُبر نقي: النماذج، الحسابات، التنسيق، التواريخ،
+      الرسائل، الإحصائيات، وأبجدية الرموز. لا يلمس أي منها
+      <code>Firebase.initializeApp</code>، لذلك يعمل
+      <code>flutter test</code> في ست ثوانٍ. ما لم يُختبر: قواعد
+      Firestore، واجهة الاستخدام، واستدعاء Gemini الحقيقي.
+    </p>
+  </div>
+
+  <div class="no-break">
+    <h4>س17. لماذا <code>Provider</code> وليس Riverpod/Bloc؟</h4>
+    <p>
+      الحالة المشتركة الوحيدة هي الجلسة. <code>SessionProvider</code>
+      يغلّف <code>authStateChanges()</code> ويُخطر الواجهة. إدخال
+      Bloc أو Riverpod سيزيد التعقيد دون حاجة فعلية. بقية الحالة
+      محلية داخل الشاشات (<code>setState</code>) أو تأتي من
+      <code>Stream</code> مباشرة.
+    </p>
+  </div>
+
+  <div class="no-break">
+    <h4>س18. ما الذي لم يُنجز؟</h4>
+    <p>
+      F9 (تخصيص كل سطر تذكرة لأشخاص)، نشر القواعد، تجربة AI حقيقية،
+      بناء APK، وإصلاح الثغرات الثلاث المذكورة. التفاصيل في الفصلين
+      14 و15. لا يوجد أي ادعاء بإنجازها.
+    </p>
+  </div>
+
+  <div class="no-break">
+    <h4>س19. كيف تُحذف مجموعة بكل بياناتها؟</h4>
+    <p>
+      <code>supprimerGroupe()</code> يمسح <code>depenses</code>
+      بدفعات من 400 وثيقة، ثم <code>remboursements</code>، ثم وثيقة
+      المجموعة. الحد 400 يحترم سقف 500 عملية في الـbatch. العملية
+      ليست ذرّية، وهذه نقطة ضعف معلنة.
+    </p>
+  </div>
+
+  <div class="no-break">
+    <h4>س20. ماذا يحدث عند أرشفة مجموعة؟</h4>
+    <p>
+      تبقى مقروءة، يختفي زر إضافة المصروف، ويظهر شريط « consultation
+      seule ». والقواعد تمنع إنشاء أو تعديل مصروف، وتمنع الانضمام.
+      تسجيل تسديد يبقى ممكناً (لا شرط <code>groupeActif</code> في
+      قواعد التسديدات) لتصفية الدين. المنشئ وحده يؤرشف أو يُلغي
+      الأرشفة.
+    </p>
+  </div>
+
+  <div class="no-break">
+    <h4>س21. كيف تضمنون أن المجموع دائماً صفر؟</h4>
+    <p>
+      لأن كل مصروف يضيف <code>montant</code> للدافع ويطرح مجموع
+      الأنصبة، والمجموع يساوي <code>montant</code> (مفروض في
+      النموذج والمستودع). وكل تسديد يضيف لطرف ويطرح من الآخر.
+      لذلك <code>Σ soldes = 0</code>، وهو مؤكَّد في
+      <code>calcul_test.dart</code>.
+    </p>
+  </div>
+
+  <div class="no-break">
+    <h4>س22. هل يمكن استخدام التطبيق دون كاميرا؟</h4>
+    <p>
+      نعم. <code>uses-feature ... required="false"</code> يسمح
+      بالتثبيت دون كاميرا، وشاشة المسح تعرض رسالة مع زر « Saisir le
+      code à la main »، وقراءة التذكرة اختيارية بالكامل — الإدخال
+      اليدوي هو المسار الأساسي.
+    </p>
+  </div>
+
+  <h3>16.4 نصائح للعرض أمام اللجنة</h3>
+  <ul>
+    <li>ابدأ بالسيناريو (مجموعة، مصروف، رصيد، تسديد) قبل الكود.</li>
+    <li>أظهر <code>flutter test</code> مباشرة: 73 نجاحاً في ثوانٍ.</li>
+    <li>اعرض مقطعاً من <code>calcul.dart</code> و<code>firestore.rules</code> — أقوى دليلين على الجدية.</li>
+    <li>اذكر الحدود قبل أن تُسأل عنها: F9، النشر، تجربة AI. الصدق يرفع التقييم.</li>
+    <li>لا تقل « كل شيء يعمل »؛ قل « هذه نتائج التحقق في هذا التاريخ ».</li>
+  </ul>
+</section>
+
+<!-- ==================== ANNEXES ==================== -->
+<section class="page-break">
+  <h2>ملحق أ — أوامر التشغيل والتحقق</h2>
+
+  <p>
+    كل الأوامر تُنفَّذ من جذر المشروع
+    <code class="ltr">C:\Users\USER\Downloads\depenses_partagees\depenses_partagees</code>.
+  </p>
+
+  <table>
+    <tr><th style="width:34%">الغرض</th><th>الأمر</th></tr>
+    <tr><td>تنزيل التبعيات</td><td class="ltr"><code>flutter pub get</code></td></tr>
+    <tr><td>تشغيل الاختبارات</td><td class="ltr"><code>flutter test</code></td></tr>
+    <tr><td>اختبار ملف واحد</td><td class="ltr"><code>flutter test test/calcul_test.dart</code></td></tr>
+    <tr><td>التحليل الساكن</td><td class="ltr"><code>flutter analyze</code></td></tr>
+    <tr><td>تشغيل على جهاز/محاكي</td><td class="ltr"><code>flutter run</code></td></tr>
+    <tr><td>بناء APK للتجربة</td><td class="ltr"><code>flutter build apk --debug</code></td></tr>
+    <tr><td>بناء APK للإصدار</td><td class="ltr"><code>flutter build apk --release</code></td></tr>
+    <tr><td>بناء نسخة الويب</td><td class="ltr"><code>flutter build web</code></td></tr>
+    <tr><td>محاكي Firestore</td><td class="ltr"><code>firebase emulators:start --only firestore</code></td></tr>
+    <tr><td>نشر القواعد</td><td class="ltr"><code>firebase deploy --only firestore:rules --project depenses-partagees-6cff5</code></td></tr>
+    <tr><td>نشر الفهارس</td><td class="ltr"><code>firebase deploy --only firestore:indexes --project depenses-partagees-6cff5</code></td></tr>
+    <tr><td>قائمة المشاريع</td><td class="ltr"><code>firebase projects:list</code></td></tr>
+    <tr><td>قواعد البيانات</td><td class="ltr"><code>firebase firestore:databases:list --project depenses-partagees-6cff5</code></td></tr>
+  </table>
+
+  <h3>مخرجات متوقعة (تم التحقق منها فعلياً)</h3>
+  <pre>flutter test
+00:06 +73: All tests passed!
+
+flutter analyze
+17 issues found. (ran in 4.2s)
+→ 17 × info · deprecated_member_use · package:flutter/material.dart
+
+firebase projects:list
+depenses-partagees-6cff5 (current)   ← الحساب ayamed200355@gmail.com
+
+firebase firestore:databases:list
+projects/depenses-partagees-6cff5/databases/(default)</pre>
+</section>
+
+<section class="page-break">
+  <h2>ملحق ب — جرد ملفات <code>lib/</code></h2>
+
+  <p>
+    36 ملف Dart، مجموع 5336 سطراً (بما فيها الفراغات والتعليقات).
+  </p>
+
+  <table>
+    <tr><th style="width:36%">الملف</th><th style="width:9%">الأسطر</th><th>الدور</th></tr>
+    <tr><td class="ltr">main.dart</td><td class="center">47</td><td>تهيئة Firebase وApp Check وProvider واختيار الشاشة الأولى.</td></tr>
+    <tr><td class="ltr">firebase_options.dart</td><td class="center">86</td><td>مولَّد من FlutterFire؛ معرّفات المنصّات.</td></tr>
+    <tr><td class="ltr"><strong>models/</strong></td><td class="center">509</td><td>—</td></tr>
+    <tr><td class="ltr">models/modeles.dart</td><td class="center">306</td><td>Groupe, Depense, Remboursement, Virement + toMap/fromMap.</td></tr>
+    <tr><td class="ltr">models/ticket.dart</td><td class="center">203</td><td>TicketLu, LigneTicket, التحقق والتحويل إلى مليم.</td></tr>
+    <tr><td class="ltr"><strong>services/</strong></td><td class="center">660</td><td>—</td></tr>
+    <tr><td class="ltr">services/auth_service.dart</td><td class="center">88</td><td>الحساب، الدخول، إعادة تعيين كلمة المرور، الملف.</td></tr>
+    <tr><td class="ltr">services/calcul.dart</td><td class="center">58</td><td>calculerSoldes, calculerVirements.</td></tr>
+    <tr><td class="ltr">services/statistiques.dart</td><td class="center">119</td><td>تجميع حسب الفئة والشهر (نقي).</td></tr>
+    <tr><td class="ltr">services/lecture_ticket.dart</td><td class="center">184</td><td>Gemini، المخطّط، المهلة، ترجمة الأخطاء.</td></tr>
+    <tr><td class="ltr">services/image_ticket.dart</td><td class="center">51</td><td>ضغط الصورة إلى 1280/جودة 80.</td></tr>
+    <tr><td class="ltr">services/code_invitation.dart</td><td class="center">31</td><td>الأبجدية، التوليد، التطبيع، التحقق.</td></tr>
+    <tr><td class="ltr">services/regles_groupe.dart</td><td class="center">22</td><td>اسم المجموعة والمغادرة برصيد صفري.</td></tr>
+    <tr><td class="ltr">services/erreurs.dart</td><td class="center">54</td><td>استثناءات métier + رسائل فرنسية.</td></tr>
+    <tr><td class="ltr">services/app_check_service.dart</td><td class="center">53</td><td>App Check حسب المنصّة.</td></tr>
+    <tr><td class="ltr"><strong>repositories/</strong></td><td class="center">371</td><td>—</td></tr>
+    <tr><td class="ltr">repositories/groupe_repository.dart</td><td class="center">188</td><td>إنشاء/انضمام/مغادرة/أرشفة/حذف المجموعات.</td></tr>
+    <tr><td class="ltr">repositories/depense_repository.dart</td><td class="center">73</td><td>CRUD المصاريف + تيار حي.</td></tr>
+    <tr><td class="ltr">repositories/remboursement_repository.dart</td><td class="center">56</td><td>إضافة/حذف/تيار التسديدات.</td></tr>
+    <tr><td class="ltr">repositories/utilisateur_repository.dart</td><td class="center">54</td><td>أسماء الأعضاء مع ذاكرة ثابتة.</td></tr>
+    <tr><td class="ltr"><strong>providers/</strong></td><td class="center">40</td><td>—</td></tr>
+    <tr><td class="ltr">providers/session_provider.dart</td><td class="center">40</td><td>حالة الجلسة المشتركة.</td></tr>
+    <tr><td class="ltr"><strong>screens/</strong></td><td class="center">2389</td><td>—</td></tr>
+    <tr><td class="ltr">screens/auth_screen.dart</td><td class="center">214</td><td>دخول/إنشاء + كلمة مرور منسية.</td></tr>
+    <tr><td class="ltr">screens/accueil_screen.dart</td><td class="center">310</td><td>قائمة المجموعات والأرشيف والإجراءات.</td></tr>
+    <tr><td class="ltr">screens/groupe_detail_screen.dart</td><td class="center">476</td><td>التبويبات، الإدارة، التأكيدات.</td></tr>
+    <tr><td class="ltr">screens/nouvelle_depense_screen.dart</td><td class="center">790</td><td>أكبر ملف: النموذج، الأنصبة، بطاقة AI.</td></tr>
+    <tr><td class="ltr">screens/verification_ticket_screen.dart</td><td class="center">316</td><td>مراجعة التذكرة وتأكيد الفرق.</td></tr>
+    <tr><td class="ltr">screens/scanner_invitation_screen.dart</td><td class="center">168</td><td>مسح QR وإرجاع الرمز.</td></tr>
+    <tr><td class="ltr">screens/profil_screen.dart</td><td class="center">115</td><td>الملف الشخصي والخروج.</td></tr>
+    <tr><td class="ltr"><strong>widgets/</strong></td><td class="center">1166</td><td>—</td></tr>
+    <tr><td class="ltr">widgets/onglet_depenses.dart</td><td class="center">157</td><td>القائمة والتصفية.</td></tr>
+    <tr><td class="ltr">widgets/onglet_soldes.dart</td><td class="center">189</td><td>بطاقات الأعضاء والمغادرة.</td></tr>
+    <tr><td class="ltr">widgets/onglet_remboursements.dart</td><td class="center">114</td><td>الاقتراحات والسجل.</td></tr>
+    <tr><td class="ltr">widgets/onglet_statistiques.dart</td><td class="center">321</td><td>PieChart + BarChart.</td></tr>
+    <tr><td class="ltr">widgets/dialogue_invitation.dart</td><td class="center">70</td><td>الرمز + QR + النسخ.</td></tr>
+    <tr><td class="ltr">widgets/dialogue_texte.dart</td><td class="center">117</td><td>حوار نصي عام مع تحقق.</td></tr>
+    <tr><td class="ltr">widgets/noms_membres.dart</td><td class="center">55</td><td>تحميل الأسماء واسم بديل.</td></tr>
+    <tr><td class="ltr">widgets/solde_groupe.dart</td><td class="center">85</td><td>رصيد المستخدم في بطاقة المجموعة.</td></tr>
+    <tr><td class="ltr">widgets/etat_vide.dart</td><td class="center">58</td><td>حالة فارغة موحّدة.</td></tr>
+    <tr><td class="ltr"><strong>utils/</strong></td><td class="center">68</td><td>—</td></tr>
+    <tr><td class="ltr">utils/money.dart</td><td class="center">30</td><td>تنسيق/تحليل/تقسيم المبالغ.</td></tr>
+    <tr><td class="ltr">utils/dates.dart</td><td class="center">38</td><td>ISO UTC ↔ محلي.</td></tr>
+    <tr><td><strong>المجموع</strong></td><td class="center"><strong>5336</strong></td><td>36 ملفاً</td></tr>
+  </table>
+
+  <h3 class="page-break">ملفات الاختبار</h3>
+  <table>
+    <tr><th style="width:44%">الملف</th><th style="width:14%">الأسطر</th><th style="width:12%">الاختبارات</th><th>المحور</th></tr>
+    <tr><td class="ltr">test/modeles_test.dart</td><td class="center">237</td><td class="center">20</td><td>النماذج والتحويلات</td></tr>
+    <tr><td class="ltr">test/ticket_test.dart</td><td class="center">179</td><td class="center">14</td><td>تحقق التذكرة</td></tr>
+    <tr><td class="ltr">test/statistiques_test.dart</td><td class="center">100</td><td class="center">5</td><td>التجميع</td></tr>
+    <tr><td class="ltr">test/calcul_test.dart</td><td class="center">62</td><td class="center">3</td><td>الأرصدة والتسديدات</td></tr>
+    <tr><td class="ltr">test/dates_test.dart</td><td class="center">56</td><td class="center">7</td><td>التواريخ</td></tr>
+    <tr><td class="ltr">test/erreurs_test.dart</td><td class="center">51</td><td class="center">7</td><td>الرسائل</td></tr>
+    <tr><td class="ltr">test/code_invitation_test.dart</td><td class="center">46</td><td class="center">5</td><td>الرموز</td></tr>
+    <tr><td class="ltr">test/regles_groupe_test.dart</td><td class="center">35</td><td class="center">5</td><td>قواعد المجموعة</td></tr>
+    <tr><td class="ltr">test/lecture_ticket_test.dart</td><td class="center">30</td><td class="center">3</td><td>استخراج JSON</td></tr>
+    <tr><td class="ltr">test/money_test.dart</td><td class="center">30</td><td class="center">4</td><td>المال</td></tr>
+    <tr><td><strong>المجموع</strong></td><td class="center"><strong>826</strong></td><td class="center"><strong>73</strong></td><td>—</td></tr>
+  </table>
+</section>
+
+<section class="page-break">
+  <h2>ملحق ج — معجم المصطلحات الفرنسية</h2>
+
+  <p>
+    الأزرار والحقول في التطبيق بالفرنسية. هذا الجدول يربطها بالمصطلح
+    العربي المستعمل في التقرير، لتسهيل تتبّع الشرح على الشاشة.
+  </p>
+
+  <table>
+    <tr><th style="width:38%">المصطلح في الواجهة</th><th>المعنى</th></tr>
+    <tr><td class="ltr">Groupe</td><td>مجموعة أشخاص يتقاسمون المصاريف.</td></tr>
+    <tr><td class="ltr">Dépense</td><td>مصروف/فاتورة مشتركة.</td></tr>
+    <tr><td class="ltr">Remboursement</td><td>تسديد فعلي بين عضوين.</td></tr>
+    <tr><td class="ltr">Solde</td><td>الرصيد: موجب = له مال، سالب = عليه مال.</td></tr>
+    <tr><td class="ltr">Payé par</td><td>من دفع المبلغ.</td></tr>
+    <tr><td class="ltr">Part</td><td>نصيب العضو من المصروف.</td></tr>
+    <tr><td class="ltr">Répartition égale</td><td>تقسيم متساوٍ.</td></tr>
+    <tr><td class="ltr">Répartition personnalisée</td><td>تقسيم مخصّص يدوياً.</td></tr>
+    <tr><td class="ltr">Code d'invitation</td><td>رمز الدعوة (6 أحرف).</td></tr>
+    <tr><td class="ltr">Rejoindre un groupe</td><td>الانضمام إلى مجموعة.</td></tr>
+    <tr><td class="ltr">Scanner un QR code</td><td>مسح رمز QR.</td></tr>
+    <tr><td class="ltr">Archiver / Désarchiver</td><td>أرشفة (قراءة فقط) / إلغاء الأرشفة.</td></tr>
+    <tr><td class="ltr">Renommer</td><td>إعادة تسمية.</td></tr>
+    <tr><td class="ltr">Quitter le groupe</td><td>مغادرة المجموعة (برصيد صفري).</td></tr>
+    <tr><td class="ltr">Créateur</td><td>منشئ المجموعة.</td></tr>
+    <tr><td class="ltr">Tout le monde est à jour</td><td>الجميع متوازنون (لا ديون).</td></tr>
+    <tr><td class="ltr">Lire un ticket avec l'IA</td><td>قراءة تذكرة بالذكاء الاصطناعي.</td></tr>
+    <tr><td class="ltr">Champs à vérifier</td><td>حقول تحتاج مراجعة بشرية.</td></tr>
+    <tr><td class="ltr">Écart</td><td>الفرق بين مجموع السطور والمبلغ.</td></tr>
+    <tr><td class="ltr">Photo non enregistrée</td><td>الصورة غير محفوظة.</td></tr>
+    <tr><td class="ltr">Statistiques</td><td>الإحصائيات.</td></tr>
+    <tr><td class="ltr">Moyenne</td><td>المتوسط.</td></tr>
+    <tr><td class="ltr">Consultation seule</td><td>عرض فقط (بعد الأرشفة).</td></tr>
+    <tr><td class="ltr">Mot de passe oublié</td><td>كلمة المرور المنسية.</td></tr>
+    <tr><td class="ltr">Se déconnecter</td><td>تسجيل الخروج.</td></tr>
+  </table>
+
+  <h3>مصطلحات تقنية</h3>
+  <table>
+    <tr><th style="width:32%">المصطلح</th><th>الشرح المختصر</th></tr>
+    <tr><td class="ltr">Snapshot / Stream</td><td>لقطة حية تُرسَل عند كل تغيير في Firestore.</td></tr>
+    <tr><td class="ltr">Repository</td><td>طبقة تعزل مسارات قاعدة البيانات.</td></tr>
+    <tr><td class="ltr">Provider</td><td>مزوّد حالة مشتركة يعيد البناء عند التغيير.</td></tr>
+    <tr><td class="ltr">App Check</td><td>إثبات أن الطلب يأتي من تطبيقكم الحقيقي.</td></tr>
+    <tr><td class="ltr">Millimes</td><td>جزء من ألف من الدينار (1 DT = 1000 مليم).</td></tr>
+    <tr><td class="ltr">Batch</td><td>دفعة كتابات/حذوفات تُنفَّذ معاً.</td></tr>
+    <tr><td class="ltr">Assert</td><td>تحقق يعمل في وضع التطوير فقط.</td></tr>
+  </table>
+</section>
+
+<section class="page-break">
+  <h2>ملحق د — مطابقة متطلبات التقرير بالفصول</h2>
+
+  <table>
+    <tr><th style="width:58%">المطلب</th><th>الفصل</th></tr>
+    <tr><td>المقدمة، الإشكالية، الأهداف</td><td>1</td></tr>
+    <tr><td>التقنيات والمكتبات ولماذا</td><td>2.1 – 2.4</td></tr>
+    <tr><td>البنية وطبقاتها وسبب عدم اتصال الشاشات بـFirebase</td><td>3.2 – 3.4</td></tr>
+    <tr><td>السيناريو الكامل خطوة بخطوة</td><td>4</td></tr>
+    <tr><td>المصادقة وكلمة المرور المنسية</td><td>5.1</td></tr>
+    <tr><td>الملف الشخصي</td><td>5.2</td></tr>
+    <tr><td>المجموعات: إنشاء، رمز، QR، انضمام، مغادرة، تسمية، أرشفة، حذف</td><td>5.3 – 5.4 · 5.10</td></tr>
+    <tr><td>المصاريف: تقسيم متساوٍ/مخصّص، تصفية، قائمة حية</td><td>5.5</td></tr>
+    <tr><td>الأرصدة</td><td>5.6 · 9.3</td></tr>
+    <tr><td>التسديدات غير القابلة للتعديل</td><td>5.7 · 8.5</td></tr>
+    <tr><td>قراءة التذكرة بالذكاء الاصطناعي</td><td>5.8 · 10</td></tr>
+    <tr><td>الإحصائيات</td><td>5.9 · 11</td></tr>
+    <tr><td>نموذج Firestore حقلاً بحقل + سبب ID = code</td><td>7.1 – 7.5</td></tr>
+    <tr><td>شرح كل قاعدة أمان</td><td>8.1 – 8.7</td></tr>
+    <tr><td>الحسابات بالمليم + مثال رقمي</td><td>9</td></tr>
+    <tr><td>الصلاحيات Android وiOS</td><td>12</td></tr>
+    <tr><td>الاختبارات (73)</td><td>13</td></tr>
+    <tr><td>الحدود والمشاكل المعروفة</td><td>14</td></tr>
+    <tr><td>العمل المتبقي والتحسينات</td><td>15</td></tr>
+    <tr><td>الخلاصة وأسئلة المناقشة</td><td>16</td></tr>
+  </table>
+
+  <div class="note">
+    <strong>إخلاء مسؤولية منهجي:</strong> كل رقم وكل سلوك في هذا
+    التقرير مستخرج من ملفات المشروع أو من تنفيذ فعلي
+    (<code>flutter test</code>, <code>flutter analyze</code>,
+    <code>firebase projects:list</code>). ما لم يُتحقَّق منه مذكور
+    صراحة كغير موثّق. لم تُعدَّل أي ملفات من التطبيق، ولم تُضف أي
+    تبعية.
+  </div>
+
+  <div class="footer-note">
+    تقرير مشروع « Dépenses partagées » — Mini-projet 7 · ISAE Gafsa ·
+    السنة الجامعية 2026/2027
+  </div>
+</section>
+
+</body>
+</html>

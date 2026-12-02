@@ -1,0 +1,25 @@
+sequenceDiagram
+    autonumber
+    actor U as Utilisateur
+    participant G as GroupeDetailScreen
+    participant N as NouvelleDepenseScreen
+    participant NM as NomsMembres
+    participant D as DepenseRepository
+    participant FS as Firestore
+
+    U->>G: appuie sur « Dépense »
+    G->>N: push(New, groupe)
+    N->>NM: charge les noms des membres
+    NM-->>N: map uid → nom
+    U->>N: libellé, montant, payeur, participants
+    N->>N: _partsActuelles() + aperçu
+    U->>N: valide
+    N->>N: contrôle montant, participants, somme des parts
+    N->>D: ajouter(Depense)
+    D->>D: contrôle partsEquilibrees
+    D->>FS: set groupes/{id}/depenses/{autoId}
+    FS-->>D: OK
+    D-->>N: dépense complétée
+    N-->>G: pop()
+    FS-->>G: snapshot temps réel
+    G->>G: recalcul des soldes et réaffichage

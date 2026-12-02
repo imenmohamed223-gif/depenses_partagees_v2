@@ -1,0 +1,110 @@
+classDiagram
+    class Groupe {
+        +String id
+        +String nom
+        +String devise
+        +String createur
+        +List~String~ membres
+        +DateTime creeLe
+        +bool archive
+        +estMembre(uid) bool
+        +estCreateur(uid) bool
+        +codeInvitation String
+        +avecMembre(uid) Groupe
+        +sansMembre(uid) Groupe
+        +toMap() Map
+        +fromMap(map) Groupe
+    }
+
+    class Depense {
+        +String id
+        +String groupeId
+        +String libelle
+        +int montant
+        +String payeur
+        +Map~String,int~ parts
+        +String categorie
+        +DateTime date
+        +String auteur
+        +totalParts int
+        +partsEquilibrees bool
+        +toMap() Map
+        +fromMap(map) Depense
+    }
+
+    class Remboursement {
+        +String id
+        +String groupeId
+        +String de
+        +String a
+        +int montant
+        +String auteur
+        +DateTime date
+        +toMap() Map
+        +fromMap(map) Remboursement
+    }
+
+    class Virement {
+        +String de
+        +String a
+        +int montant
+    }
+
+    class TicketLu {
+        +String commerce
+        +DateTime date
+        +int total
+        +String devise
+        +String categorie
+        +List~LigneTicket~ lignes
+        +Set~String~ champsDouteux
+        +sommeLignes int
+        +ecartLignes int
+        +coherent bool
+        +depuisJson(json) TicketLu
+    }
+
+    class LigneTicket {
+        +String libelle
+        +int montant
+    }
+
+    class GroupeRepository {
+        +mesGroupes(uid) Stream
+        +observerGroupe(id) Stream
+        +creerGroupe(nom, createur) Groupe
+        +rejoindreGroupe(code, uid) Groupe
+        +renommerGroupe(id, nom)
+        +changerArchivage(id, archive)
+        +quitterGroupe(id, uid)
+        +supprimerGroupe(id)
+    }
+
+    class DepenseRepository {
+        +observerDepenses(id) Stream
+        +ajouter(depense) Depense
+        +modifier(depense)
+        +supprimer(id, depenseId)
+    }
+
+    class RemboursementRepository {
+        +observerRemboursements(id) Stream
+        +ajouter(remboursement) Remboursement
+        +supprimer(id, remboursementId)
+    }
+
+    class LectureTicketService {
+        +String modele
+        +String consigne
+        +lireTicket(image, mimeType) TicketLu
+    }
+
+    Groupe "1" --> "0..*" Depense : contient
+    Groupe "1" --> "0..*" Remboursement : contient
+    Depense --> Virement : "soldes puis virements"
+    Remboursement --> Virement : "compense"
+    TicketLu "1" *-- "0..*" LigneTicket : compose
+    LectureTicketService ..> TicketLu : produit
+    GroupeRepository ..> Groupe
+    DepenseRepository ..> Depense
+    RemboursementRepository ..> Remboursement
